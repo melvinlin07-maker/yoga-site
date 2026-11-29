@@ -4,7 +4,7 @@ var LINE_URL = "https://lin.ee/5rWzdNd";
 var LINE_OA_ID = "@561wigip";
 var GA_MEASUREMENT_ID = "G-6X3PD7NMMG";
 var META_PIXEL_ID = "1594348069032790";
-var CLARITY_PROJECT_ID = ""; // 填入 Microsoft Clarity 10 碼 Project ID 即可全站啟用熱圖與錄影
+var CLARITY_PROJECT_ID = "zl3yssokb9"; // Microsoft Clarity 10 碼 Project ID，全站啟用熱圖與錄影
 
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
