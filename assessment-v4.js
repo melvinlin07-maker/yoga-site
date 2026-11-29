@@ -621,6 +621,10 @@
           cta_location: ctaLocation,
           cta_purpose: "contact"
         });
+
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && typeof window.scheduleLineFallback === "function") {
+          window.scheduleLineFallback(V4_LINE_OA_ID, V4_LINE_MESSAGE, v4LineUrl);
+        }
       });
     });
 
