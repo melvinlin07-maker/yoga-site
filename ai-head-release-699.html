@@ -600,96 +600,6 @@ body.lp699 {
   text-align: center;
   background: #24131c;
 }
-
-/* FB 內建瀏覽器 1.3 秒 LINE 跳轉救援彈窗 */
-.fb-rescue-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.fb-rescue-modal.is-open {
-  display: flex;
-}
-.fb-rescue-modal__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(18, 9, 14, .76);
-  backdrop-filter: blur(4px);
-}
-.fb-rescue-modal__dialog {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  background: #26161f;
-  color: #fff;
-  border: 1.5px solid rgba(224, 178, 75, .55);
-  border-radius: 18px;
-  padding: 22px 20px 18px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, .55);
-}
-.fb-rescue-modal__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .22);
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
-  font-size: 15px;
-  cursor: pointer;
-}
-.fb-rescue-modal h3 {
-  font-family: "Noto Serif TC", serif;
-  font-size: 18px;
-  margin: 0 0 8px;
-  color: #f6d58b;
-  padding-right: 30px;
-}
-.fb-rescue-modal p {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: #eadce0;
-  margin: 0 0 12px;
-}
-.fb-rescue-actions {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0;
-}
-.fb-rescue-btn {
-  width: 100%;
-  padding: 11px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(224, 178, 75, .55);
-  background: rgba(224, 178, 75, .14);
-  color: #f6d58b;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  font-family: inherit;
-  text-align: center;
-  text-decoration: none;
-  display: block;
-}
-.fb-rescue-btn--primary {
-  background: linear-gradient(135deg, #e5b853, #c48e2f);
-  color: #24131c;
-  border-color: transparent;
-}
-.fb-rescue-tip {
-  font-size: 12px;
-  color: #cbb7bf;
-  line-height: 1.55;
-  background: rgba(0, 0, 0, .28);
-  padding: 9px 11px;
-  border-radius: 8px;
-}
 .supine-callout {
   background: rgba(198, 161, 91, .12);
   border-left: 3px solid #c59132;
@@ -1636,22 +1546,6 @@ body.lp699 {
   </div>
 </div>
 
-<!-- FB/IG 內建瀏覽器 1.3 秒 LINE 跳轉救援彈窗 -->
-<div class="fb-rescue-modal" id="fbLineFallbackModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="fbRescueTitle">
-  <div class="fb-rescue-modal__backdrop" data-rescue-close></div>
-  <div class="fb-rescue-modal__dialog">
-    <button type="button" class="fb-rescue-modal__close" data-rescue-close aria-label="關閉視窗">✕</button>
-    <h3 id="fbRescueTitle">沒有自動跳轉到 LINE 嗎？</h3>
-    <p>Facebook 內建瀏覽器有時會阻擋自動開啟 LINE。你可以直接點下方按鈕快速複製，再打開 LINE 貼上送出：</p>
-    <div class="fb-rescue-actions">
-      <button type="button" class="fb-rescue-btn fb-rescue-btn--primary" id="fbRescueCopyMsg">📋 一鍵複製預約訊息（含 #FB699）</button>
-      <button type="button" class="fb-rescue-btn" id="fbRescueCopyId">🆔 一鍵複製官方 LINE ID：@561wigip</button>
-      <a href="https://lin.ee/5rWzdNd" target="_blank" rel="noopener" class="fb-rescue-btn">🔗 重新嘗試開啟官方 LINE</a>
-    </div>
-    <div class="fb-rescue-tip">💡 或是點擊手機螢幕右上角 <strong>「⋯」</strong>，選擇「<strong>在外部瀏覽器中開啟</strong>」即可直接跳轉 LINE App。</div>
-  </div>
-</div>
-
 <script src="site.js?v=20261126-p1"></script>
 <script>
 /* 1. 動態讀取網址 utm_content，區分 FB 廣告素材來源（例：#FB699-videoA） */
@@ -1806,72 +1700,6 @@ document.querySelectorAll(".js-jump-booking").forEach(function (link) {
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   update();
-})();
-
-/* 7. FB/IG 內建瀏覽器 1.3 秒 LINE 跳轉防卡死救援彈窗 */
-(function initFbInAppRescueModal() {
-  var modal = document.getElementById("fbLineFallbackModal");
-  if (!modal) return;
-  var copyMsgBtn = document.getElementById("fbRescueCopyMsg");
-  var copyIdBtn = document.getElementById("fbRescueCopyId");
-  var rescueTimer = null;
-
-  function closeModal() {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-  }
-  function openModal() {
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    try {
-      if (window.gtag) {
-        gtag("event", "line_inapp_fallback_shown", {
-          page_path: window.location.pathname
-        });
-      }
-    } catch (e) {}
-  }
-
-  modal.querySelectorAll("[data-rescue-close]").forEach(function (el) {
-    el.addEventListener("click", closeModal);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
-  });
-
-  if (copyMsgBtn) {
-    copyMsgBtn.addEventListener("click", function () {
-      var msg = document.body.getAttribute("data-line-message") || "";
-      if (window.copyToClipboard) {
-        window.copyToClipboard(msg, "✓ 已複製預約訊息，請打開 LINE 貼上送出！");
-      }
-    });
-  }
-  if (copyIdBtn) {
-    copyIdBtn.addEventListener("click", function () {
-      if (window.copyToClipboard) {
-        window.copyToClipboard("@561wigip", "✓ 已複製官方 LINE ID：@561wigip");
-      }
-    });
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden && rescueTimer) {
-      clearTimeout(rescueTimer);
-      rescueTimer = null;
-    }
-  });
-
-  document.querySelectorAll("a.js-line").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (!isMobile) return;
-      if (rescueTimer) clearTimeout(rescueTimer);
-      rescueTimer = setTimeout(function () {
-        if (!document.hidden) openModal();
-      }, 1300);
-    });
-  });
 })();
 </script>
 </body>
