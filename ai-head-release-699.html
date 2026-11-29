@@ -124,8 +124,8 @@ body.lp699 {
 }
 .lp-hero h1 {
   font-family: "Noto Serif TC", serif;
-  font-size: clamp(26px, 3.6vw, 40px);
-  line-height: 1.34;
+  font-size: clamp(25px, 3.1vw, 36px);
+  line-height: 1.36;
   margin: 0 0 12px;
   color: #fff;
 }
@@ -841,15 +841,15 @@ body.lp699 {
   gap: 6px;
   font-size: 12.5px;
   font-weight: 700;
-  background: #faf5f1;
-  border: 1px solid #eadcd4;
-  color: var(--green-dk, #331924);
-  padding: 5px 10px;
+  background: #f5e7cb;
+  border: 1px solid #c59132;
+  color: #2c1620;
+  padding: 5px 11px;
   border-radius: 999px;
 }
 [data-theme="dark"] .rating-badge {
-  background: rgba(224, 178, 75, .14);
-  border-color: rgba(224, 178, 75, .36);
+  background: rgba(224, 178, 75, .18);
+  border-color: rgba(224, 178, 75, .5);
   color: #f6d58b;
 }
 
@@ -902,6 +902,7 @@ body.lp699 {
 }
 .price-card {
   background: #fff;
+  color: #2d1f24;
   border: 2px solid #c59132;
   border-radius: 16px;
   padding: 22px;
@@ -909,8 +910,23 @@ body.lp699 {
   flex-direction: column;
   justify-content: space-between;
 }
+.price-card h3 {
+  color: #2d1f24;
+}
+.price-card__sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5c4a51;
+}
 [data-theme="dark"] .price-card {
   background: #261820;
+  color: #f4e6ea;
+}
+[data-theme="dark"] .price-card h3 {
+  color: #fff;
+}
+[data-theme="dark"] .price-card__sub {
+  color: #d9c7ce;
 }
 .price-card__tag {
   display: inline-block;
@@ -931,12 +947,20 @@ body.lp699 {
   border-top: 1px dashed var(--line-lt, #e2d3cc);
   border-bottom: 1px dashed var(--line-lt, #e2d3cc);
   font-size: 14.5px;
+  color: #2d1f24;
+}
+[data-theme="dark"] .price-rows {
+  color: #f4e6ea;
 }
 .price-total {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
+  color: #2d1f24;
+}
+[data-theme="dark"] .price-total {
+  color: #fff;
 }
 .price-total strong {
   font-family: "Noto Serif TC", serif;
@@ -1233,12 +1257,12 @@ body.lp699 {
         <div>
           <span class="lp-pill">🔥 每週限量 4 位・高雄左營一對一</span>
           <h1>眉心緊、後腦沉、<em>眼皮好重？</em><br>60 分鐘 AI 解析 × 頭眼筋膜釋壓</h1>
-          <p class="lp-hero__lead">不用練瑜伽、不用流汗！先用 AI 看懂頭部前傾，再由老師一對一臥式手技分層放鬆。</p>
+          <p class="lp-hero__lead">不用練瑜珈、不用流汗！先用 AI 看懂頭部前傾，再由老師一對一臥式手技分層放鬆。</p>
 
           <div class="lp-offer-bar">
             <div class="lp-offer-bar__items">
-              ✦ 20 分鐘 <b>AI 智慧姿勢分析</b><br>
-              ✦ 40 分鐘 <b>臥式頭眼筋膜手技釋壓</b>（老師親自服務）
+              • 20 分鐘 <b>AI 智慧姿勢分析</b><br>
+              • 40 分鐘 <b>臥式頭眼筋膜手技釋壓</b>（老師親自服務）
             </div>
             <div class="lp-offer-bar__price">
               <small>60 分鐘新客體驗</small>
@@ -1324,7 +1348,7 @@ body.lp699 {
 
       <div class="gap-box">
         <h3>為什麼自己按太陽穴總是好一下又緊回來？</h3>
-        <p>居家手指按壓多半停在表層，較難觸及後腦底部的深層拉扯。當頭部長期前傾，張力會沿著 <b>枕下肌群 ➜ 帽狀腱膜 ➜ 顳肌 ➜ 眉骨眼周</b> 連動，先看懂姿勢偏移、再從源頭分層放鬆，體感才會更完整。</p>
+        <p>居家手指按壓多半停在表層，較難觸及後腦底部的深層拉扯。當頭部長期前傾，張力會沿著 <b>枕下肌群 → 帽狀腱膜 → 顳肌 → 眉骨眼周</b> 連動，先看懂姿勢偏移、再從源頭分層放鬆，體感才會更完整。</p>
       </div>
     </div>
   </section>
@@ -1396,7 +1420,7 @@ body.lp699 {
                   </g>
                 </svg>
               </div>
-              <span class="fascia-motion-caption" id="fasciaCaption">✦ 點選下方任一層次，查看臥式手技定向釋壓路徑</span>
+              <span class="fascia-motion-caption" id="fasciaCaption">• 點選對應層次，查看臥式手技定向釋壓路徑</span>
               <span class="fascia-motion-note">※ 臥式手技情境示意，實際於左營教室一對一進行</span>
             </div>
           </div>
@@ -1404,7 +1428,7 @@ body.lp699 {
           <div class="process-card__body">
             <h3>臥式頭眼筋膜張力網・4 階段手技釋壓</h3>
             <div class="supine-callout">
-              <strong>🛋️ 不是練瑜伽！你只要閉眼躺著休息：</strong><br>
+              <strong>🛋️ 不是練瑜珈！你只要閉眼躺著休息：</strong><br>
               此服務採<strong>臥式一對一專業手技操作</strong>，融合運動按摩、肌筋膜解剖與分層釋壓技術，由老師親自服務，依序鬆開 4 個關鍵區域：
             </div>
 
@@ -1489,11 +1513,11 @@ body.lp699 {
           <div>
             <span class="price-card__tag">🔥 每週限量 4 位・新客專屬</span>
             <h3 style="margin:0 0 4px;font-family:'Noto Serif TC',serif;font-size:20px;">60 分鐘 AI 解析 × 頭眼筋膜釋壓</h3>
-            <p style="margin:0;font-size:13.5px;color:var(--muted);">一對一專屬預約制・限首次到店體驗</p>
+            <p class="price-card__sub">一對一專屬預約制・限首次到店體驗</p>
 
             <div class="price-rows">
-              <div>✦ 20 分鐘｜AI 智慧姿勢分析＋老師當面解讀</div>
-              <div>✦ 40 分鐘｜臥式頭眼筋膜 4 層手技釋壓（老師一對一親自服務）</div>
+              <div>✓ 20 分鐘｜AI 智慧姿勢分析＋老師當面解讀</div>
+              <div>✓ 40 分鐘｜臥式頭眼筋膜 4 層手技釋壓（老師一對一親自服務）</div>
             </div>
           </div>
 
@@ -1527,7 +1551,7 @@ body.lp699 {
     <div class="wrap">
       <div class="booking-card" id="fb699FastPicker">
         <h2>預約每週限量 4 位・NT$699 體驗</h2>
-        <p class="booking-card__sub">可先點選狀態與時段（不點也能直接預約），點擊按鈕會自動帶入訊息開啟官方 LINE。</p>
+        <p class="booking-card__sub">可先點選狀態與時段（不點也能直接預約）。手機點擊將自動帶入訊息開啟 LINE，並同步複製備用，免打字直接送出。</p>
 
         <div class="picker-step">
           <span class="picker-label">① 目前最有感的狀態（選填）：</span>
@@ -1709,7 +1733,7 @@ document.querySelectorAll(".js-jump-booking").forEach(function (link) {
       document.querySelectorAll(".fascia-node").forEach(function (n) {
         n.classList.toggle("is-active", n.getAttribute("data-layer") === layer);
       });
-      if (caption && labels[layer]) caption.textContent = "✦ " + labels[layer];
+      if (caption && labels[layer]) caption.textContent = "• " + labels[layer];
     });
   });
 })();
