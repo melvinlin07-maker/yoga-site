@@ -718,12 +718,14 @@ body.lp699 {
   border-radius: 12px;
   display: block;
 }
-.teacher-card__role {
-  font-size: 11.5px;
+.teacher-card .teacher-card__role {
+  display: block;
+  font-size: 12px;
   font-weight: 700;
   color: var(--pink, #a64d74);
+  margin: 0 0 2px;
 }
-[data-theme="dark"] .teacher-card__role {
+[data-theme="dark"] .teacher-card .teacher-card__role {
   color: #f6d58b;
 }
 .teacher-card h3 {
@@ -744,7 +746,7 @@ body.lp699 {
 [data-theme="dark"] .teacher-card p {
   color: #e2d3d9;
 }
-.rating-badge {
+.teacher-card .rating-badge {
   margin-top: 10px;
   display: inline-flex;
   align-items: center;
@@ -757,7 +759,7 @@ body.lp699 {
   padding: 5px 11px;
   border-radius: 999px;
 }
-[data-theme="dark"] .rating-badge {
+[data-theme="dark"] .teacher-card .rating-badge {
   background: rgba(224, 178, 75, .18);
   border-color: rgba(224, 178, 75, .5);
   color: #f6d58b;
