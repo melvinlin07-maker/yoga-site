@@ -1458,33 +1458,8 @@ body.lp699 {
   <section class="lp-sec lp-sec--tint" id="booking">
     <div class="wrap">
       <div class="booking-card" id="fb699FastPicker">
-        <h2>預約每週限量 4 位・NT$699 體驗</h2>
-        <p class="booking-card__sub">可先點選狀態與時段（不點也能直接預約）。手機點擊將自動帶入訊息開啟 LINE，並同步複製備用，免打字直接送出。</p>
-
-        <div class="picker-step">
-          <span class="picker-label">① 目前最有感的狀態（選填）：</span>
-          <div class="picker-chips" data-picker-group="pain">
-            <button type="button" class="picker-chip" data-val="長時間看螢幕／眼睛疲勞沉重">長時間看螢幕／眼睛疲勞沉重</button>
-            <button type="button" class="picker-chip" data-val="後腦勺沉重／低頭肩頸僵硬">後腦勺沉重／低頭肩頸僵硬</button>
-            <button type="button" class="picker-chip" data-val="左右不對稱／睡醒還是很累">左右不對稱／睡醒還是很累</button>
-            <button type="button" class="picker-chip" data-val="想先看懂 AI 姿勢分析＋深層放鬆">想先看懂 AI 姿勢分析＋深層放鬆</button>
-          </div>
-        </div>
-
-        <div class="picker-step">
-          <span class="picker-label">② 方便到高雄左營的時段（選填）：</span>
-          <div class="picker-chips" data-picker-group="time">
-            <button type="button" class="picker-chip" data-val="平日白天">平日白天</button>
-            <button type="button" class="picker-chip" data-val="平日晚上">平日晚上</button>
-            <button type="button" class="picker-chip" data-val="週末時段">週末時段</button>
-            <button type="button" class="picker-chip" data-val="都可以，請推薦近期空檔">都可以，請推薦近期空檔</button>
-          </div>
-        </div>
-
-        <div class="picker-preview">
-          <small>💬 點擊下方按鈕將自動帶入這段訊息（免打字）：</small>
-          <span id="fb699PreviewText"></span>
-        </div>
+        <h2>領取本週限量 4 位・價值 NT$1,280 加贈資格</h2>
+        <p class="booking-card__sub">只要 NT$699 預約 AI 姿勢分析，即可再加贈 40 分鐘頭眼筋膜深層釋壓（價值 NT$1,280）。<br><strong>🎁 如何取得加贈資格？</strong>因老師一對一親手操作名額有限，請點擊下方按鈕進官方 LINE，由老師為您說明本週領取方式與近期空檔（免打字，點擊自動帶入訊息）。</p>
 
         <div class="booking-cta-wrap">
           <a href="#"
@@ -1494,9 +1469,9 @@ body.lp699 {
              data-cta-location="lp699_fast_picker"
              data-offer="ai_head_release_699"
              data-offer-value="699">
-            💬 先加 LINE 問這週空檔（詢問免費・絕不推銷）→
+            🎁 點此進 LINE 領取「價值 NT$1,280 加贈資格」與空檔 →
           </a>
-          <span class="booking-cta-note">✓ 絕不要求線上刷卡 ｜ ✓ 全程不強迫推銷 ｜ ✓ 先問這週有沒有適合時段</span>
+          <span class="booking-cta-note">✓ 詢問免費、絕不要求線上刷卡 ｜ ✓ 全程不強迫推銷 ｜ ✓ 每週僅限量 4 位</span>
         </div>
       </div>
 
@@ -1641,9 +1616,7 @@ document.querySelectorAll(".js-jump-booking").forEach(function (link) {
   var dockBtn = document.getElementById("fb699DockBtn");
 
   function sync() {
-    var painText = pain || "尚未勾選，想先詢問";
-    var timeText = time || "尚未勾選，請推薦近期空檔";
-    var msg = "老師您好，我想預約每週限量 4 位 NT$699【60 分鐘 AI 姿勢分析＋頭眼筋膜釋壓】（來源：" + lpSourceTag + "），目前狀態【" + painText + "】，方便時段【" + timeText + "】，想詢問可預約時間！";
+    var msg = "老師您好，我想領取本週限量 4 位【AI 姿勢分析 NT$699 ＋ 加贈價值 NT$1,280 頭眼筋膜釋壓】（來源：" + lpSourceTag + "），請問如何領取加贈資格與本週空檔？";
     if (preview) preview.textContent = msg;
     if (mainBtn) mainBtn.setAttribute("data-line-message", msg);
     if (dockBtn) dockBtn.setAttribute("data-line-message", msg);
