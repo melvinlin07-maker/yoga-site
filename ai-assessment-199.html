@@ -392,6 +392,67 @@ body.lp199 {
   color: #f6d58b;
 }
 
+/* 3 則 AI 檢測真實好評 */
+.lp-reviews-block {
+  margin-top: 28px;
+}
+.lp-reviews-block__head {
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #a64d74;
+  margin: 0 0 12px;
+}
+[data-theme="dark"] .lp-reviews-block__head {
+  color: #f6d58b;
+}
+.lp-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.lp-review-card {
+  background: #fff;
+  border: 1px solid rgba(67, 34, 47, .12);
+  border-top: 3px solid #c59132;
+  border-radius: 12px;
+  padding: 14px 15px;
+  margin: 0;
+  box-shadow: 0 6px 18px rgba(36, 19, 28, .05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+[data-theme="dark"] .lp-review-card {
+  background: #261820;
+  border-color: rgba(224, 178, 75, .24);
+  border-top-color: #e5b853;
+}
+.lp-review-card__stars {
+  color: #c59132;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+.lp-review-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #2d1f24;
+}
+[data-theme="dark"] .lp-review-card p {
+  color: #f2e5e9;
+}
+.lp-review-card cite {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b565e;
+}
+[data-theme="dark"] .lp-review-card cite {
+  color: #cbb7bf;
+}
+
 /* 區塊 3：極簡 3 題 FAQ + 收尾 CTA */
 .lp-faq {
   max-width: 720px;
@@ -583,7 +644,8 @@ body.lp199 {
 
 @media (max-width: 860px) {
   .lp-hero__grid,
-  .lp-steps-wrap {
+  .lp-steps-wrap,
+  .lp-reviews-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -710,6 +772,33 @@ body.lp199 {
             <a href="assets/reels/assessment-demo.mp4">開啟 AI 體態檢測短片</a>
           </video>
           <p class="lp-video-card__cap"><strong>穿日常服自然站好、幾秒就拍完</strong>，老師當面陪你看懂畫面，零推銷壓力。</p>
+        </div>
+      </div>
+
+      <div class="lp-reviews-block" aria-label="AI 體態檢測真實學員評價">
+        <p class="lp-reviews-block__head">★ 做過 AI 體態檢測的真實學員怎麼說（Google 評論）</p>
+        <div class="lp-reviews-grid">
+          <blockquote class="lp-review-card">
+            <div>
+              <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
+              <p>今天體驗 AI 檢測與調整，身體狀況沒有想像中的好，經過老師的調整，覺得肩頸放鬆了，腰部感覺比較鬆了，很棒的一次體驗。</p>
+            </div>
+            <cite>— 黃之柔 · Google 評論</cite>
+          </blockquote>
+          <blockquote class="lp-review-card">
+            <div>
+              <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
+              <p>用姿勢檢測來評估身體結構，讓我們進入課程後能以更標準的動作來學習，避免運動傷害產生，是很好的瑜珈運動館。</p>
+            </div>
+            <cite>— 徐芳芳 · Google 評論</cite>
+          </blockquote>
+          <blockquote class="lp-review-card">
+            <div>
+              <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
+              <p>今天體驗了 AI 姿勢檢測+一對一壁繩調整，本來肩頸僵硬、腰部痠痛，訓練完後肩頸放鬆，腰部有力，呼吸順暢。</p>
+            </div>
+            <cite>— 謝春姿 · Google 評論</cite>
+          </blockquote>
         </div>
       </div>
     </div>
