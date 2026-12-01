@@ -292,11 +292,11 @@ body.lp199 {
   color: #dfd0d5;
 }
 
-/* 區塊 2：3 步驟 20 分鐘流程 + 老師實景 */
+/* 區塊 2：3 步驟 20 分鐘流程 + 11 秒實拍短片 */
 .lp-steps-wrap {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
   align-items: center;
 }
 .lp-steps {
@@ -342,37 +342,53 @@ body.lp199 {
 [data-theme="dark"] .lp-step p {
   color: #dfd0d5;
 }
-.lp-scene-card {
-  background: #fff;
-  border: 1px solid rgba(67, 34, 47, .12);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 10px 26px rgba(36, 19, 28, .08);
+.lp-video-card {
+  background: #24131c;
+  border: 1.5px solid rgba(224, 178, 75, .44);
+  border-radius: 16px;
+  padding: 10px;
+  max-width: 300px;
+  width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 14px 32px rgba(36, 19, 28, .18);
 }
-[data-theme="dark"] .lp-scene-card {
-  background: #261820;
-  border-color: rgba(224, 178, 75, .24);
+.lp-video-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 2px;
 }
-.lp-scene-card img {
+.lp-video-card__head span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f6d58b;
+}
+.lp-video-card__head small {
+  font-size: 11px;
+  color: #eadce0;
+  background: rgba(255, 255, 255, .12);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.lp-video-card video {
   width: 100%;
   height: auto;
+  aspect-ratio: 9 / 16;
   display: block;
+  border-radius: 11px;
+  background: #140b10;
+  object-fit: cover;
 }
-.lp-scene-card__cap {
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #5c4a51;
+.lp-video-card__cap {
+  padding: 9px 4px 2px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #efe2e6;
+  text-align: center;
 }
-[data-theme="dark"] .lp-scene-card__cap {
-  color: #dfd0d5;
-}
-.lp-scene-card__cap strong {
-  color: #2d1f24;
-  display: block;
-  margin-bottom: 2px;
-}
-[data-theme="dark"] .lp-scene-card__cap strong {
+.lp-video-card__cap strong {
   color: #f6d58b;
 }
 
@@ -672,13 +688,17 @@ body.lp199 {
           </div>
         </div>
 
-        <figure class="lp-scene-card">
-          <img src="assets/teacher-explaining-tablet.webp" alt="藍老師拿平板一對一為學員白話解讀 AI 體態姿勢分析結果" width="900" height="600" loading="lazy">
-          <figcaption class="lp-scene-card__cap">
-            <strong>看懂報告，比買課更重要</strong>
-            這 20 分鐘本身就是完整的評估：你可以單純帶走自己的姿勢角度與優先觀察方向，完全沒有壓力。
-          </figcaption>
-        </figure>
+        <div class="lp-video-card" aria-label="11 秒 AI 體態檢測現場實拍短片">
+          <div class="lp-video-card__head">
+            <span>▶ 第一次做檢測？先看 11 秒實拍</span>
+            <small>點播放有聲</small>
+          </div>
+          <video id="lp199DemoVideo" width="720" height="1280" controls playsinline preload="none" poster="assets/reels/assessment-demo-cover.webp">
+            <source src="assets/reels/assessment-demo.mp4" type="video/mp4">
+            <a href="assets/reels/assessment-demo.mp4">開啟 AI 體態檢測短片</a>
+          </video>
+          <p class="lp-video-card__cap"><strong>穿日常服自然站好、幾秒就拍完</strong>，老師當面陪你看懂報告，零推銷壓力。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -773,7 +793,39 @@ var lpSourceTag = (function () {
   });
 })();
 
-/* 3. 底部浮動條：滑過 Hero 後才出現，進到收尾預約卡自動隱藏 */
+/* 3. 11 秒實拍短片 GA4 播放與完播追蹤 */
+(function trackDemoVideo() {
+  var video = document.getElementById("lp199DemoVideo");
+  if (!video) return;
+  var started = false;
+  var completed = false;
+  video.addEventListener("play", function () {
+    if (started) return;
+    started = true;
+    try {
+      if (window.gtag) {
+        gtag("event", "lp199_video_play", {
+          page_path: window.location.pathname,
+          video_title: "assessment-demo-11s"
+        });
+      }
+    } catch (e) {}
+  });
+  video.addEventListener("ended", function () {
+    if (completed) return;
+    completed = true;
+    try {
+      if (window.gtag) {
+        gtag("event", "lp199_video_complete", {
+          page_path: window.location.pathname,
+          video_title: "assessment-demo-11s"
+        });
+      }
+    } catch (e) {}
+  });
+})();
+
+/* 4. 底部浮動條：滑過 Hero 後才出現，進到收尾預約卡自動隱藏 */
 (function syncLpDock() {
   var hero = document.getElementById("lpHero");
   var booking = document.getElementById("fb199BookingBox");
