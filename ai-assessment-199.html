@@ -898,11 +898,12 @@ var lpSourceTag = (function () {
   });
 })();
 
-/* 3. 11 秒實拍短片 GA4 播放與完播追蹤 */
+/* 3. 11 秒實拍短片 GA4 與 Meta Pixel 播放、50% 進度與完播追蹤 */
 (function trackDemoVideo() {
   var video = document.getElementById("lp199DemoVideo");
   if (!video) return;
   var started = false;
+  var progress50 = false;
   var completed = false;
   video.addEventListener("play", function () {
     if (started) return;
@@ -915,6 +916,29 @@ var lpSourceTag = (function () {
         });
       }
     } catch (e) {}
+  });
+  video.addEventListener("timeupdate", function () {
+    if (progress50) return;
+    if (video.duration > 0 && (video.currentTime / video.duration) >= 0.5) {
+      progress50 = true;
+      document.documentElement.setAttribute("data-lp199-video50", "sent");
+      try {
+        if (window.fbq) {
+          fbq("trackCustom", "WatchedDemo50", {
+            content_name: "assessment-demo-11s",
+            offer: "ai_assessment_199"
+          });
+        }
+      } catch (e) {}
+      try {
+        if (window.gtag) {
+          gtag("event", "lp199_video_progress_50", {
+            page_path: window.location.pathname,
+            video_title: "assessment-demo-11s"
+          });
+        }
+      } catch (e) {}
+    }
   });
   video.addEventListener("ended", function () {
     if (completed) return;
