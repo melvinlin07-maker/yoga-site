@@ -368,6 +368,95 @@ function initScrollAndEngagementTelemetry() {
   }, 10000);
 }
 
+// 12. 銷售頁統一 Meta Pixel 深度與內容事件（ViewContent / WatchedDemo50 / Scroll75）
+function initSalesPagePixelEvents() {
+  var pageSlug = window.location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  var isSalesPage = document.body.getAttribute("data-cta-mode") === "service-first" ||
+    /^(ai-assessment-199|assessment|neck-release|ai-head-release-699|shoulder-checkup-v1|yoga-beginner-v1|classes)$/.test(pageSlug);
+  if (!isSalesPage) return;
+
+  // 標準事件：ViewContent（每頁只送一次，參數保持中性）
+  if (!document.documentElement.getAttribute("data-viewcontent")) {
+    document.documentElement.setAttribute("data-viewcontent", "sent");
+    var leadVal = Number(document.body.getAttribute("data-lead-value")) || 199;
+    try {
+      if (window.fbq) {
+        fbq("track", "ViewContent", {
+          content_name: pageSlug,
+          content_category: "yoga_session",
+          value: leadVal,
+          currency: "TWD"
+        });
+      }
+    } catch (err) {}
+  }
+
+  // 自訂深度事件 1：WatchedDemo50（有 <video> 才掛載，播放達 50% 只觸發一次）
+  var videos = document.querySelectorAll("video");
+  if (videos.length > 0 && !document.documentElement.getAttribute("data-video50")) {
+    var video50Sent = false;
+    videos.forEach(function (video) {
+      function onTimeUpdate() {
+        if (video50Sent) return;
+        if (video.duration > 0 && (video.currentTime / video.duration) >= 0.5) {
+          video50Sent = true;
+          document.documentElement.setAttribute("data-video50", "sent");
+          video.removeEventListener("timeupdate", onTimeUpdate);
+          try {
+            if (window.fbq) {
+              fbq("trackCustom", "WatchedDemo50", {
+                content_name: "yoga-demo-video",
+                offer: "yoga_session"
+              });
+            }
+          } catch (err) {}
+          try {
+            if (window.gtag) {
+              gtag("event", "video_progress_50", {
+                page_path: window.location.pathname,
+                video_title: "yoga-demo-video"
+              });
+            }
+          } catch (err) {}
+        }
+      }
+      video.addEventListener("timeupdate", onTimeUpdate);
+    });
+  }
+
+  // 自訂深度事件 2：Scroll75（頁面滾動達 75% 只觸發一次並移除監聽）
+  if (!document.documentElement.getAttribute("data-scroll75")) {
+    var scroll75Sent = false;
+    var scroll75Ticking = false;
+    function checkScroll75() {
+      scroll75Ticking = false;
+      if (scroll75Sent) return;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) return;
+      if ((window.scrollY / docHeight) >= 0.75) {
+        scroll75Sent = true;
+        document.documentElement.setAttribute("data-scroll75", "sent");
+        window.removeEventListener("scroll", onScroll75);
+        try {
+          if (window.fbq) {
+            fbq("trackCustom", "Scroll75", {
+              content_name: "yoga-landing-page",
+              offer: "yoga_session"
+            });
+          }
+        } catch (err) {}
+      }
+    }
+    function onScroll75() {
+      if (scroll75Sent || scroll75Ticking) return;
+      scroll75Ticking = true;
+      window.requestAnimationFrame(checkScroll75);
+    }
+    window.addEventListener("scroll", onScroll75, { passive: true });
+    checkScroll75();
+  }
+}
+
 // 10. 毫秒級即時關鍵字模糊搜尋與標籤過濾
 function initInstantSearch() {
   var searchInput = document.getElementById("blogSearchInput");
@@ -600,6 +689,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initTheme();
   initExitIntentModal();
   initScrollAndEngagementTelemetry();
+  initSalesPagePixelEvents();
   initInstantSearch();
   initShareButtons();
   initArticleConversionWidget();
