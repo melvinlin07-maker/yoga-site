@@ -972,6 +972,38 @@ var lpSourceTag = (function () {
   window.addEventListener("resize", update);
   update();
 })();
+
+/* 5. 頁面滾動達 75% 時送出 Meta Pixel 自訂事件（僅觸發一次） */
+(function trackScroll75() {
+  var sent = false;
+  var ticking = false;
+  function check() {
+    ticking = false;
+    if (sent) return;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) return;
+    if ((window.scrollY / docHeight) >= 0.75) {
+      sent = true;
+      document.documentElement.setAttribute("data-lp199-scroll75", "sent");
+      try {
+        if (window.fbq) {
+          fbq("trackCustom", "Scroll75", {
+            content_name: "ai-assessment-199",
+            offer: "ai_assessment_199"
+          });
+        }
+      } catch (e) {}
+      window.removeEventListener("scroll", onScroll);
+    }
+  }
+  function onScroll() {
+    if (sent || ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(check);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  check();
+})();
 </script>
 </body>
 </html>
