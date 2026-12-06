@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>週六體驗 2 堂 NT$799｜加贈價值 $689 雙重好禮・深度放鬆＋動態塑身｜鑫彥瑜珈</title>
-<meta name="description" content="高雄左營近巨蛋捷運｜零基礎友善小班制！週六體驗 2 堂 NT$799（深度放鬆＋動態塑身兩個時段可選），限首次新客再贈價值 NT$689 雙重好禮（瑜珈伸展環＋瑜珈褲），零推銷壓力。">
+<meta name="description" content="高雄左營近巨蛋。週六早上小班瑜珈體驗 2 堂 NT$799，深度放鬆與動態塑身各有時段。首次新客加贈價值 NT$689 的瑜珈伸展環與瑜珈褲，分堂領取，送完為止。">
 <link rel="preload" as="image" href="assets/sat-yoga-hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="鑫彥瑜珈">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="週六體驗 2 堂 NT$799｜加贈價值 $689 雙重好禮（瑜珈伸展環＋瑜珈褲）">
-<meta property="og:description" content="忙了一整週，週六早上換妳重啟自己！深度放鬆＋動態塑身兩個時段可選，零基礎友善小班制、高雄左營近巨蛋，限首次新客送完為止。">
+<meta property="og:description" content="週六早上留一點時間給自己。高雄左營小班瑜珈，深度放鬆與動態塑身各有時段，第一次練也可以。">
 <meta property="og:image" content="https://sinyanyoga.com.tw/assets/sat-yoga-hero.webp">
 <style>
 /* ═══ 週六體驗 2 堂 NT$799 廣告專用極簡隱形頁（3-4 屏・冷流量專用・零外部中文字型） ═══ */
@@ -313,7 +313,6 @@ body.lp799 {
   border: 1px solid rgba(67, 34, 47, .12);
   border-left: 4px solid #c59132;
   border-radius: 12px;
-  padding: 14px 16px;
   box-shadow: 0 6px 18px rgba(36, 19, 28, .05);
 }
 [data-theme="dark"] .lp-step {
@@ -321,7 +320,29 @@ body.lp799 {
   border-color: rgba(224, 178, 75, .24);
   border-left-color: #e5b853;
 }
+.lp-step summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 42px 14px 16px;
+}
+.lp-step summary::-webkit-details-marker { display: none; }
+.lp-step summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 19px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.lp-step[open] summary::after { transform: rotate(225deg); }
+[data-theme="dark"] .lp-step summary { color: #f6d58b; }
 .lp-step__tag {
+  display: block;
   font-size: 12px;
   font-weight: 800;
   color: #a64d74;
@@ -330,12 +351,13 @@ body.lp799 {
 [data-theme="dark"] .lp-step__tag {
   color: #f6d58b;
 }
-.lp-step h3 {
+.lp-step__title {
+  display: block;
   font-size: 16.5px;
-  margin: 0 0 4px;
+  font-weight: 800;
   color: #2d1f24;
 }
-[data-theme="dark"] .lp-step h3 {
+[data-theme="dark"] .lp-step__title {
   color: #fff;
 }
 .lp-step p {
@@ -343,6 +365,7 @@ body.lp799 {
   line-height: 1.65;
   color: #5c4a51;
   margin: 0;
+  padding: 0 16px 14px;
 }
 [data-theme="dark"] .lp-step p {
   color: #dfd0d5;
@@ -671,6 +694,11 @@ body.lp799 {
   .lp-dock__info span { font-size: 11px; }
   .lp-dock__btn { padding: 9px 12px; font-size: 13px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .lp799 .lp-btn-primary,
+  .lp799 .lp-dock { transition: none; }
+  .lp799 .lp-btn-primary:hover { transform: none; }
+}
 </style>
 </head>
 <body class="lp799"
@@ -705,13 +733,12 @@ body.lp799 {
     <div class="wrap">
       <div class="lp-hero__grid">
         <div>
-          <span class="lp-pill">✨ 週六早上優先保留贈品名額・零基礎友善</span>
-          <h1>忙了一整週，身體早就喊累？<br>週六早上用 2 堂課<em>換妳重啟自己</em></h1>
+          <span class="lp-pill">週六早上小班瑜珈・零基礎也能來</span>
+          <h1>忙了一整週，<br>週六早上<em>留一點時間給自己</em></h1>
 
           <div class="lp-offer-bar">
             <div class="lp-offer-bar__items">
-              • 週六 2 堂 <b>深度放鬆＋動態塑身</b>（雙時段可選）<br>
-              • 加贈 <b>$689 雙好禮</b>（瑜珈伸展環＋瑜珈褲）
+              週六早上 2 堂體驗<br><b>深度放鬆</b>與<b>動態塑身</b>各有時段<br>加贈瑜珈伸展環＋瑜珈褲（價值 NT$689）
             </div>
             <div class="lp-offer-bar__price">
               <small>限首次新客・贈品送完為止</small>
@@ -726,9 +753,9 @@ body.lp799 {
              data-line-purpose="reservation"
              data-cta-location="sat799_hero_direct"
              data-offer="sat_2class_799"
-             data-offer-value="799">💬 免打字・看本週六 $799 剩餘名額 →</a>
-          <p class="lp-hero__meta">★ Google 4.9★（91 則好評）｜零推銷壓力・高雄左營近巨蛋</p>
-          <p class="lp-hero__alt">※ 若這週六剛好有事，也可進 LINE 詢問下週六或平日早班空檔</p>
+             data-offer-value="799">用 LINE 問本週六時段與名額 →</a>
+          <p class="lp-hero__meta">Google 4.9 星｜高雄左營近巨蛋</p>
+          <p class="lp-hero__alt">週六早上優先保留贈品名額。</p>
         </div>
 
         <aside class="lp-visual-card" aria-label="鑫彥瑜珈左營小班實景與雙重好禮">
@@ -740,10 +767,10 @@ body.lp799 {
             <img src="assets/sat-yoga-hero.webp" alt="鑫彥瑜珈運動館高雄左營明亮木地板小班實景，學員輕鬆跟著老師做伸展練習" width="960" height="541" fetchpriority="high">
           </div>
           <div class="lp-perk-4grid">
-            <div class="lp-perk-4item"><b>① 深度放鬆時段</b><br>卸下一週肩頸緊繃</div>
-            <div class="lp-perk-4item"><b>② 動態塑身時段</b><br>溫和喚醒核心線條</div>
-            <div class="lp-perk-4item"><b>③ 贈瑜珈伸展環</b><br>回家也能輕鬆拉伸</div>
-            <div class="lp-perk-4item"><b>④ 贈彈性瑜珈褲</b><br>價值 $689 雙禮帶走</div>
+            <div class="lp-perk-4item"><b>深度放鬆時段</b><br>呼吸與輔具伸展</div>
+            <div class="lp-perk-4item"><b>動態塑身時段</b><br>循序練習核心出力</div>
+            <div class="lp-perk-4item"><b>瑜珈伸展環</b></div>
+            <div class="lp-perk-4item"><b>瑜珈褲</b></div>
           </div>
         </aside>
       </div>
@@ -754,44 +781,50 @@ body.lp799 {
   <section class="lp-sec lp-sec--tint">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>不用先變柔軟，<br>也能輕鬆走進瑜珈教室</h2>
-        <p>週六早上提供兩個時段自由挑選，老師依個人狀況微調動作幅度，輕鬆找回身體舒展感：</p>
+        <h2>第一次上瑜珈，從哪裡開始？</h2>
+        <p>深度放鬆與動態塑身各有時段。老師會依妳當天的狀況調整動作幅度。</p>
       </div>
 
       <div class="lp-steps-wrap">
         <div class="lp-steps">
-          <div class="lp-step">
-            <div class="lp-step__tag">時段選擇 A・深度放鬆</div>
-            <h3>把一週累積的緊繃慢慢卸下來</h3>
-            <p>從呼吸與溫和伸展切入，搭配輔具支撐讓僵硬的肩頸與背部有地方借力，不用硬凹，上完頭輕身鬆。</p>
-          </div>
-          <div class="lp-step">
-            <div class="lp-step__tag">時段選擇 B・動態塑身</div>
-            <h3>循序喚醒核心，動完清爽不硬撐</h3>
-            <p>小班制由老師巡場看動作，幫妳找到對的發力位置、避開代償與關節吃力，零基礎也能穩穩跟上節奏。</p>
-          </div>
-          <div class="lp-step">
-            <div class="lp-step__tag">新客專屬・加贈價值 $689 雙重好禮</div>
-            <h3>第 1 堂與第 2 堂各帶回一份實用好禮</h3>
-            <p>限首次到店新客、數量有限送完為止。雙重好禮（瑜珈伸展環＋瑜珈褲）採分堂領取：第一堂領一樣、第二堂再領另一樣。</p>
-          </div>
+          <details class="lp-step">
+            <summary>
+              <span class="lp-step__tag">A・深度放鬆｜09:00–10:30</span>
+              <span class="lp-step__title">從呼吸和伸展慢慢開始</span>
+            </summary>
+            <p>從坐著呼吸開始，用輔具托住身體，再慢慢伸展肩膀和背部。動到哪裡舒服，就先停在哪裡。</p>
+          </details>
+          <details class="lp-step">
+            <summary>
+              <span class="lp-step__tag">B・動態塑身｜10:40–11:40</span>
+              <span class="lp-step__title">跟著老師練核心出力</span>
+            </summary>
+            <p>老師會走到妳旁邊看動作。還抓不到出力的感覺，可以先把動作做小一點。</p>
+          </details>
+          <details class="lp-step">
+            <summary>
+              <span class="lp-step__tag">新客專屬・加贈價值 $689 雙重好禮</span>
+              <span class="lp-step__title">兩堂課各領一樣贈品</span>
+            </summary>
+            <p>首次到店的新客，第 1 堂領一樣，第 2 堂再領另一樣。瑜珈伸展環與瑜珈褲數量有限，送完為止。</p>
+          </details>
         </div>
 
         <div class="lp-video-card" aria-label="11 秒鑫彥瑜珈真實團體課實拍短片">
           <div class="lp-video-card__head">
-            <span>▶ 先看 11 秒真實團課實拍</span>
+            <span>先看 11 秒團課實拍</span>
             <small>點播放看實景</small>
           </div>
           <video id="lp799DemoVideo" width="960" height="540" controls playsinline preload="none" poster="assets/reels/sat-group-demo-cover.webp">
             <source src="assets/reels/sat-group-demo.mp4" type="video/mp4">
             <a href="assets/reels/sat-group-demo.mp4">開啟鑫彥瑜珈團課實拍短片</a>
           </video>
-          <p class="lp-video-card__cap"><strong>明亮寬敞木地板小班實景</strong>，節奏溫和不趕進度，零基礎第一次來也完全不尷尬。</p>
+          <p class="lp-video-card__cap">可以先看看老師怎麼帶，學員怎麼跟著做。</p>
         </div>
       </div>
 
       <div class="lp-reviews-block" aria-label="真實學員 Google 評價">
-        <p class="lp-reviews-block__head">★ 來上過課的真實學員怎麼說（Google 公開評論）</p>
+        <p class="lp-reviews-block__head">學員的 Google 評論</p>
         <div class="lp-reviews-grid">
           <blockquote class="lp-review-card">
             <div>
@@ -823,27 +856,27 @@ body.lp799 {
   <section class="lp-sec" id="booking">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>報名週六體驗前，最常問的 3 件事</h2>
+        <h2>報名前常見問題</h2>
       </div>
 
       <div class="lp-faq">
         <details open>
           <summary>完全沒練過瑜珈、筋骨很硬跟得上嗎？</summary>
-          <p>完全沒問題！教室裡很多學員都是零基礎、平常工作或照顧家庭忙到很少運動才開始的。小班制老師會隨時巡場調整，也會善用輔具讓動作變輕鬆，完全不需要先拉開筋才來。</p>
+          <p>第一次練也可以來。老師會看妳做起來的感覺，依需要縮小動作幅度或加上輔具。</p>
         </details>
         <details>
           <summary>週六早上兩個時段怎麼選？$689 雙重好禮怎麼領？</summary>
-          <p>週六早上設有「深度放鬆」與「動態塑身」兩個時段可挑選，進 LINE 就會傳當週確切開課時間給妳選。價值 $689 雙重好禮（瑜珈伸展環＋瑜珈褲）限首次新客、數量有限送完為止，原則上第 1 堂領第一樣、第 2 堂領第二樣。</p>
+          <p>兩種課各有時段，加 LINE 就能問當週時間。首次新客第 1 堂領一樣贈品，第 2 堂再領另一樣，送完為止。</p>
         </details>
         <details>
-          <summary>上完會被強迫推銷買課嗎？這週六剛好有事怎麼辦？</summary>
-          <p>不會強迫推銷，現場氣氛輕鬆，妳覺得喜歡、身體有感再自己決定是否續上就好。若這週六剛好排滿，也歡迎先點下方按鈕進 LINE，詢問下週六或平日早班的體驗空檔。</p>
+          <summary>可以先上兩堂，再決定要不要繼續嗎？</summary>
+          <p>可以。先上完這兩堂，覺得課程和時間適合，再決定要不要繼續。</p>
         </details>
       </div>
 
       <div class="post-faq-cta" id="fb799BookingBox">
-        <p class="post-faq-cta__title">想先確認本週六 $799 體驗<br>與雙重好禮剩餘名額？</p>
-        <p class="post-faq-cta__sub">週六早上優先保留贈品名額｜免打字、零壓力，點一下自動帶入詢問文字進官方 LINE。</p>
+        <p class="post-faq-cta__title">週六早上，哪個時段方便？</p>
+        <p class="post-faq-cta__sub">手機開 LINE 會帶入詢問文字。桌機開啟 LINE 頁面後，可貼上已複製的訊息。</p>
         <div class="post-faq-cta__actions">
           <a href="#"
              id="fb799PostFaqBtn"
@@ -852,9 +885,9 @@ body.lp799 {
              data-line-purpose="reservation"
              data-cta-location="sat799_post_faq_cta"
              data-offer="sat_2class_799"
-             data-offer-value="799">💬 免打字・看本週六 $799 剩餘名額 →</a>
+             data-offer-value="799">用 LINE 問本週六時段與名額 →</a>
         </div>
-        <p class="post-faq-cta__alt">若這週六剛好有事，也可進 LINE 詢問下週六或平日早班空檔</p>
+        <p class="post-faq-cta__alt">這週六有事，也可以問下週六或平日早班的空檔。</p>
       </div>
     </div>
   </section>
@@ -864,19 +897,19 @@ body.lp799 {
   <div class="wrap">
     <div class="lp-footer__meta">
       <a href="index.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;"><strong>鑫彥瑜珈運動館</strong></a>
-      <a href="tel:+88675567387" style="color:#f6d58b;text-decoration:underline;">📞 07-556-7387</a>
-      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">📍 高雄市左營區新庄仔路 726 號 3 樓（地圖導航）</a>
+      <a href="tel:+88675567387" style="color:#f6d58b;text-decoration:underline;">07-556-7387</a>
+      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市左營區新庄仔路 726 號 3 樓（地圖導航）</a>
     </div>
     <p>※ 本體驗課程為一般運動伸展與日常肌力練習，非醫療行為；若有急性疼痛、受傷或特殊健康狀況，請優先諮詢醫療專業人員並於課前告知老師。</p>
   </div>
 </footer>
 
 <!-- 底部浮動條（滑過 Hero 後顯示，進收尾區自動隱藏） -->
-<div class="lp-dock is-hidden" id="lpDock">
+<div class="lp-dock is-hidden" id="lpDock" inert>
   <div class="lp-dock__inner">
     <div class="lp-dock__info">
       <strong>週六 2 堂體驗 NT$799</strong>
-      <span>贈 $689 雙禮・零推銷壓力</span>
+      <span>首次新客贈品送完為止</span>
     </div>
     <a href="#"
        id="fb799DockBtn"
@@ -955,7 +988,9 @@ var lpSourceTag = (function () {
     var bookingRect = booking.getBoundingClientRect();
     var pastHero = heroRect.bottom < 120;
     var inBooking = bookingRect.top < window.innerHeight && bookingRect.bottom > 0;
-    dock.classList.toggle("is-hidden", !pastHero || inBooking);
+    var hidden = !pastHero || inBooking;
+    dock.classList.toggle("is-hidden", hidden);
+    dock.inert = hidden;
   }
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
