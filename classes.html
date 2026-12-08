@@ -1065,11 +1065,14 @@
     <h2>25 秒看教室<span class="nw">實際上課</span></h2>
   </div>
   <article class="vshow-featured" id="video-classes-intro">
-    <div class="vshow-player-wrap">
-      <video controls preload="metadata" poster="assets/reels/reel-intro-classes-cover.jpg" playsinline>
+    <div class="vshow-player-wrap" style="position:relative">
+      <video id="classesDemoVideo" controls preload="metadata" poster="assets/reels/reel-intro-classes-cover.jpg" playsinline>
         <source src="assets/reels/reel-intro-classes.mp4" type="video/mp4">
         您的瀏覽器不支援 HTML5 影片播放。
       </video>
+      <button type="button" id="classesPlayOverlay" aria-label="播放 25 秒教室實際上課影片" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(36,19,28,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點看 25 秒教室實際上課</span>
+      </button>
     </div>
     <div class="vshow-body">
       <h3>影片裡會看到什麼</h3>
@@ -1279,6 +1282,17 @@ document.querySelectorAll('[data-pick-plan]').forEach(function (btn) {
       });
     });
   });
+})();
+(function(){
+  var v = document.getElementById('classesDemoVideo');
+  var o = document.getElementById('classesPlayOverlay');
+  if (!v || !o) return;
+  o.addEventListener('click', function(){
+    o.style.display = 'none';
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  });
+  v.addEventListener('play', function(){ o.style.display = 'none'; });
 })();
 </script>
 </body>
