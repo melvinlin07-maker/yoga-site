@@ -733,12 +733,12 @@ body.lp799 {
     <div class="wrap">
       <div class="lp-hero__grid">
         <div>
-          <span class="lp-pill">週六早上小班瑜珈・零基礎也能來</span>
-          <h1>忙了一整週，<br>週六早上<em>留一點時間給自己</em></h1>
+          <span class="lp-pill">高雄左營週六小班・筋骨硬與零基礎友善</span>
+          <h1>筋骨很硬、沒練過瑜珈？<br>週六早上<em>小班帶妳慢慢鬆開</em></h1>
 
           <div class="lp-offer-bar">
             <div class="lp-offer-bar__items">
-              週六早上 2 堂體驗<br><b>深度放鬆</b>與<b>動態塑身</b>各有時段<br>加贈瑜珈伸展環＋瑜珈褲（價值 NT$689）
+              週六早上 2 堂體驗（任選時段）<br><b>09:00 深度放鬆</b>・<b>10:40 動態塑身</b><br>加贈瑜珈伸展環＋瑜珈褲（價值 NT$689）
             </div>
             <div class="lp-offer-bar__price">
               <small>限首次新客・贈品送完為止</small>
@@ -755,7 +755,7 @@ body.lp799 {
              data-offer="sat_2class_799"
              data-offer-value="799">💬 免打字・先看本週六還有沒有名額 →</a>
           <p class="lp-hero__meta">Google 4.9 星｜不綁約、不強迫推銷｜高雄左營近巨蛋</p>
-          <p class="lp-hero__alt">週六早上優先保留贈品名額。</p>
+          <p class="lp-hero__alt">先上完這 2 堂再決定要不要繼續，兩堂各領一樣贈品。</p>
         </div>
 
         <aside class="lp-visual-card" aria-label="鑫彥瑜珈左營小班實景與雙重好禮">
@@ -815,10 +815,15 @@ body.lp799 {
             <span>先看 11 秒團課實拍</span>
             <small>點播放看實景</small>
           </div>
-          <video id="lp799DemoVideo" width="960" height="540" controls playsinline preload="none" poster="assets/reels/sat-group-demo-cover.webp">
-            <source src="assets/reels/sat-group-demo.mp4" type="video/mp4">
-            <a href="assets/reels/sat-group-demo.mp4">開啟鑫彥瑜珈團課實拍短片</a>
-          </video>
+          <div style="position:relative">
+            <video id="lp799DemoVideo" width="960" height="540" controls playsinline preload="metadata" poster="assets/reels/sat-group-demo-cover.webp">
+              <source src="assets/reels/sat-group-demo.mp4" type="video/mp4">
+              <a href="assets/reels/sat-group-demo.mp4">開啟鑫彥瑜珈團課實拍短片</a>
+            </video>
+            <button type="button" id="lp799PlayOverlay" aria-label="播放 11 秒團課實拍" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(36,19,28,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
+              <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點看 11 秒真實上課畫面</span>
+            </button>
+          </div>
           <p class="lp-video-card__cap">可以先看看老師怎麼帶，學員怎麼跟著做。</p>
         </div>
       </div>
@@ -922,7 +927,7 @@ body.lp799 {
   </div>
 </div>
 
-<script src="site.js?v=20261206-pixel6"></script>
+<script src="site.js?v=20261208-top30"></script>
 <script>
 /* 1. 動態讀取網址 utm_content，區分 FB 廣告素材來源（預設 #FB799-sat） */
 var lpSourceTag = (function () {
@@ -947,7 +952,20 @@ var lpSourceTag = (function () {
 /* 3. 11 秒實拍團課短片 GA4 播放與完播追蹤（WatchedDemo50 與 video_progress_50 由 site.js 統一處理） */
 (function trackDemoVideo() {
   var video = document.getElementById("lp799DemoVideo");
+  var overlay = document.getElementById("lp799PlayOverlay");
   if (!video) return;
+  if (overlay) {
+    overlay.addEventListener("click", function () {
+      overlay.style.display = "none";
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    });
+    video.addEventListener("play", function () {
+      overlay.style.display = "none";
+    });
+  }
   var started = false;
   var completed = false;
   video.addEventListener("play", function () {
