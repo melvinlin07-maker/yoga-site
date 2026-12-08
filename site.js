@@ -839,6 +839,25 @@ document.addEventListener("DOMContentLoaded", function () {
       var lineEventName = a.getAttribute("data-line-event") || body.getAttribute("data-line-event") || "Contact";
       // 按鈕層級用途分類（同一訊號也驅動下方 Meta 的 LineClick / ReservationIntent）。
       var linePurpose = a.getAttribute("data-line-purpose") || "";
+      var offer = a.getAttribute("data-offer") || "";
+      var ctaLocation = a.getAttribute("data-cta-location") || "";
+      if (!ctaLocation) {
+        if (a.classList.contains("line-float")) {
+          ctaLocation = "float";
+        } else if (a.classList.contains("nav-cta-btn")) {
+          ctaLocation = "header_nav";
+        } else if (a.closest("footer, .site-footer")) {
+          ctaLocation = "footer";
+        } else {
+          var docHeight = Math.max(document.documentElement.scrollHeight, 1);
+          var btnTop = a.getBoundingClientRect().top + window.scrollY;
+          if (a.closest(".hero, .early-cta, .top-card, .quick-cta") || (btnTop / docHeight) <= 0.35) {
+            ctaLocation = "top_30_card";
+          } else {
+            ctaLocation = "mid_or_bottom_cta";
+          }
+        }
+      }
 
       // GA4：contact 用途的 LINE 點擊送 line_contact_click（不帶預約 value），
       // reservation 與未分類（unclassified）維持原本的 line_reservation_click，不影響其他既有頁面。
@@ -846,13 +865,23 @@ document.addEventListener("DOMContentLoaded", function () {
       var gaParams = {
         link_url: LINE_URL,
         link_text: a.textContent.trim(),
-        page_path: window.location.pathname
+        page_path: window.location.pathname,
+        cta_location: ctaLocation
       };
+      if (offer) gaParams.offer = offer;
       if (linePurpose !== "contact") {
         gaParams.value = leadValue;
         gaParams.currency = "TWD";
       }
       gtag("event", gaEventName, gaParams);
+      if (ctaLocation === "top_30_card" || /^(top|early|hero)/i.test(ctaLocation)) {
+        gtag("event", "top_card_cta_click", {
+          page_path: window.location.pathname,
+          cta_location: ctaLocation,
+          offer: offer || "none",
+          link_text: gaParams.link_text
+        });
+      }
       fbq("track", lineEventName, {
         content_name: leadName,
         content_category: leadCategory,
@@ -863,9 +892,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // ── Phase 1 shadow events (migration, does not replace legacy Lead/Contact above) ──
       // Button-level classification takes priority; unclassified buttons still get LineClick
       // (with no offer/value guessing) but never ReservationIntent.
-      // (linePurpose already read above, reused here for the Meta side.)
-      var ctaLocation = a.getAttribute("data-cta-location") || "unspecified";
-      var offer = a.getAttribute("data-offer") || "";
+      // (linePurpose, ctaLocation, offer already read above, reused here for the Meta side.)
 
       var lineClickParams = {
         page_path: window.location.pathname,
