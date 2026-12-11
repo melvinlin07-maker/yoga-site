@@ -75,7 +75,7 @@ const val=id=>($(id)&&$(id).value.trim())||'';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const saved=()=>store.get('sy-line')?{line:store.get('sy-line')}:{phone:store.get('sy-phone')};
 let cred=saved();
-let hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
+let booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
 const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -97,7 +97,7 @@ function call(action,p){
     if(res.hist){hist=res;say('FitBook 紀錄已載入。');return render()}
     if(MODE==='admin'&&cred.pin)store.set('sy-pin',cred.pin);
     if(MODE!=='admin'&&cred.phone)store.set('sy-phone',cred.phone);
-    data=res.data;if(res.msg)say(res.msg);else if(action==='view')say(MODE==='admin'?'資料已更新。':`可預約未來 ${data.rules.DAYS} 天的課；開課前 ${data.rules.BOOK_H} 小時截止預約，${data.rules.CANCEL_H} 小時截止取消。`);
+    data=res.data;booked=action==='book'&&/預約成功/.test(res.msg||'');if(res.msg)say(res.msg);else if(action==='view')say(MODE==='admin'?'資料已更新。':`可預約未來 ${data.rules.DAYS} 天的課；開課前 ${data.rules.BOOK_H} 小時截止預約，${data.rules.CANCEL_H} 小時截止取消。`);
     render();
   }).catch(e=>{document.body.classList.remove('busy');say('連線失敗：'+(e&&e.message||e)+'，請再按一次。')});
 }
@@ -124,6 +124,8 @@ const histHtml=h=>histBox('上課與預約紀錄',h.classes,r=>`<div class="li">
   +histBox('購買紀錄',h.cards,r=>`<div class="li"><span>${esc(r[0])}　${esc(r[1])} <span class="sub">${esc(r[5])}～${esc(r[6])}</span></span><span class="sub">${esc(r[2])} 堂・剩 ${esc(r[3])}・${money(r[4])}</span></div>`)
   +histBox('課卡扣堂紀錄',h.uses,r=>`<div class="li"><span>${esc(r[0])}　${esc(USE[r[2]]||r[2])} <span class="sub">${esc(r[5])} ${esc(r[6])}・${esc(r[1])}</span></span><span class="sub">${esc(r[3])} → 剩 ${esc(r[4])}</span></div>`);
 const SMARK={a:'到課',n:'未到',b:'已預約'};
+const NOTES=['建議提早 10 分鐘到，換衣服、告訴老師身體狀況。','正餐請在課前 1.5～2 小時吃完；快上課才餓，可以吃半根香蕉或兩片燕麥餅乾，不要空腹硬撐。','穿合身、有彈性的運動服。太寬鬆容易捲到繩子，不要有金屬拉鍊或釦子。','建議赤腳；要穿襪子請穿止滑五趾襪。','自備水壺和毛巾，瑜珈墊和輔具教室有。','有舊傷、開刀、高血壓、懷孕或產後，上課前一定要先告訴老師。血壓偏高且沒有規律服藥，不做倒掛動作。','上課中不舒服、頭暈、刺痛就停下來告訴老師，不用勉強。','開課前 8 小時截止預約；開課前 3 小時內不能線上取消，請直接聯絡老師。'];
+const notes=open=>`<details class="card" ${open?'open':''}><summary>上課須知</summary><ol>${NOTES.map(t=>`<li>${t}</li>`).join('')}</ol></details>`;
 function student(){
   const me=data.me,d=day();
   $('hint').textContent=me.n+'，你好';
@@ -133,7 +135,7 @@ function student(){
   if(stab===2&&data.teach)return teacherCards(data.teach)+btn('refresh','','重新整理','g');
   if(stab===1)return head+`<div class="card"><h3>接下來的課</h3>${data.up.map(u=>`<div class="li"><span>${esc(u.d)} ${esc(u.t)}　${esc(u.nm)}</span>${u.h>=data.rules.CANCEL_H?btn('cancel',u.key,'取消','g'):'<span class="sub">已過取消時限</span>'}</div>`).join('')||'<p class="sub">目前沒有預約。</p>'}</div>
     <div class="card"><h3>最近上過的課</h3>${data.past.map(u=>`<div class="li"><span>${esc(u.d)} ${esc(u.t)}　${esc(u.nm)}</span><span class="sub">${SMARK[u.s]||''}</span></div>`).join('')||'<p class="sub">還沒有紀錄。</p>'}</div>`+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的完整紀錄','g'));
-  return head+dayBar()+(d.classes.map(c=>{let b;
+  return head+notes(booked)+dayBar()+(d.classes.map(c=>{let b;
     if(c.off)b='<span class="sub">停課</span>';
     else if(c.mine)b=c.h>=data.rules.CANCEL_H?btn('cancel',c.key,'取消預約','g'):'<span class="sub">已預約（已過取消時限）</span>';
     else if(c.mywait)b=btn('unwait',c.key,`候補第 ${c.mywait} 位・退出`,'g');
@@ -173,7 +175,7 @@ const views=[
     ${m.passes.map(p=>`<div class="li"><span>${esc(p.name)}・剩 ${p.left}・期限 ${esc(p.exp||'無')}${p.exp&&p.exp<data.days.find(d=>d.o===0).date?'<span class="tag">已過期</span>':''} <span class="sub">${esc(p.src)}</span></span><span class="acts">${btn('plus',p.id,'＋1 堂','g')}${btn('minus',p.id,'－1 堂','g',p.left<1)}${btn('ext',p.id,'延期 30 天','g',!p.exp)}</span></div>
       <div class="li"><select id="tr-${esc(p.id)}" aria-label="轉移對象" style="flex:1">${opts(data.members.filter(x=>x.id!==m.id).map(x=>[x.id,x.n]))}</select>${btn('transfer',p.id,armed==='transfer'+p.id?'再按一次確認轉移':'整張轉移','g')}</div>`).join('')||'<div class="li sub">沒有課卡</div>'}
     <div class="li"><div class="sub">${m.log.map(l=>`${esc(l.at)}　${esc(l.t)}`).join('<br>')||'尚無紀錄'}</div></div>${hist&&hist.who===m.id?histHtml(hist.hist):`<div class="li">${btn('history',m.id,'看 FitBook 紀錄','g')}</div>`}`:''}</div>`).join('')}`,
-()=>`<div class="card"><h3>登記付款</h3><p class="sub">收到現金或轉帳時先登記，確認入帳後按「已收款，開卡」，堂數才會加進去。</p><div class="form"><label>會員<select id="c-m">${opts(data.members.map(m=>[m.id,m.n]))}</select></label><label>選方案<select id="c-p">${opts([['','自訂（自己填）'],...PLANS.map((p,i)=>[i,p[0]])],1)}</select></label><label>方案名稱<input id="c-n" value="3個月12堂（12週）"></label><label>堂數<input id="c-q" type="number" value="12" min="1"></label><label>期限<input id="c-e" type="date" value="${expIn(84)}"></label><label>金額<input id="c-a" type="number" value="4200" min="0"></label><label>付款方式<select id="c-w">${opts(['現金付款','現場付款（先給課卡再付款）','ATM轉帳','LINE Pay Money'].map(w=>[w,w]))}</select></label>${btn('order','','登記')}</div></div>
+()=>`<div class="card"><h3>登記付款</h3><p class="sub">收到現金或轉帳時先登記，確認入帳後按「已收款，開卡」，堂數才會加進去。</p><div class="form"><label>會員<select id="c-m">${opts(data.members.map(m=>[m.id,m.n]))}</select></label><label>選方案<select id="c-p">${opts([['','自訂（自己填）'],...PLANS.map((p,i)=>[i,p[0]])],1)}</select></label><label id="l-n" style="display:none">方案名稱<input id="c-n" value="3個月12堂（12週）"></label><label>堂數<input id="c-q" type="number" value="12" min="1"></label><label>期限<input id="c-e" type="date" value="${expIn(84)}"></label><label>金額<input id="c-a" type="number" value="4200" min="0"></label><label>付款方式<select id="c-w">${opts(['現金付款','現場付款（先給課卡再付款）','ATM轉帳','LINE Pay Money'].map(w=>[w,w]))}</select></label>${btn('order','','登記')}</div></div>
   <div class="card"><h3>待確認（${data.pay.length}）</h3>${data.pay.map(p=>`<div class="li"><span>${esc(p.mn)}・${esc(p.name)} ${p.q} 堂・${money(p.amt)}・${esc(p.way)} <span class="sub">${esc(p.at)}</span></span><span class="acts">${btn('approve',p.id,p.way.indexOf('現場付款')?'已收款，開卡':'先開卡（之後收款）')}${btn('void',p.id,armed==='void'+p.id?'確定作廢？':'作廢','g')}</span></div>`).join('')||'<p class="sub">沒有待確認的付款。</p>'}</div>
   <div class="card"><h3>已開卡、還沒收款（${data.owe.length}）</h3>${data.owe.map(p=>`<div class="li"><span>${esc(p.mn)}・${esc(p.name)}・${money(p.amt)} <span class="sub">${esc(p.ok)} 開卡</span></span><span class="acts">${btn('collect',p.id+'|c','收到現金')}${btn('collect',p.id+'|t','收到轉帳','g')}${btn('collect',p.id+'|l','收到LINE Pay','g')}</span></div>`).join('')||'<p class="sub">沒有欠款。</p>'}</div>
   <div class="card"><h3>最近開卡</h3>${data.paid.map(p=>`<div class="li"><span>${esc(p.mn)}・${esc(p.name)} ${p.q} 堂</span><span class="sub">${money(p.amt)}・${esc(p.way)}・${esc(p.ok)}</span></div>`).join('')||'<p class="sub">還沒有紀錄。</p>'}</div>`,
@@ -187,7 +189,8 @@ const views=[
   <div class="li"><span>手機號碼登入：${data.line.phone?'開放中':'已關閉'}<br><span class="sub">全部學員都綁好 LINE 後再關，關掉後知道別人手機號碼也登不進去。</span></span>${btn('phonelogin',data.line.phone?'':'1',data.line.phone?'關閉手機登入':'重新開放','g')}</div></div>
   <div class="card"><h3>LINE 通知</h3><p class="sub">狀態：${data.line.msg?'✓ 已開啟':'未開啟'}。開啟後會自動傳：候補補上、老師代約／取消、停課、開卡。只有綁了 LINE、而且有加官方帳號好友的學員收得到。每則都算官方帳號的訊息則數。</p>
   <div class="form"><label>Messaging API 的 Channel access token${data.line.msg?'（已存，不改就留空；要關閉請按右邊）':''}<input id="m-tok" type="password" autocomplete="off"></label>${btn('msgconf','','儲存')}${data.line.msg?btn('msgoff','','關閉通知','g'):''}</div>
-  <div class="li"><span>每天晚上 8 點提醒明天的課：${data.line.remind?'開啟中':'關閉'}<br><span class="sub">每位有課的學員一則，課多的月份則數會比較多。</span></span>${btn('remind',data.line.remind?'':'1',data.line.remind?'關閉提醒':'開啟提醒','g',!data.line.msg&&!data.line.remind)}</div></div>
+  <div class="li"><span>每天晚上 8 點提醒明天的課：${data.line.remind?'開啟中':'關閉'}<br><span class="sub">每位有課的學員一則，課多的月份則數會比較多。</span></span>${btn('remind',data.line.remind?'':'1',data.line.remind?'關閉提醒':'開啟提醒','g',!data.line.msg&&!data.line.remind)}</div>
+  <div class="li"><span>課卡到期／快用完提醒：${data.line.expiry?'開啟中':'關閉'}<br><span class="sub">晚上 8 點檢查。到期前 30 天（14 天、30 天的短卡為前 5、7 天）、或只剩 2 堂時傳，每張卡各傳一次。</span></span>${btn('expiry',data.line.expiry?'':'1',data.line.expiry?'關閉提醒':'開啟提醒','g',!data.line.msg&&!data.line.expiry)}</div></div>
   <div class="card"><h3>匯入 FitBook 剩餘堂數</h3><p class="sub">FitBook「課卡使用報表」按下載 → 用 Excel 打開 → 全選（含標題列）複製 → 貼在下面。只會匯入「使用中」的卡；同一張卡重複匯入會覆蓋，不會變兩張；同名會員會列出來請你手動處理。</p>
   <textarea id="imp" aria-label="貼上報表內容"></textarea><div class="acts">${btn('import','','匯入')}</div></div>
   <div class="card"><h3>資料在哪裡</h3><p class="sub">所有資料都在你 Google 雲端硬碟的試算表裡。試算表有版本紀錄，改錯可以還原（檔案 → 版本記錄）。</p><a href="${esc(data.sheet)}" target="_blank" rel="noopener">打開資料試算表</a></div>
@@ -201,7 +204,7 @@ function tplRow(x){
 function teacherCards(t){
   const d=day(t.days);
   return dayBar(t.days)+`<p class="sub">${esc(d.date)}・${esc(t.name)} 老師的課</p>`+(d.classes.map(c=>`<div class="card"><div class="row"><h3>${esc(c.t)}　${esc(c.nm)}</h3><b>${c.r.length}/${c.cap} 人</b></div>
-    ${c.off?'<div class="sub">已停課</div>':''}
+    <div class="sub">${c.off?'已停課':'上課名單'}</div>
     ${c.r.map(x=>`<div class="li"><span>${esc(x.n)}${x.note?` <span class="sub">${esc(x.note)}</span>`:''}</span></div>`).join('')||'<div class="li sub">還沒有人預約</div>'}
     ${c.wl.length?`<div class="li sub">候補：${c.wl.map(esc).join('、')}</div>`:''}</div>`).join('')||'<p>這天沒有你的課。</p>');
 }
@@ -225,7 +228,7 @@ const payload={
   newmember:()=>({n:val('n-n'),phone:val('n-p'),sos:val('n-s')}),editmember:v=>({id:v,n:val('e-nm'),phone:val('e-p'),sos:val('e-s'),note:val('e-n')}),
   order:()=>({m:val('c-m'),name:val('c-n'),q:val('c-q'),exp:val('c-e'),amt:val('c-a'),way:val('c-w')}),approve:v=>({id:v}),collect:v=>({id:v.split('|')[0],w:v.split('|')[1]}),void:v=>({id:v}),
   history:v=>({id:v}),plus:v=>({id:v}),minus:v=>({id:v}),ext:v=>({id:v}),transfer:v=>({id:v,to:val('tr-'+v)}),import:()=>({text:$('imp').value}),wipe:()=>({}),
-  setteacher:v=>({id:v,name:val('e-tea')}),unline:v=>({id:v}),testpush:v=>({id:v}),lineconf:()=>({id:val('l-id'),secret:val('l-sec')}),msgconf:()=>({token:val('m-tok')}),remind:v=>({on:!!v}),phonelogin:v=>({on:!!v}),
+  setteacher:v=>({id:v,name:val('e-tea')}),unline:v=>({id:v}),testpush:v=>({id:v}),lineconf:()=>({id:val('l-id'),secret:val('l-sec')}),msgconf:()=>({token:val('m-tok')}),remind:v=>({on:!!v}),expiry:v=>({on:!!v}),phonelogin:v=>({on:!!v}),
   bind:()=>({phone:val('phone'),ln:store.get('sy-lname')||''}),join:()=>({n:val('j-n'),phone:val('j-p'),sos:val('j-s'),ln:store.get('sy-lname')||''})
 };
 document.addEventListener('click',e=>{
@@ -245,7 +248,7 @@ document.addEventListener('click',e=>{
   if(CONFIRM[a]&&armed!==a+v){armed=a+v;say(a==='off'?'停課會退還這堂所有人的堂數。':a==='wipe'?'這會清掉全部會員、堂數和預約。':'請再按一次確認。');return render()}
   armed='';if(a==='editclass')edit=null;call(a,payload[a](v));
 });
-document.addEventListener('change',e=>{if(e.target.id!=='c-p')return;const p=PLANS[e.target.value]||(e.target.value===''?['','','',0]:null);if(!p)return;$('c-n').value=p[0];$('c-q').value=p[1];$('c-a').value=p[2];$('c-e').value=p[3]?expIn(p[3]):''});
+document.addEventListener('change',e=>{if(e.target.id!=='c-p')return;const p=PLANS[e.target.value]||(e.target.value===''?['','','',0]:null);if(!p)return;$('l-n').style.display=e.target.value===''?'':'none';$('c-n').value=p[0];$('c-q').value=p[1];$('c-a').value=p[2];$('c-e').value=p[3]?expIn(p[3]):''});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.toLowerCase();document.querySelectorAll('.mem').forEach(c=>c.hidden=!c.dataset.k.includes(q))}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pin'||e.target.id==='phone')){e.preventDefault();document.querySelector('[data-a=login],[data-a=bind]').click()}});
 const qs=new URLSearchParams(location.search),cb={code:qs.get('code'),state:qs.get('state'),error:qs.get('error')};
