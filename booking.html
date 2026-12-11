@@ -47,6 +47,11 @@ label{font-size:13px;color:var(--mut);display:block}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .figs div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .figs b{display:block;font:900 24px "Noto Serif TC",serif}
+.hero{border:2px solid var(--plum)}.hero .figs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.hero .figs b{font-size:clamp(17px,4.2vw,28px);color:var(--plum);overflow-wrap:anywhere}
+.prog{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--plum)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.tiles button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;color:var(--ink);cursor:pointer}.tiles button[aria-pressed=true]{border:2px solid var(--plum)}.tiles b{display:block;font:900 26px "Noto Serif TC",serif;color:var(--plum)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px}@media(max-width:720px){.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 #msg{position:fixed;left:0;right:0;bottom:0;background:var(--soft);border-top:2px solid var(--gold);padding:10px 16px;font-size:14px;text-align:center;min-height:44px}
 body.busy main{opacity:.55;pointer-events:none}
@@ -79,7 +84,7 @@ const val=id=>($(id)&&$(id).value.trim())||'';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const saved=()=>store.get('sy-line')?{line:store.get('sy-line')}:{phone:store.get('sy-phone')};
 let cred=saved();
-let rp={kind:'sum',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:''},bedit='',pedit='',mf='',nt='book',ctr=0,mine=false,booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
+let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:''},bedit='',pedit='',mf='',nt='book',ctr=0,mine=false,booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
 const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -280,11 +285,23 @@ function rptLoad(){
 const rptHead=()=>`<div class="chips">${RPT.map(([k,t])=>btn('rk',k,t,rp.kind===k?'':'g')).join('')}</div>`;
 const figs=a=>`<div class="figs">${a.map(([t,v])=>`<div><b>${v}</b><span class="sub">${t}</span></div>`).join('')}</div>`;
 const bars=(a,val,label)=>{const max=Math.max(1,...a.map(val));return a.map(x=>`<div class="bar"><span>${esc(x.k)}</span><span><i style="width:${Math.round(val(x)*100/max)}%"></i></span><span>${label(x)}</span></div>`).join('')||'<p class="sub">這段期間沒有資料。</p>'};
+/* 圖表（SVG，不用外部套件）：items＝[{k,...}]，ser＝[{f:取值,c:顏色,n:名稱}]，line＝折線 */
+const CL={plum:'#6d3a4c',gold:'#C6A15B',ok:'#2f7a52',bad:'#b4423a'};
+function chart(items,ser,o){o=o||{};if(!items.length)return'<p class="sub">這段期間沒有資料。</p>';
+  const n=items.length,step0=o.line?34:ser.length*12+16,W=Math.max(620,n*step0+56),H=230,L=52,B=40,T=12,raw=Math.max(1,...items.flatMap(x=>ser.map(s=>s.f(x)||0)));
+  const mag=Math.pow(10,Math.floor(Math.log10(raw))),max=Math.ceil(raw/mag*2)/2*mag,y=v=>T+(H-T-B)*(1-(v||0)/max),gw=(W-L-8)/n,fmt=o.fmt||(v=>Math.round(v).toLocaleString());
+  let g='';for(let i=0;i<=4;i++){const v=max*i/4;g+=`<line x1="${L}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" stroke="#ecdcde"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#5f4b53">${fmt(v)}</text>`}
+  const every=Math.max(1,Math.ceil(n/Math.floor((W-L)/56)));
+  items.forEach((x,i)=>{const cx=L+gw*i+gw/2;if(i%every===0)g+=`<text x="${cx}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="#5f4b53">${esc(o.lab?o.lab(x):x.k)}</text>`;
+    if(!o.line){const bw=Math.min(26,gw*.75/ser.length);ser.forEach((s,j)=>{const v=s.f(x)||0,bx=cx-bw*ser.length/2+bw*j;g+=`<rect x="${bx}" y="${y(v)}" width="${bw-1}" height="${Math.max(0,H-B-y(v))}" fill="${s.c}" rx="2"><title>${esc(x.k)} ${esc(s.n)}：${fmt(v)}</title></rect>`})}});
+  if(o.line)ser.forEach(s=>{const pts=items.map((x,i)=>[L+gw*i+gw/2,y(s.f(x))]);g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${s.c}"><title>${esc(items[i].k)} ${esc(s.n)}：${fmt(s.f(items[i]))}</title></circle>`).join('')});
+  return`<div class="legend">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div><div class="scroll${o.end?' end':''}"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ser.map(s=>s.n).join('、'))}">${g}</svg></div>`}
+const rank=(a,val,label)=>a.map((x,i)=>`<div class="li"><span><b>${i+1}</b>　${esc(x.k)}</span><b>${label(x)}</b></div>`).join('')||'<p class="sub">沒有資料。</p>';
 const pick=(f,all,list)=>`<label>${all}<select data-f="${f}">${opts([['','全部'],...list.map(x=>[x,x])],rp[f])}</select></label>`;
 /* 欄位：[標題, 取值]。畫面和下載用同一份，數字才不會對不起來。 */
 function cols(){return{
   classes:[['狀態',r=>r.st],['日期',r=>r.date],['星期',r=>'週'+WD[new Date(r.date+'T12:00:00').getDay()]],['時間',r=>r.t],['課程',r=>r.nm],['老師',r=>r.te],['預約',r=>r.book+' / '+(r.cap||'—')],['取消',r=>r.cancel],['缺席',r=>r.noshow],['候補',r=>r.wait]],
-  cards:[['會員',r=>r.n],['狀態',r=>r.st],['課卡',r=>r.name],['類型',r=>r.kind],['總堂數',r=>r.q],['上課次數',r=>r.times],['已使用',r=>r.used],['預約中',r=>r.book],['未使用',r=>r.left],['購買日',r=>r.buy],['期限',r=>r.exp],['剩餘天數',r=>r.days==null?'':r.days<0?'已過期':r.days],['未實現收益',r=>r.value]],
+  cards:[['會員',r=>r.n],['狀態',r=>r.st],['課卡',r=>r.name],['類型',r=>r.kind],['總堂數',r=>r.q],['上課次數',r=>r.times],['已使用',r=>r.used],['預約中',r=>r.book],['未使用',r=>r.left],['購買日',r=>r.buy],['期限',r=>r.exp],['剩餘天數',r=>r.days==null?'':r.days<0?'已過期':r.days],['未實現收益(定價)',r=>r.value],['未實現收益(實收)',r=>r.paid],['每月上課',r=>r.pace],['照速度可能過期(堂)',r=>r.risk],['資料來源',r=>r.src]],
   detail:[['日期',r=>r.date],['會員',r=>r.n],['課卡',r=>r.name],['課卡ID',r=>r.id||''],['動作',r=>r.act],['金額',r=>r.amt],['付款方式',r=>r.way+(r.last5?' 後五碼 '+r.last5:'')],['狀態',r=>r.st]],
   sales:[['日期',r=>r.date],['會員',r=>r.n],['方案',r=>r.name],['堂數',r=>r.q],['金額',r=>r.amt],['付款方式',r=>r.way],['狀態',r=>r.st]],
   members:[['加入日期',r=>r.date],['會員',r=>r.n]]}[rp.kind]}
@@ -316,27 +333,49 @@ function rptBody(){
     +figs([['課程數量',rows.length],['停課數量',off],['滿班數量',rows.filter(r=>r.st==='滿班').length],['開課率',rows.length?Math.floor(ran*100/rows.length)+'%':'—'],['預約人次',sum(r=>r.book)],['取消',sum(r=>r.cancel)],['缺席',sum(r=>r.noshow)],['平均每堂',ran?(sum(r=>r.book)/ran).toFixed(1)+' 人':'—']])
     +tips((()=>{const a=Object.values(slot).filter(x=>x.c>1).sort((a,b)=>a.s/a.c-b.s/b.c),t=[];if(a.length>1){t.push(`平均人數最少：${a[0].k}（${(a[0].s/a[0].c).toFixed(1)} 人）。考慮換時段、併班或加強招生。`);const z=a[a.length-1];t.push(`最熱門：${z.k}（${(z.s/z.c).toFixed(1)} 人）。常滿班可以考慮加開。`)}const bk=sum(r=>r.book),cx=sum(r=>r.cancel);if(bk+cx)t.push(`每 100 次預約約有 ${Math.round(cx*100/(bk+cx))} 次取消。`);return t})())
     +`<details class="card"><summary>各時段平均人數（由少到多）</summary>${bars(Object.values(slot).sort((a,b)=>a.s/a.c-b.s/b.c),x=>x.s/x.c,x=>(x.s/x.c).toFixed(1)+' 人')}</details>`+table(rows)}
-  if(k==='cards'){const limit=ymd(new Date(Date.now()+30*864e5)),soon=d.rows.filter(r=>r.st==='使用中'&&r.exp&&r.exp<=limit),tl=soon.length?[`${soon.length} 張課卡 30 天內到期，還有 ${soon.reduce((a,r)=>a+r.left,0)} 堂沒上（約 ${money(soon.reduce((a,r)=>a+r.value,0))}）。現在提醒他們上課或續約。`]:[];
-    const rows=filtered(),sum=f=>rows.reduce((a,r)=>a+f(r),0),q=sum(r=>r.q);
-    return `<div class="card"><div class="form">${pick('kd','方案類型',['堂數方案','體驗方案'])}${pick('nm','課卡',uniq(r=>r.name))}${pick('st','狀態',['未開通','使用中','已用完','已過期'])}<label>快到期<select data-f="rd">${opts([['','全部'],['14','剩餘 14 天內'],['30','剩餘 30 天內']],rp.rd)}</select></label>${search}</div></div>`
-    +figs([['課卡銷售數量',rows.length.toLocaleString()],['未使用堂數',sum(r=>r.left).toLocaleString()],['已使用比例',q?Math.round(sum(r=>r.used)*100/q)+'%':'—'],['未實現收益',money(Math.round(sum(r=>r.value)))],['預約中堂數',sum(r=>r.book)],['其中已過期的金額',money(Math.round(sum(r=>r.st==='已過期'?r.value:0)))]])
-    +`<p class="sub">上面的數字會跟著篩選改變。未使用不含預約中；已使用含預約中；未實現收益＝未使用堂數×方案定價÷堂數，算法跟 FitBook 一致。點表頭可以排序。</p>`+tips(tl)+table(rows.map(r=>Object.assign({},r,{value:Math.round(r.value)})))}
+  if(k==='cards'){const limit=ymd(new Date(Date.now()+30*864e5)),soon=d.rows.filter(r=>r.st==='使用中'&&r.exp&&r.exp<=limit),tl=soon.length?[`${soon.length} 張課卡 30 天內到期，還有 ${soon.reduce((a,r)=>a+r.left,0)} 堂沒上（約 ${money(Math.round(soon.reduce((a,r)=>a+r.paid,0)))}）。現在提醒他們上課或續約。`]:[];
+    const rows=filtered(),sum=f=>rows.reduce((a,r)=>a+f(r),0),q=sum(r=>r.q),S=(a,f)=>a.reduce((x,r)=>x+f(r),0),grp=st=>d.rows.filter(r=>r.st===st);
+    const A=grp('使用中'),U=grp('未開通'),E=grp('已過期'),aq=S(A,r=>r.q),au=S(A,r=>r.used),R=A.filter(r=>r.risk>0).sort((a,b)=>b.riskV-a.riskV);
+    const hero=`<div class="card hero"><h3>現在有效的課卡（使用中）</h3>
+      ${figs([['有效課卡',A.length+' 張'],['總堂數',aq.toLocaleString()],['已使用（含預約中）',au.toLocaleString()],['還沒上',S(A,r=>r.left).toLocaleString()+' 堂']])}
+      <div class="prog" title="已使用 ${aq?Math.round(au*100/aq):0}%"><i style="width:${aq?Math.round(au*100/aq):0}%"></i></div><p class="sub">已使用 ${aq?Math.round(au*100/aq):0}%，其中 ${S(A,r=>r.book)} 堂是已經約好、還沒上的課。</p>
+      ${figs([['未實現收益（實收）',money(Math.round(S(A,r=>r.paid)))],['未實現收益（FitBook 算法）',money(Math.round(S(A,r=>r.value)))],['照目前速度可能過期',S(A,r=>r.risk)+' 堂'],['可能過期的金額',money(Math.round(S(A,r=>r.riskV)))]])}
+      <p class="sub"><b>實收</b>＝學員真的付了的錢 ÷ 堂數 × 還沒上的堂數，也就是「錢已經收了、課還欠學員的」，打折、贈送都算進去，比較準。<b>FitBook 算法</b>用方案定價算，會比實收高一些，留著方便跟 FitBook 對數字。<b>可能過期</b>＝照這張卡到目前的上課速度，到期前上不完的堂數。</p>
+      <div class="li"><span>還沒開始的卡（未開通）</span><b>${U.length} 張・${S(U,r=>r.left)} 堂・${money(Math.round(S(U,r=>r.paid)))}</b></div>
+      <div class="li"><span>已過期、還剩堂數（不會再實現）</span><b>${E.length} 張・${S(E,r=>r.left)} 堂・${money(Math.round(S(E,r=>r.paid)))}</b></div>
+      ${d.imp?`<p class="sub">FitBook 的課卡剩餘堂數是 ${esc(d.imp.slice(0,16))} 匯入的。在那之後學員在 FitBook 上的課，這裡還沒扣，所以會比 FitBook 多一點；正式切換前會重新匯入一次就會一致。</p>`:''}</div>
+      <details class="card" ${R.length?'':'hidden'}><summary>可能過期的卡（${R.length} 張，金額大的在前）：提醒他們來上課</summary>${R.slice(0,40).map(r=>`<div class="li"><span><b>${esc(r.n)}</b> ${esc(r.name)}<br><span class="sub">剩 ${r.left} 堂、${r.days} 天到期，每月上 ${r.pace} 堂</span></span><b>可能過期 ${r.risk} 堂・${money(Math.round(r.riskV))}</b></div>`).join('')}</details>
+      <h3>依條件查詢</h3>`;
+    return hero+`<div class="card"><div class="form">${pick('kd','方案類型',['堂數方案','體驗方案'])}${pick('nm','課卡',uniq(r=>r.name))}${pick('st','狀態',['未開通','使用中','已用完','已過期'])}<label>快到期<select data-f="rd">${opts([['','全部'],['14','剩餘 14 天內'],['30','剩餘 30 天內']],rp.rd)}</select></label>${search}</div></div>`
+    +figs([['課卡數量',rows.length.toLocaleString()],['未使用堂數',sum(r=>r.left).toLocaleString()],['已使用比例',q?Math.round(sum(r=>r.used)*100/q)+'%':'—'],['未實現收益（實收）',money(Math.round(sum(r=>r.paid)))],['未實現收益（FitBook 算法）',money(Math.round(sum(r=>r.value)))],['預約中堂數',sum(r=>r.book)]])
+    +`<p class="sub">上面的數字會跟著篩選改變。未使用不含預約中；已使用含預約中；未實現收益＝未使用堂數×方案定價÷堂數，算法跟 FitBook 一致。點表頭可以排序。</p>`+tips(tl)+table(rows.map(r=>Object.assign({},r,{value:Math.round(r.value),paid:Math.round(r.paid)})))}
   if(k==='sales'){const s=d.sum;
-    return dates+figs([['銷售總額',money(s.total)],['比上一期',s.diff===null?'—':(s.diff>0?'+':'')+s.diff+'%'],['銷售筆數',s.count],['應收帳款(未收)',money(s.owe)],['待確認款項',money(s.pending)],['開課收益(預估)',money(s.income)],['老師薪資(應付)',money(s.salary)],['過期課卡收益',money(s.expired)],['預估獲利',money(s.profit)],['收款扣薪資',money(s.cash)],['上掉堂數',s.lessons]])
+    const ser=(()=>{const paid=d.rows.filter(r=>r.st==='已收款'),days=Math.round((new Date(rp.to)-new Date(rp.from))/864e5)+1,m=rp.gran==='m'||(!rp.gran&&days>62),g={};
+      paid.forEach(r=>{const k=m?r.date.slice(0,7):r.date;g[k]=(g[k]||0)+r.amt});
+      if(!m&&days<=62){const out=[];for(let i=0;i<days;i++){const k=addD(rp.from,i);out.push({k,amt:g[k]||0})}return out}
+      return Object.keys(g).sort().map(k=>({k,amt:g[k]}))})();
+    return dates+`<div class="card hero">${figs([['銷售總額',money(s.total)],['開課收益（預估）',money(s.income)],['老師薪資（應付）',money(s.salary)],['預估獲利',money(s.profit)]])}<div class="row"><span class="sub">預估獲利＝開課收益－老師薪資＋過期課卡收益 ${money(s.expired)}（跟 FitBook 同）。比上一期 ${s.diff===null?'—':(s.diff>0?'+':'')+s.diff+'%'}。</span>${btn('inccsv','','下載開課收益明細','g',!d.income.length)}</div></div>
+    <div class="two"><div class="card"><div class="row"><h3>${ser.length&&ser[0].k.length===7?'每月':'每日'}營業額</h3><div class="chips">${[['','自動'],['d','每日'],['m','每月']].map(([v,t])=>btn('gran',v,t,rp.gran===v?'':'g')).join('')}</div></div>${chart(ser,[{f:x=>x.amt,c:CL.ok,n:'營業額'}],{lab:x=>x.k.length===10?x.k.slice(5).replace('-','/'):x.k})}</div>
+    <div class="card"><h3>會員購買排名</h3>${rank(d.buyers,x=>x.amt,x=>money(x.amt))}</div></div>
+    <div class="card"><h3>課卡銷售排名</h3>${rank(d.plans,x=>x.c,x=>x.c+' 張・'+money(x.amt))}</div>`
     +tips(d.tips)
-    +`<div class="card"><h3>老師薪資與收益</h3><div class="scroll"><table class="tbl"><tr><th>老師</th><th>開課堂數</th><th>平均人數</th><th>開課率</th><th>累計薪資</th><th>開課收益</th><th>教室收益</th></tr>${d.teachers.map(x=>`<tr><td>${esc(x.k)}</td><td>${x.held}</td><td>${x.avg}</td><td>${x.rate}%</td><td>${money(x.pay)}</td><td>${money(x.income)}</td><td>${money(x.net)}</td></tr>`).join('')}</table></div><p class="sub">教室收益＝開課收益－薪資（跟 FitBook 同）。開課收益＝每堂上課的人各算一堂，單價用方案定價÷堂數。薪資金額可在「設定與匯入」改。</p><div class="row">${btn('inccsv','','下載開課收益明細','g',!d.income.length)}</div></div>`
+    +`<div class="card"><h3>老師薪資與收益</h3><div class="scroll"><table class="tbl"><tr><th>老師</th><th>開課堂數</th><th>平均人數</th><th>開課率</th><th>累計薪資</th><th>開課收益</th><th>教室收益</th></tr>${d.teachers.map(x=>`<tr><td>${esc(x.k)}</td><td>${x.held}</td><td>${x.avg}</td><td>${x.rate}%</td><td>${money(x.pay)}</td><td>${money(x.income)}</td><td>${money(x.net)}</td></tr>`).join('')}</table></div><p class="sub">教室收益＝開課收益－薪資（跟 FitBook 同）。開課收益＝每堂上課的人各算一堂，單價用方案定價÷堂數。薪資金額可在「設定與匯入」改。</p></div>
+    <details class="card"><summary>更多數字</summary>${figs([['銷售筆數',s.count],['應收帳款（未收）',money(s.owe)],['待確認款項',money(s.pending)],['過期課卡收益',money(s.expired)],['收款扣薪資',money(s.cash)],['上掉堂數',s.lessons]])}</details>`
     +(()=>{const pr=d.payroll.filter(x=>!rp.pt||x.te===rp.pt),tot=pr.reduce((a,x)=>a+x.pay,0);
       return`<div class="card"><div class="row"><h3>老師薪資明細（${esc(rp.from)}～${esc(rp.to)}）</h3>${btn('paycsv','','下載薪資明細','g',!pr.length)}</div><div class="form"><label>老師<select data-f="pt">${opts([['','全部老師'],...[...new Set(d.payroll.map(x=>x.te))].map(x=>[x,x])],rp.pt)}</select></label></div>
       <p class="sub">共 ${pr.length} 堂，薪資合計 ${money(tot)}。上課人數＝預約扣掉未到。上面日期選「上月」就是上個月的薪資單。</p>
       <div class="scroll"><table class="tbl"><tr><th>日期</th><th>時間</th><th>課程</th><th>老師</th><th>上課人數</th><th>薪資</th></tr>${pr.slice(0,rp.n).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.t)}</td><td>${esc(x.nm)}</td><td>${esc(x.te)}</td><td>${x.came}</td><td>${money(x.pay)}</td></tr>`).join('')}</table></div>${pr.length>rp.n?`<div class="li">${btn('more','',`再顯示 100 筆（還有 ${pr.length-rp.n} 筆）`,'g')}</div>`:''}</div>`})()
     +fold('還沒收到的款項',d.owe.map(x=>({n:x.n,why:`${x.name}・${money(x.amt)}・${x.date}`})),'沒有欠款。')
-    +`<div class="card"><div class="row"><h3>營業額</h3><div class="chips">${[['','自動'],['d','每日'],['m','每月']].map(([v,t])=>btn('gran',v,t,rp.gran===v?'':'g')).join('')}</div></div>${bars(rp.gran?(()=>{const g={};d.rows.filter(r=>r.st==='已收款').forEach(r=>{const k=rp.gran==='m'?r.date.slice(0,7):r.date;g[k]=(g[k]||0)+r.amt});return Object.keys(g).sort().map(k=>({k,amt:g[k]}))})():d.series,x=>x.amt,x=>money(x.amt))}</div><div class="card"><h3>課卡銷售排名</h3>${bars(d.plans,x=>x.c,x=>x.c+' 筆／'+money(x.amt))}</div><div class="card"><h3>會員購買排名</h3>${bars(d.buyers,x=>x.amt,x=>money(x.amt))}</div>`}
+}
   if(k==='detail'){const s=d.sum;return dates+figs([['數量',d.rows.length],['購買課卡',money(s.bought)],['課卡異動',money(s.changed)],['銷售總額',money(s.total)]])+`<div class="card"><div class="form">${pick('nm','課卡',uniq(r=>r.name))}${pick('way','付款方式',uniq(r=>r.way))}${pick('te','動作',uniq(r=>r.act))}${pick('st','狀態',['已收款','未收款'])}${search}</div></div>`+table(filtered())}
   const s=d.sum,f=d.funnel.find(x=>x.n===rp.fn)||d.funnel[0],sel_=d.types.find(x=>x.k===rp.who);
   const pc=(a,b)=>b?Math.round(a*100/b)+'%':'—',sumF=d.freq.reduce((a,x)=>a+x.c,0);
-  return dates+figs([['會員總數',s.total],['期間新會員',s.joined],['期間有來上課',s.came],['手上有可用課卡',s.holding]])+tips(d.tips)
-    +`<div class="card"><h3>會員狀態（點一下看名單；跟 FitBook 一樣各類可重疊）</h3><div class="chips">${d.types.map(x=>btn('who',x.k,`${x.k} ${x.list.length}`,rp.who===x.k?'':'g')).join('')}</div>${sel_?`<p class="sub">${esc(sel_.why)}</p>${sel_.list.slice(0,100).map(m=>`<div class="li"><b>${esc(m.n)}</b><span class="sub">${m.join?'加入 '+esc(m.join)+'・':''}剩 ${m.bal} 堂・${m.last?'最後上課 '+esc(m.last):'沒有上課紀錄'}</span></div>`).join('')}`:'<p class="sub">定義寫在各名單上方。</p>'}</div>`
-    +`<div class="card"><h3>新進會員統計・會員預約統計（每月）</h3><div class="scroll"><table class="tbl"><tr><th>月份</th><th>新註冊</th><th>流出</th><th>上課會員數</th><th>預約總次數</th><th>實際上課人次</th><th>每人平均</th></tr>${d.trend.slice().reverse().map(x=>`<tr><td>${x.k}</td><td>${x.joined}</td><td>${x.lost}</td><td>${x.who}</td><td>${x.booked}</td><td>${x.times}</td><td>${x.came?(x.times/x.came).toFixed(1):'—'}</td></tr>`).join('')}</table></div><p class="sub">流出＝最後一堂課落在那個月、之後沒再上課的人（跟 FitBook 同）。預約總次數含未來已約、不含取消。</p></div>`
+  return dates+`<div class="tiles">${d.types.map(x=>`<button data-a="who" data-v="${esc(x.k)}" aria-pressed="${rp.who===x.k}"><span class="sub">${esc(x.k)}會員</span><b>${x.list.length}</b><span class="sub">點我看名單</span></button>`).join('')}</div>`
+    +`<div class="card"><h3>會員狀態名單（跟 FitBook 一樣各類可重疊）</h3>${sel_?`<p class="sub">${esc(sel_.why)}</p>${sel_.list.slice(0,100).map(m=>`<div class="li"><b>${esc(m.n)}</b><span class="sub">${m.join?'加入 '+esc(m.join)+'・':''}剩 ${m.bal} 堂・${m.last?'最後上課 '+esc(m.last):'沒有上課紀錄'}</span></div>`).join('')}`:'<p class="sub">點上面的方塊看名單。</p>'}</div>`
+    +figs([['會員總數',s.total],['期間新會員',s.joined],['期間有來上課',s.came],['手上有可用課卡',s.holding]])+tips(d.tips)
+    +`<div><div class="card"><h3>新進會員統計（每月）</h3>${chart(d.trend,[{f:x=>x.joined,c:CL.ok,n:'新註冊會員'},{f:x=>x.lost,c:CL.bad,n:'流出會員'}],{line:true,end:true})}</div>
+    <div class="card"><h3>會員預約統計（每月）</h3>${chart(d.trend,[{f:x=>x.who,c:CL.plum,n:'上課會員數'},{f:x=>x.booked,c:CL.gold,n:'會員預約總次數'}],{end:true})}</div></div>
+    <details class="card"><summary>每月數字表</summary><div class="scroll"><table class="tbl"><tr><th>月份</th><th>新註冊</th><th>流出</th><th>上課會員數</th><th>預約總次數</th><th>實際上課人次</th><th>每人平均</th></tr>${d.trend.slice().reverse().map(x=>`<tr><td>${x.k}</td><td>${x.joined}</td><td>${x.lost}</td><td>${x.who}</td><td>${x.booked}</td><td>${x.times}</td><td>${x.came?(x.times/x.came).toFixed(1):'—'}</td></tr>`).join('')}</table></div><p class="sub">流出＝最後一堂課落在那個月、之後沒再上課的人（跟 FitBook 同）。預約總次數含未來已約、不含取消。</p></details>`
     +`<div class="card"><h3>每月上課人次</h3>${bars(d.trend,x=>x.times,x=>x.times+' 次')}</div>`
     +`<div class="card"><h3>新客轉換漏斗</h3><div class="chips">${[30,60,90].map(n=>btn('fn',n,'近 '+n+' 天',rp.fn===n?'':'g')).join('')}</div>${bars([{k:'新註冊',c:f.reg},{k:'體驗會員（買過任何課卡）',c:f.trial},{k:'購課會員（買正式課卡）',c:f.buy}],x=>x.c,x=>x.c+' 人・'+pc(x.c,f.reg))}</div>`
     +`<div class="card"><h3>上課頻率（近 30 天）</h3><p class="sub">有來上課的人平均 ${s.avg} 次／月</p>${bars(d.freq,x=>x.c,x=>x.c+' 人・'+pc(x.c,sumF))}</div>`
@@ -374,6 +413,7 @@ function render(){
   $('title').textContent=MODE==='admin'?'鑫彥瑜珈・老師後台':'鑫彥瑜珈預約';
   if(data&&data.preview){$('hint').textContent='老師畫面預覽';$('nav').innerHTML='<button data-a="refresh">回到管理後台</button>';$('app').innerHTML=teacherCards(data);return}
   $('app').innerHTML=!data?login():MODE==='admin'?admin():student();
+  document.querySelectorAll('.scroll.end').forEach(e=>e.scrollLeft=e.scrollWidth);
 }
 const CONFIRM={renew:1,terms:1,off:1,delclass:1,wipe:1,transfer:1,rmk:1,unline:1,void:1,rmadmin:1,msgclass:1,tododel:1};
 const kv=v=>{const i=v.lastIndexOf('#');return{key:v.slice(0,i),m:v.slice(i+1)}};
@@ -399,7 +439,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.a,v=b.dataset.v||'';
   if(a==='login'){cred=MODE==='admin'?{pin:val('pin')}:{phone:val('phone')};return call('view')}
   if(a==='logout'){cred={};['sy-pin','sy-phone','sy-line','sy-lname'].forEach(k=>store.set(k,null));data=null;hist=null;bind=false;say('已登出。');return render()}
-  if(a==='tab'){tab=+v;armed='';edit=null;return render()}
+  if(a==='tab'){tab=+v;armed='';edit=null;if(tab===4&&!rp.data&&rp.kind!=='sum')return rptLoad();return render()}
   if(a==='stab'){stab=+v;sel=0;return render()}
   if(a==='day'){sel=+v;armed='';return render()}
   if(a==='open'){open=open===v?null:v;return render()}
