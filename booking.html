@@ -84,7 +84,7 @@ const val=id=>($(id)&&$(id).value.trim())||'';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const saved=()=>store.get('sy-line')?{line:store.get('sy-line')}:{phone:store.get('sy-phone')};
 let cred=saved();
-let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:''},bedit='',pedit='',mf='',nt='book',ctr=0,mine=false,booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
+let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:'',mo:'',mk:'lost'},bedit='',pedit='',mf='',nt='book',ctr=0,mine=false,booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
 const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -277,6 +277,33 @@ const RPT=[['home','營運總覽'],['sum','摘要與名單'],['classes','開課�
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function range(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),w=(n.getDay()+6)%7;
   return{w0:[ymd(new Date(y,m,n.getDate()-w)),ymd(n)],y1:[(y-1)+'-01-01',(y-1)+'-12-31'],d7:[ymd(new Date(y,m,n.getDate()-6)),ymd(n)],m0:[ymd(new Date(y,m,1)),ymd(n)],m1:[ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))],y0:[y+'-01-01',ymd(n)],all:['2024-01-01',ymd(n)]}[k]}
+/* 某個月流出／新註冊的是哪些人 */
+const tips=a=>a&&a.length?`<div class="card warn"><h3>判讀重點</h3>${a.map(x=>`<div class="li">${esc(x)}</div>`).join('')}</div>`:'';
+const tenure=x=>{if(!x.join||!x.last)return'不明（沒有加入日）';const n=(new Date(x.last)-new Date(x.join))/864e5;return n<90?'新會員（加入不到 3 個月）':n<180?'加入 3～6 個月':n<365?'加入半年～1 年':'老會員（1 年以上）'};
+const lessons=x=>x.total<=1?'只上過 1 堂（或沒上過）':x.total<=5?'2～5 堂':x.total<=20?'6～20 堂':x.total<=50?'21～50 堂':'50 堂以上';
+const nowSt=x=>x.future||x.type==='活躍'?'還有在來（最近 14 天有上課或有預約）':x.type==='沉睡'?'沉睡（14～30 天沒來）':'已經沒來（30 天以上）';
+function drill(d){
+  const t0=d.trend.filter(x=>x.k<ymd(new Date()).slice(0,7)),mo=rp.mo||(t0[t0.length-1]||{}).k||'',lost=rp.mk==='lost';
+  const L=d.people.filter(x=>(lost?x.last:x.join).slice(0,7)===mo);
+  const grp=(t,f,order)=>{const g={};L.forEach(x=>{const k=f(x);g[k]=(g[k]||0)+1});const a=Object.keys(g).map(k=>({k,c:g[k]}));a.sort(order?(x,y)=>order.indexOf(x.k)-order.indexOf(y.k):(x,y)=>y.c-x.c);
+    return`<div class="card"><h3>${t}</h3>${bars(a,x=>x.c,x=>x.c+' 人・'+Math.round(x.c*100/L.length)+'%')}</div>`};
+  const plan=x=>!x.has?'沒買過課卡':x.trial?'體驗方案：'+x.card:x.card;
+  const head=`<div class="card hero"><div class="row"><h3>${esc(mo)} ${lost?'流出':'新註冊'}的會員：${L.length} 人</h3><div class="chips">${btn('mk','lost','看流出','lost'===rp.mk?'':'g')}${btn('mk','joined','看新註冊','joined'===rp.mk?'':'g')}</div></div>
+    <label>月份<select data-f="mo">${opts(d.trend.map(x=>[x.k,`${x.k}（流出 ${x.lost}・新註冊 ${x.joined}）`]),mo)}</select></label>
+    <p class="sub">${lost?'流出＝最後一堂課落在這個月的人（跟 FitBook 同）。這個月還沒過完的話，裡面有很多人只是「最近一次上課在這個月」，下面「現在狀態」會分開。':'新註冊＝這個月加入的會員。'}也可以直接點上面折線圖的點。</p></div>`;
+  if(!L.length)return head+'<p class="sub">這個月沒有。</p>';
+  const tl=[];if(lost){const gone=L.filter(x=>!x.future&&x.type!=='活躍'),tr=gone.filter(x=>!x.paid).length,left=gone.filter(x=>x.left>0);
+    if(gone.length){tl.push(`真的沒再來的有 ${gone.length} 人，其中 ${tr} 人（${Math.round(tr*100/gone.length)}%）從沒買過正式卡（只上體驗或沒買卡）。`);
+      if(left.length)tl.push(`${left.length} 人手上還有 ${left.reduce((a,x)=>a+x.left,0)} 堂沒上就沒來了，最該先聯絡（名單裡「剩幾堂」大於 0 的）。`)}}
+  else{const b=L.filter(x=>x.paid).length,tr=L.filter(x=>x.has&&!x.paid).length;tl.push(`${L.length} 人裡 ${b} 人買了正式卡（${Math.round(b*100/L.length)}%），${tr} 人只買體驗，${L.length-b-tr} 人沒買卡。`)}
+  const order=['新會員（加入不到 3 個月）','加入 3～6 個月','加入半年～1 年','老會員（1 年以上）','不明（沒有加入日）'];
+  return head+tips(tl)+(lost?grp('現在狀態',nowSt,['還有在來（最近 14 天有上課或有預約）','沉睡（14～30 天沒來）','已經沒來（30 天以上）'])+grp('會員資歷（加入到最後一堂多久）',tenure,order):grp('有沒有買課卡',x=>!x.has?'沒買課卡':x.paid?'買了正式卡':'只買體驗',['買了正式卡','只買體驗','沒買課卡'])+grp('現在狀態',nowSt,['還有在來（最近 14 天有上課或有預約）','沉睡（14～30 天沒來）','已經沒來（30 天以上）']))
+    +grp('最後買的課卡',plan)+grp('總共上過幾堂',lessons,['只上過 1 堂（或沒上過）','2～5 堂','6～20 堂','21～50 堂','50 堂以上'])
+    +(lost?grp('手上還有沒有堂數',x=>x.left>0?'還有剩堂數':'沒有剩',['還有剩堂數','沒有剩']):'')
+    +`<div class="card"><div class="row"><b>名單（${L.length} 人）</b>${btn('drillcsv','','下載 Excel 檔','g')}</div><div class="scroll"><table class="tbl"><tr><th>會員</th><th>加入日</th><th>最後上課</th><th>最後的課卡</th><th>累計上課</th><th>剩幾堂</th><th>現在狀態</th></tr>${L.slice().sort((a,b)=>b.left-a.left||b.total-a.total).map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.join)}</td><td>${esc(x.last)}</td><td>${esc(plan(x))}</td><td>${x.total}</td><td>${x.left}</td><td>${esc(nowSt(x).split('（')[0])}</td></tr>`).join('')}</table></div></div>`;
+}
+const drillcsv=()=>{const d=rp.data,t0=d.trend.filter(x=>x.k<ymd(new Date()).slice(0,7)),mo=rp.mo||(t0[t0.length-1]||{}).k||'',lost=rp.mk==='lost';
+  dl([['會員',x=>x.n],['加入日',x=>x.join],['最後上課',x=>x.last],['最後的課卡',x=>x.card],['累計上課',x=>x.total],['剩幾堂',x=>x.left],['現在狀態',nowSt],['資歷',tenure]],d.people.filter(x=>(lost?x.last:x.join).slice(0,7)===mo),(lost?'流出會員_':'新註冊會員_')+mo)};
 function rptLoad(){
   if(!rp.from){[rp.from,rp.to]=range(rp.kind==='classes'?'d7':'m0')}
   rp.data=null;rp.n=100;render();
@@ -293,8 +320,8 @@ function chart(items,ser,o){o=o||{};if(!items.length)return'<p class="sub">這�
   let g='';for(let i=0;i<=4;i++){const v=max*i/4;g+=`<line x1="${L}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" stroke="#ecdcde"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#5f4b53">${fmt(v)}</text>`}
   const every=Math.max(1,Math.ceil(n/Math.floor((W-L)/56)));
   items.forEach((x,i)=>{const cx=L+gw*i+gw/2;if(i%every===0)g+=`<text x="${cx}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="#5f4b53">${esc(o.lab?o.lab(x):x.k)}</text>`;
-    if(!o.line){const bw=Math.min(26,gw*.75/ser.length);ser.forEach((s,j)=>{const v=s.f(x)||0,bx=cx-bw*ser.length/2+bw*j;g+=`<rect x="${bx}" y="${y(v)}" width="${bw-1}" height="${Math.max(0,H-B-y(v))}" fill="${s.c}" rx="2"><title>${esc(x.k)} ${esc(s.n)}：${fmt(v)}</title></rect>`})}});
-  if(o.line)ser.forEach(s=>{const pts=items.map((x,i)=>[L+gw*i+gw/2,y(s.f(x))]);g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${s.c}"><title>${esc(items[i].k)} ${esc(s.n)}：${fmt(s.f(items[i]))}</title></circle>`).join('')});
+    if(!o.line){const bw=Math.min(26,gw*.75/ser.length);ser.forEach((s,j)=>{const v=s.f(x)||0,bx=cx-bw*ser.length/2+bw*j;g+=`<rect x="${bx}" y="${y(v)}" width="${bw-1}" height="${Math.max(0,H-B-y(v))}" fill="${s.c}" rx="2"${o.click?` data-a="${o.click[0]}" data-v="${esc(x.k)}" style="cursor:pointer"`:''}><title>${esc(x.k)} ${esc(s.n)}：${fmt(v)}</title></rect>`})}});
+  if(o.line)ser.forEach(s=>{const pts=items.map((x,i)=>[L+gw*i+gw/2,y(s.f(x))]);g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${o.click?6:3.5}" fill="${s.c}"${o.click?` data-a="${o.click[0]}" data-v="${esc(items[i].k)}" style="cursor:pointer"`:''}><title>${esc(items[i].k)} ${esc(s.n)}：${fmt(s.f(items[i]))}</title></circle>`).join('')});
   return`<div class="legend">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('')}</div><div class="scroll${o.end?' end':''}"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ser.map(s=>s.n).join('、'))}">${g}</svg></div>`}
 const rank=(a,val,label)=>a.map((x,i)=>`<div class="li"><span><b>${i+1}</b>　${esc(x.k)}</span><b>${label(x)}</b></div>`).join('')||'<p class="sub">沒有資料。</p>';
 const pick=(f,all,list)=>`<label>${all}<select data-f="${f}">${opts([['','全部'],...list.map(x=>[x,x])],rp[f])}</select></label>`;
@@ -321,7 +348,6 @@ function rptBody(){
     <div class="form"><label>開始<input type="date" id="r-from" value="${rp.from}"></label><label>結束<input type="date" id="r-to" value="${rp.to}"></label>${btn('rq','','查詢')}</div></div>`;
   const d=rp.data;
   if(!d||d.kind!==(k==='detail'?'sales':k))return dates+`<p class="sub">報表計算中，大約要幾秒到半分鐘…</p>${btn('rq','','重新查詢','g')}`;
-  const tips=a=>a&&a.length?`<div class="card warn"><h3>判讀重點</h3>${a.map(x=>`<div class="li">${esc(x)}</div>`).join('')}</div>`:'';
   const fold=(t,arr,empty)=>`<details class="card"><summary>${esc(t)}（${arr.length}）</summary>${arr.map(x=>`<div class="li"><b>${esc(x.n)}</b><span class="sub">${esc(x.why)}</span></div>`).join('')||`<p class="sub">${empty||'目前沒有。'}</p>`}</details>`;
   if(k==='home'){const s=d.sum;
     return figs([['今日預約',s.booked],['今日課堂',s.classes],['會員總數',s.members],['本月業績',money(s.month)],['上月業績',money(s.last)],['較上月',s.diff===null?'—':(s.diff>0?'+':'')+s.diff+'%']])
@@ -373,7 +399,7 @@ function rptBody(){
   return dates+`<div class="tiles">${d.types.map(x=>`<button data-a="who" data-v="${esc(x.k)}" aria-pressed="${rp.who===x.k}"><span class="sub">${esc(x.k)}會員</span><b>${x.list.length}</b><span class="sub">點我看名單</span></button>`).join('')}</div>`
     +`<div class="card"><h3>會員狀態名單（跟 FitBook 一樣各類可重疊）</h3>${sel_?`<p class="sub">${esc(sel_.why)}</p>${sel_.list.slice(0,100).map(m=>`<div class="li"><b>${esc(m.n)}</b><span class="sub">${m.join?'加入 '+esc(m.join)+'・':''}剩 ${m.bal} 堂・${m.last?'最後上課 '+esc(m.last):'沒有上課紀錄'}</span></div>`).join('')}`:'<p class="sub">點上面的方塊看名單。</p>'}</div>`
     +figs([['會員總數',s.total],['期間新會員',s.joined],['期間有來上課',s.came],['手上有可用課卡',s.holding]])+tips(d.tips)
-    +`<div><div class="card"><h3>新進會員統計（每月）</h3>${chart(d.trend,[{f:x=>x.joined,c:CL.ok,n:'新註冊會員'},{f:x=>x.lost,c:CL.bad,n:'流出會員'}],{line:true,end:true})}</div>
+    +`<div><div class="card"><h3>新進會員統計（每月）</h3>${chart(d.trend,[{f:x=>x.joined,c:CL.ok,n:'新註冊會員'},{f:x=>x.lost,c:CL.bad,n:'流出會員'}],{line:true,end:true,click:['mo']})}</div>${drill(d)}
     <div class="card"><h3>會員預約統計（每月）</h3>${chart(d.trend,[{f:x=>x.who,c:CL.plum,n:'上課會員數'},{f:x=>x.booked,c:CL.gold,n:'會員預約總次數'}],{end:true})}</div></div>
     <details class="card"><summary>每月數字表</summary><div class="scroll"><table class="tbl"><tr><th>月份</th><th>新註冊</th><th>流出</th><th>上課會員數</th><th>預約總次數</th><th>實際上課人次</th><th>每人平均</th></tr>${d.trend.slice().reverse().map(x=>`<tr><td>${x.k}</td><td>${x.joined}</td><td>${x.lost}</td><td>${x.who}</td><td>${x.booked}</td><td>${x.times}</td><td>${x.came?(x.times/x.came).toFixed(1):'—'}</td></tr>`).join('')}</table></div><p class="sub">流出＝最後一堂課落在那個月、之後沒再上課的人（跟 FitBook 同）。預約總次數含未來已約、不含取消。</p></details>`
     +`<div class="card"><h3>每月上課人次</h3>${bars(d.trend,x=>x.times,x=>x.times+' 次')}</div>`
@@ -454,6 +480,9 @@ document.addEventListener('click',e=>{
   if(a==='sort'){rp.dir=rp.sort===+v?-rp.dir:1;rp.sort=+v;return render()}
   if(a==='gran'){rp.gran=v;return render()}
   if(a==='inccsv')return inccsv();
+  if(a==='mo'){rp.mo=v;rp.mk='lost';return render()}
+  if(a==='mk'){rp.mk=v;return render()}
+  if(a==='drillcsv')return drillcsv();
   if(a==='schedcsv')return schedcsv();
   if(a==='nt'){nt=v;return render()}
   if(a==='mine'){mine=!mine;return render()}
