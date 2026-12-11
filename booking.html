@@ -97,19 +97,23 @@ const norm=s=>String(s||'').replace(/[\s()（）]/g,'');
 const addD=(ymd,n)=>{const d=new Date(ymd+'T12:00:00');d.setDate(d.getDate()+n);return ymd?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):''};
 
 function call(action,p){
-  document.body.classList.add('busy');if(action!=='view')say('處理中…');
-  post({action,p:p||{},cred}).then(res=>{
+  if(!(action==='view'&&MODE!=='admin'&&data))document.body.classList.add('busy');if(action!=='view')say('處理中…');
+  post({action,p:p||{},cred}).then(res=>got(res,action))
+  .catch(e=>{document.body.classList.remove('busy');say('連線失敗：'+(e&&e.message||e)+'，請再按一次。')});
+}
+/* 學員：上次看到的畫面先存在手機裡，下次打開立刻顯示，背景再更新 */
+const CACHE_MS=12*36e5,dropCache=()=>store.set('sy-cache',null);
+function got(res,action){
     document.body.classList.remove('busy');
-    if(res.err){say(res.err);if(/密碼不對|手機號碼|失效|改用 LINE/.test(res.err)){cred={};['sy-pin','sy-phone','sy-line'].forEach(k=>store.set(k,null));data=null;render()}return}
+    if(res.err){say(res.err);if(/密碼不對|手機號碼|失效|改用 LINE|停用/.test(res.err)){cred={};dropCache();['sy-pin','sy-phone','sy-line'].forEach(k=>store.set(k,null));data=null;render()}return}
     if(res.need==='bind'){bind=true;data=null;say(res.msg||'第一次用 LINE 登入，請輸入你在教室登記的手機號碼。');return render()}
     bind=false;
     if(res.hist){hist=res;say('FitBook 紀錄已載入。');return render()}
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
     if(MODE==='admin'&&cred.pin)store.set('sy-pin',cred.pin);
     if(MODE!=='admin'&&cred.phone)store.set('sy-phone',cred.phone);
-    data=res.data;booked=action==='book'&&/預約成功/.test(res.msg||'');if(res.msg)say(res.msg);else if(action==='view')say(MODE==='admin'?'資料已更新。':`可預約未來 ${data.rules.DAYS} 天的課；中午前的課請在前一天 21:00 前取消，其他課開課 3 小時前。`);
+    data=res.data;if(MODE!=='admin'&&data&&data.me)store.set('sy-cache',JSON.stringify({t:Date.now(),d:data}));booked=action==='book'&&/預約成功/.test(res.msg||'');if(res.msg)say(res.msg);else if(action==='view')say(MODE==='admin'?'資料已更新。':`可預約未來 ${data.rules.DAYS} 天的課；中午前的課請在前一天 21:00 前取消，其他課開課 3 小時前。`);
     render();
-  }).catch(e=>{document.body.classList.remove('busy');say('連線失敗：'+(e&&e.message||e)+'，請再按一次。')});
 }
 
 const PRIV='<p class="sub">你的手機號碼只用來確認會員身分與上課聯絡，不會提供給其他人。</p>';
@@ -466,7 +470,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,v=b.dataset.v||'';
   if(a==='login'){cred=MODE==='admin'?{pin:val('pin')}:{phone:val('phone')};return call('view')}
-  if(a==='logout'){cred={};['sy-pin','sy-phone','sy-line','sy-lname'].forEach(k=>store.set(k,null));data=null;hist=null;bind=false;say('已登出。');return render()}
+  if(a==='logout'){cred={};dropCache();['sy-pin','sy-phone','sy-line','sy-lname'].forEach(k=>store.set(k,null));data=null;hist=null;bind=false;say('已登出。');return render()}
   if(a==='tab'){tab=+v;armed='';edit=null;if(tab===4&&!rp.data&&rp.kind!=='sum')return rptLoad();return render()}
   if(a==='stab'){stab=+v;sel=0;return render()}
   if(a==='day'){sel=+v;armed='';return render()}
@@ -510,12 +514,13 @@ document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f){rp[f]=e.
   if(p)$('c-e').value=planExp(p,val('c-f')||expIn(0))});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.toLowerCase();document.querySelectorAll('.mem').forEach(c=>c.hidden=!c.dataset.k.includes(q))}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='pin'||e.target.id==='phone')){e.preventDefault();document.querySelector('[data-a=login],[data-a=bind]').click()}});
+if(MODE!=='admin'&&(cred.phone||cred.line)){try{const c=JSON.parse(store.get('sy-cache')||'null');if(c&&c.d&&c.d.me&&Date.now()-c.t<CACHE_MS){data=c.d;render();say('更新中…')}}catch(e){}}
 const qs=new URLSearchParams(location.search),cb={code:qs.get('code'),state:qs.get('state'),error:qs.get('error')};
 if(qs.toString())history.replaceState(null,'',location.pathname);
 const booted=post({action:'boot',p:cb}).then(b=>{BOOT=b;if(b.tok){store.set('sy-line',b.tok);store.set('sy-lname',b.lname);store.set('sy-phone',null);cred=saved()}});
 const fail=()=>{say('連線失敗，請重新整理頁面。')};
 if(!cb.code&&(cred.phone||cred.line))call('view');
-booted.then(()=>{if(cb.code&&(cred.phone||cred.line))call('view');else if(!data&&!bind&&!document.body.classList.contains('busy'))render()}).catch(fail);
+booted.then(()=>{if(cb.code&&(cred.phone||cred.line)){if(BOOT.view)got(BOOT.view,'view');else call('view')}else if(!data&&!bind&&!document.body.classList.contains('busy'))render()}).catch(fail);
 }
 </script>
 </body>
