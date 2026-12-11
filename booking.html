@@ -84,7 +84,7 @@ const val=id=>($(id)&&$(id).value.trim())||'';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const saved=()=>store.get('sy-line')?{line:store.get('sy-line')}:{phone:store.get('sy-phone')};
 let cred=saved();
-let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:'',mo:'',mk:'lost'},bedit='',pedit='',mf='',nt='',ctr=0,mine=false,booked=false,hist=null,bind=false,data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
+let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:'',mo:'',mk:'lost'},bedit='',pedit='',mf='',nt='',ctr=0,mine=false,booked=false,hist=null,bind=false,bindAsk=false,bindPh='',data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='';
 const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -106,7 +106,7 @@ const CACHE_MS=12*36e5,dropCache=()=>store.set('sy-cache',null);
 function got(res,action){
     document.body.classList.remove('busy');
     if(res.err){say(res.err);if(/密碼不對|手機號碼|失效|改用 LINE|停用/.test(res.err)){cred={};dropCache();['sy-pin','sy-phone','sy-line'].forEach(k=>store.set(k,null));data=null;render()}return}
-    if(res.need==='bind'){bind=true;data=null;say(res.msg||'第一次用 LINE 登入，請輸入你在教室登記的手機號碼。');return render()}
+    if(res.need==='bind'){bind=true;bindAsk=bindAsk||res.ask==='name';data=null;say(res.msg||'第一次用 LINE 登入，請輸入你的手機號碼。');return render()}
     bind=false;
     if(res.hist){hist=res;say('FitBook 紀錄已載入。');return render()}
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
@@ -122,7 +122,9 @@ function login(){
   if(MODE==='admin'){$('hint').textContent='老師後台';
     return`<div class="card"><h3>輸入管理密碼</h3><div class="form"><label>密碼<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>${btn('login','','進入')}</div><p class="sub">共用電腦用完請按「登出」，不然下一個人打開就是後台。</p></div>`}
   $('hint').textContent='學員預約';
-  if(bind)return`<div class="card"><h3>${esc(store.get('sy-lname')||'')}${store.get('sy-lname')?'，':''}歡迎</h3><p><b>我已經是會員：</b>第一次用 LINE 登入，請輸入你在教室登記的手機號碼。只要輸入這一次，之後從 LINE 進來就會直接登入。</p><div class="form"><label>手機號碼<input id="phone" type="tel" inputmode="numeric" autocomplete="tel"></label>${btn('bind','','完成綁定')}</div>${PRIV}<p class="sub">號碼對不上的話，請直接傳 LINE 給老師。</p></div>
+  if(bind)return`<div class="card"><h3>${esc(store.get('sy-lname')||'')}${store.get('sy-lname')?'，':''}歡迎</h3><p>第一次用 LINE 登入，請輸入你的手機號碼。只要這一次，之後從 LINE 進來就會直接登入。</p>
+  <div class="form"><label>手機號碼<input id="phone" type="tel" inputmode="numeric" autocomplete="tel" value="${esc(bindPh)}"></label>${bindAsk?`<label>姓名<input id="j-n" autocomplete="name"></label><label>緊急聯絡人與電話（選填）<input id="j-s"></label>`:''}${btn('link','',bindAsk?'完成註冊':'下一步')}</div>${PRIV}<p class="sub">已經在教室登記過的同學，輸入登記的號碼就會直接對上；新同學會請你再填姓名。</p></div>`;
+  if(bind==='old')return`<div class="card"><h3>${esc(store.get('sy-lname')||'')}${store.get('sy-lname')?'，':''}歡迎</h3><p><b>我已經是會員：</b>第一次用 LINE 登入，請輸入你在教室登記的手機號碼。只要輸入這一次，之後從 LINE 進來就會直接登入。</p><div class="form"><label>手機號碼<input id="phone" type="tel" inputmode="numeric" autocomplete="tel"></label>${btn('bind','','完成綁定')}</div>${PRIV}<p class="sub">號碼對不上的話，請直接傳 LINE 給老師。</p></div>
   <details class="card"><summary>我是新同學，還沒在教室登記過</summary><div class="form"><label>姓名<input id="j-n" autocomplete="name"></label><label>手機號碼<input id="j-p" type="tel" inputmode="numeric" autocomplete="tel"></label><label>緊急聯絡人與電話（選填）<input id="j-s"></label>${btn('join','','註冊')}</div>${PRIV}</details>
   ${btn('logout','','換一個 LINE 帳號','g')}`;
   return`${BOOT.lerr?`<div class="card warn"><b>${esc(BOOT.lerr)}</b></div>`:''}
@@ -464,7 +466,7 @@ const payload={
   history:v=>({id:v}),plus:v=>({id:v}),minus:v=>({id:v}),ext:v=>({id:v}),transfer:v=>({id:v,to:val('tr-'+v)}),import:()=>({text:$('imp').value}),wipe:()=>({}),
   setteacher:v=>({id:v,name:val('e-tea')}),renew:v=>({id:v}),terms:()=>({text:$('terms').value,days:val('t-days'),title:val('ct-title'),plans:[...document.querySelectorAll('.ct-p:checked')].map(x=>x.value)}),
   cardamt:v=>({id:v,amt:val('ca-'+v)}),msgclass:v=>({key:v,text:val('mc-'+v)}),todo:()=>({text:val('td-t'),to:val('td-to'),due:val('td-d')}),tododone:v=>({id:v}),tododel:v=>({id:v}),rateon:v=>({on:!!v}),okmember:v=>({id:v}),nomember:v=>({id:v}),approveon:v=>({on:!!v}),rate:v=>({key:v,star:val('st-'+v),text:val('sx-'+v)}),pay:()=>({text:$('pay').value}),sign:v=>({ver:v,name:val('sig')}),unline:v=>({id:v}),testpush:v=>({id:v}),lineconf:()=>({id:val('l-id'),secret:val('l-sec')}),msgconf:()=>({token:val('m-tok')}),remind:v=>({on:!!v}),expiry:v=>({on:!!v}),phonelogin:v=>({on:!!v}),
-  bind:()=>({phone:val('phone'),ln:store.get('sy-lname')||''}),join:()=>({n:val('j-n'),phone:val('j-p'),sos:val('j-s'),ln:store.get('sy-lname')||''})
+  link:()=>({phone:(bindPh=val('phone')),n:val('j-n'),sos:val('j-s'),ln:store.get('sy-lname')||''}),bind:()=>({phone:val('phone'),ln:store.get('sy-lname')||''}),join:()=>({n:val('j-n'),phone:val('j-p'),sos:val('j-s'),ln:store.get('sy-lname')||''})
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
