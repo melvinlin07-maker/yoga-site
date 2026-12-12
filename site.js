@@ -28,6 +28,27 @@ function gtag() { window.dataLayer.push(arguments); }
   gtag("config", GA_MEASUREMENT_ID);
 })();
 
+(function trackArticleFunnel() {
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a[data-article-step]");
+    if (!link) return;
+    gtag("event", link.dataset.articleStep, {
+      page_path: window.location.pathname,
+      link_url: link.href
+    });
+  });
+
+  document.addEventListener("change", function (event) {
+    var checkbox = event.target;
+    if (!checkbox.matches("input[data-article-self-check]") || !checkbox.checked ||
+        checkbox.dataset.reported === "true") return;
+    checkbox.dataset.reported = "true";
+    gtag("event", "article_self_check_complete", {
+      page_path: window.location.pathname
+    });
+  });
+})();
+
 (function loadMetaPixel() {
   if (window.fbq) return;
 
