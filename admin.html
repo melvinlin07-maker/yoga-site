@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>鑫彥後台</title>
+<title>鑫彥瑜珈管理後台</title>
 <link rel="manifest" href="admin.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#43222f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="鑫彥後台">
+<meta name="apple-mobile-web-app-title" content="鑫彥管理後台">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ function got0(res,action){
 const PRIV='<p class="sub">你的手機號碼只用來確認會員身分與上課聯絡，不會提供給其他人。</p>';
 function login(){
   $('nav').innerHTML='';
-  if(MODE==='admin'){$('hint').textContent='老師後台';
+  if(MODE==='admin'){$('hint').textContent='管理後台';
     return`<div class="card"><h3>輸入管理密碼</h3><div class="form"><label>密碼<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>${btn('login','','進入')}</div><p class="sub">共用電腦用完請按「登出」，不然下一個人打開就是後台。</p></div>`}
   $('hint').textContent='學員預約';
   if(bind)return`<div class="card"><h3>${esc(store.get('sy-lname')||'')}${store.get('sy-lname')?'，':''}歡迎</h3><p>第一次用 LINE 登入，請輸入你的手機號碼。只要這一次，之後從 LINE 進來就會直接登入。</p>
@@ -570,12 +570,12 @@ function teacherCards(t){
     ${c.wl.length?`<div class="li sub">候補：${c.wl.map(esc).join('、')}</div>`:''}</div>`).join('')||'<p>這天沒有你的課。</p>');
 }
 function admin(){
-  $('hint').textContent='老師後台・'+(data.me||'');
+  $('hint').textContent='管理後台・'+(data.me||'');
   $('nav').innerHTML=TABS.map((t,i)=>`<button data-a="tab" data-v="${i}" aria-pressed="${i===tab}">${t}${i===6&&(data.notice.pend.length+data.notice.short.length+data.notice.ns.length+data.notice.oweLate.length+data.notice.need.length)?`（${data.notice.pend.length+data.notice.short.length+data.notice.ns.length+data.notice.oweLate.length+data.notice.need.length} 待處理）`:''}</button>`).join('')+`<button data-a="refresh">重新整理</button><button data-a="logout">登出</button>`;
   return views[tab]();
 }
 function render(){
-  $('title').textContent=MODE==='admin'?'鑫彥瑜珈・老師後台':'鑫彥瑜珈預約';
+  $('title').textContent=MODE==='admin'?'鑫彥瑜珈・管理後台':'鑫彥瑜珈預約';
   if(data&&data.preview){$('hint').textContent='老師畫面預覽';$('nav').innerHTML='<button data-a="refresh">回到管理後台</button>';$('app').innerHTML=teacherCards(data);return}
   $('app').innerHTML=!data?login():MODE==='admin'?admin():student();
   document.querySelectorAll('.scroll.end').forEach(e=>e.scrollLeft=e.scrollWidth);

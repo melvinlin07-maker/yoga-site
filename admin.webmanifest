@@ -1,6 +1,6 @@
 {
   "name": "鑫彥瑜珈・管理後台",
-  "short_name": "鑫彥後台",
+  "short_name": "鑫彥管理後台",
   "start_url": "./admin.html",
   "scope": "./admin.html",
   "display": "standalone",
