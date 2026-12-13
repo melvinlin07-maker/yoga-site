@@ -98,6 +98,7 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 try{const rf=new URLSearchParams(location.search).get('ref');if(rf&&/^[\w-]{1,24}$/.test(rf))store.set('sy-ref',rf)}catch(e){}
 let cred={pin:store.get('sy-pin')};
 let rp={kind:'cards',from:'',to:'',data:null,st:'',te:'',nm:'',way:'',q:'',n:100,who:'',fn:30,pt:'',wd:'',rd:'',kd:'',sort:-1,dir:1,gran:'',mo:'',mk:'lost'},bedit='',pedit='',mf='',nt='',ctr=0,mine=false,booked=false,hist=null,bind=false,bindAsk=false,bindPh='',data=null,sel=0,tab=0,stab=0,open=null,edit=null,armed='',q='',w0=0,fw='',tph=null,tphv='',timg={},tsel='',srcOpts=[],refName='',ptAg=false;
+let newPin='';
 const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
@@ -127,6 +128,7 @@ function got0(res,action){
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
     if(res.photos){tph=res.photos;store.set('sy-tph',JSON.stringify({v:tphv,p:tph}));say('');return render()}
     if(action==='teacher'||action==='teaimg')timg={};
+    if(action==='mypw'&&newPin){cred.pin=newPin;newPin=''}
     if(MODE==='admin'&&cred.pin)store.set('sy-pin',cred.pin);
     if(MODE!=='admin'&&cred.phone)store.set('sy-phone',cred.phone);
     data=res.data;if(MODE!=='admin'&&data&&data.me)store.set('sy-cache',JSON.stringify({t:Date.now(),d:data}));booked=action==='book'&&/預約成功/.test(res.msg||'');if(res.msg)say(res.msg);else if(action==='view')say(MODE==='admin'?'資料已更新。':`${data.rules.DAYS>=365?'只要在課卡期限內都可以預約':'可預約未來 '+data.rules.DAYS+' 天的課'}；中午前的課請在前一天 21:00 前取消，其他課開課 3 小時前。`);
@@ -363,9 +365,11 @@ const views=[
   <div class="card"><h3>老師登入後看得到的學員資料</h3><p class="sub">老師用自己的 LINE 登入，只看得到自己的課和名單。下面勾的資料才會出現在名單上。</p>
   ${[['note','學員的後台備註（例：膝蓋舊傷）'],['bal','學員剩幾堂'],['hist','學員最近上課次數與日期']].map(([k,t])=>`<label style="font-size:15px;color:var(--ink)"><input type="checkbox" id="tp-${k}" ${data.tperm[k]?'checked':''} style="width:auto;min-height:0"> ${t}</label>`).join('')}<div class="acts" style="margin-top:8px">${btn('tperm','','儲存')}</div></div>
   <div class="card"><h3>管理員帳號</h3><p class="sub">你現在登入的是：<b>${esc(data.me)}</b>。每個人用自己的密碼登入，會員的操作紀錄後面會記是誰做的；有人不再幫忙時，刪掉他的帳號就好，不用換大家的密碼。</p>
-  ${data.main?`<div class="li"><span>主帳號（密碼在 Config.js）名稱：${esc(data.mainName)}</span><span class="acts"><input id="mn" value="${esc(data.mainName)}" style="width:120px" aria-label="主帳號名稱">${btn('mainname','','改名','g')}</span></div>
+  ${data.main?`<div class="li"><span>主帳號名稱：${esc(data.mainName)}</span><span class="acts"><input id="mn" value="${esc(data.mainName)}" style="width:120px" aria-label="主帳號名稱">${btn('mainname','','改名','g')}</span></div>
   ${data.admins.map(n=>`<div class="li"><span>${esc(n)}</span>${btn('rmadmin',n,armed==='rmadmin'+n?'再按一次確認刪除':'刪除帳號','g')}</div>`).join('')}
-  <div class="form"><label>新管理員名字<input id="ad-n" autocomplete="off"></label><label>他的密碼（至少 6 個字，請他自己輸入）<input id="ad-p" type="password" autocomplete="new-password"></label>${btn('addadmin','','新增／重設密碼')}</div><p class="sub">同一個名字再按一次＝重設他的密碼。</p>`:'<p class="sub">只有主帳號可以新增或刪除管理員。</p>'}</div>
+  <div class="form"><label>新管理員名字<input id="ad-n" autocomplete="off"></label><label>他的密碼（至少 6 個字，請他自己輸入）<input id="ad-p" type="password" autocomplete="new-password"></label>${btn('addadmin','','新增／重設密碼')}</div><p class="sub">同一個名字再按一次＝重設他的密碼。</p>`:'<p class="sub">只有主帳號可以新增或刪除管理員。</p>'}
+  <h3 style="margin-top:14px">修改我的密碼</h3><p class="sub">改的是「${esc(data.me)}」自己的密碼。新密碼至少 6 個字，中文、英文、數字都可以，例如一句好記的話。系統只存加密後的內容，沒有人看得到，請自己記好。</p>
+  <div class="form"><label>目前的密碼<input id="mp-o" type="password" autocomplete="current-password"></label><label>新密碼<input id="mp-n" type="password" autocomplete="new-password"></label><label>再輸入一次新密碼<input id="mp-n2" type="password" autocomplete="new-password"></label>${btn('mypw','','儲存新密碼')}</div></div>
   <div class="card"><h3>匯入 FitBook 剩餘堂數</h3><p class="sub">FitBook「課卡使用報表」按下載 → 用 Excel 打開 → 全選（含標題列）複製 → 貼在下面。只會匯入「使用中」的卡；同一張卡重複匯入會覆蓋，不會變兩張；同名會員會列出來請你手動處理。</p>
   <textarea id="imp" aria-label="貼上報表內容"></textarea><div class="acts">${btn('import','','匯入')}</div></div>
   <div class="card"><h3>資料在哪裡</h3><p class="sub">所有資料都在你 Google 雲端硬碟的試算表裡。試算表有版本紀錄，改錯可以還原（檔案 → 版本記錄）。</p><a href="${esc(data.sheet)}" target="_blank" rel="noopener">打開資料試算表</a></div>
@@ -607,6 +611,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,v=b.dataset.v||'';
   if(a==='login'){cred=MODE==='admin'?{pin:val('pin')}:{phone:val('phone')};return call('view')}
+  if(a==='mypw'){const o=$('mp-o').value,n1=$('mp-n').value,n2=$('mp-n2').value;if(!o)return say('請輸入目前的密碼。');if(n1.length<6)return say('新密碼至少要 6 個字。');if(n1!==n2)return say('兩次輸入的新密碼不一樣，請再輸入一次。');newPin=n1;return call('mypw',{old:o,pw:n1})}
   if(a==='logout'){cred={};dropCache();['sy-pin','sy-phone','sy-line','sy-lname'].forEach(k=>store.set(k,null));data=null;hist=null;bind=false;say('已登出。');return render()}
   if(a==='tab'){tab=+v;armed='';edit=null;if(tab===4&&!rp.data&&rp.kind!=='sum')return rptLoad();return render()}
   if(a==='stab'){stab=+v;sel=w0;tsel='';window.scrollTo(0,0);return render()}
