@@ -903,12 +903,17 @@ document.addEventListener("DOMContentLoaded", function () {
           link_text: gaParams.link_text
         });
       }
-      fbq("track", lineEventName, {
-        content_name: leadName,
-        content_category: leadCategory,
-        value: leadValue,
-        currency: "TWD"
-      });
+      var leadOnce = lineEventName === "Lead" && body.getAttribute("data-lead-once") === "true";
+      var pageRoot = document.documentElement;
+      if (!leadOnce || pageRoot.getAttribute("data-lead-sent") !== "sent") {
+        fbq("track", lineEventName, {
+          content_name: leadName,
+          content_category: leadCategory,
+          value: leadValue,
+          currency: "TWD"
+        });
+        if (leadOnce) pageRoot.setAttribute("data-lead-sent", "sent");
+      }
 
       // ── Phase 1 shadow events (migration, does not replace legacy Lead/Contact above) ──
       // Button-level classification takes priority; unclassified buttons still get LineClick
