@@ -85,6 +85,9 @@ body.adm.menu #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,
 #side .subm button{padding-left:38px;font-size:15px;min-height:42px}
 .pgt{font-size:22px;margin:0 0 12px}
 @media(min-width:900px){body.adm #side{transform:none}body.adm header,body.adm main,body.adm #msg{margin-left:248px}body.adm #burger{display:none}body.adm.menu #scrim{display:none}}
+.dp input[type=date]{font-size:17px;min-height:46px}.dpt{font-size:18px;font-weight:700;margin:10px 0 8px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk button{min-height:56px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wk button b{font-size:15px}.wk button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}.wk button:disabled{opacity:.35}
 .lowtag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:10px;background:#fde8e6;color:var(--bad);border:1px solid #f3c1bc;margin-left:4px}
 </style>
 </head>
@@ -113,6 +116,12 @@ const say=t=>{$('msg').textContent=t};
 const btn=(a,v,t,cls,dis)=>`<button class="b ${cls||''}" data-a="${a}" data-v="${esc(v)}" ${dis?'disabled':''}>${t}</button>`;
 const opts=(list,cur)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('');
 const day=(days=data.days)=>days.find(d=>d.o===sel)||days.find(d=>d.o===0)||days[0];
+const dayPick=()=>{const d=day(),L=data.days,dt=new Date(d.date+'T00:00:00'),mon=(dt.getDay()+6)%7;
+  const wk=Array.from({length:7},(_,i)=>ymd(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-mon+i)));
+  return`<div class="card dp"><div class="row"><label style="flex:1">選擇日期（按一下會跳出月曆）<input type="date" id="dp" value="${d.date}" min="${L[0].date}" max="${L[L.length-1].date}"></label>${d.o?btn('day','0','回到今天','g'):''}</div>
+  <p class="dpt">${dt.getFullYear()} 年 ${dt.getMonth()+1} 月 ${dt.getDate()} 日（週${WD[dt.getDay()]}）${d.o===0?'<span class="tag">今天</span>':d.o<0?'<span class="tag">過去的課，可以補點名</span>':''}</p>
+  <div class="wk">${wk.map(x=>{const e=L.find(z=>z.date===x),w=new Date(x+'T00:00:00').getDay();return`<button data-a="day" data-v="${e?e.o:''}" ${e?'':'disabled'} aria-pressed="${!!e&&e.o===sel}">週${WD[w]}<b>${+x.slice(5,7)}/${+x.slice(8)}</b></button>`}).join('')}</div>
+  <p class="sub">可以選 ${L[0].date.replace(/-/g,'/')} 到 ${L[L.length-1].date.replace(/-/g,'/')} 之間的日期。</p></div>`};
 const dayBar=(days=data.days)=>`<div class="days">${days.map(d=>`<button class="${d.o<0?'past':''}" data-a="day" data-v="${d.o}" aria-pressed="${d.o===sel}">${d.o?'週'+WD[d.w]:'今天'}<b>${+d.date.slice(8)}</b></button>`).join('')}</div>`;
 const expIn=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const meter=(n,cap)=>`<div class="meter"><i style="width:${Math.min(100,n/cap*100)}%"></i></div>`;
@@ -296,7 +305,7 @@ const list=(t,arr,empty)=>`<div class="card"><h3>${t}（${arr.length}）</h3>${a
 const views={
 att:()=>{const d=day(),all=d.classes.flatMap(c=>c.r),cap=d.classes.reduce((a,c)=>a+c.cap,0);
   const members=opts(data.members.map(m=>[m.id,`${m.n}（${m.bal} 堂）`]));
-  return dayBar()+`<div class="row"><p class="sub">${d.date}${d.o<0?'（過去的課，可以補點名）':''}</p>${btn('schedcsv','','下載課表（Excel）','g')}</div><div class="figs"><div><b>${all.length}</b><span class="sub">預約</span></div><div><b>${cap-all.length}</b><span class="sub">空位</span></div><div><b>${all.filter(x=>x.s==='a').length}</b><span class="sub">到課</span></div><div><b>${all.filter(x=>x.s==='n').length}</b><span class="sub">未到</span></div></div>`
+  return dayPick()+`<div class="row"><span></span>${btn('schedcsv','','下載課表（Excel）','g')}</div><div class="figs"><div><b>${all.length}</b><span class="sub">預約</span></div><div><b>${cap-all.length}</b><span class="sub">空位</span></div><div><b>${all.filter(x=>x.s==='a').length}</b><span class="sub">到課</span></div><div><b>${all.filter(x=>x.s==='n').length}</b><span class="sub">未到</span></div></div>`
   +(d.classes.map(c=>`<div class="card"><div class="row"><h3>${esc(c.t)}　${esc(c.nm)}${c.one?'<span class="tag">單次</span>':''}</h3><b>${c.r.length}/${c.cap} 人</b></div>
     <div class="sub">${esc(c.te)}${c.off?'・已停課':''}${c.low?` <b class="lowtag">人數不足：目前 ${c.r.length} 人，開班 ${c.min} 人</b>`:''}</div>
     ${c.r.map(x=>{const v=c.key+'#'+x.m;return`<div class="li"><span>${esc(x.n)}${x.ns?`<span class="lowtag" title="近期常未到">未到 ${x.ns} 次</span>`:''} <span class="sub">餘 ${x.bal} 堂${x.note?'・'+esc(x.note):''}</span>${x.bn?`<br><span class="tag">這次：${esc(x.bn)}</span>`:''}</span><span class="acts">${btn('att',v,'到課',x.s==='a'?'ok':'g')}${btn('ns',v,'未到',x.s==='n'?'no':'g')}${btn('rm',v,'取消退堂','g')}${btn('rmk',v,armed==='rmk'+v?'確定不退？':'取消不退','g')}${btn('bedit',v,'備註','g')}</span></div>
@@ -690,7 +699,7 @@ function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.on
   for(const side of [360,280,220]){const k=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     for(let q=.82;q>.4;q-=.1){const u=c.toDataURL('image/jpeg',q);if(u.length<46000)return ok(u)}}
   no(new Error('照片太大'))};im.src=r.result};r.readAsDataURL(file)})}
-document.addEventListener('change',e=>{if(e.target.id==='pt-ag')ptAg=e.target.checked;if(e.target.dataset.ti!=null&&e.target.files&&e.target.files[0]){const i=e.target.dataset.ti;shrink(e.target.files[0]).then(u=>{const keep=$('ti-'+i).value;timg[i]=u;render();$('ti-'+i).value=keep;say('照片已縮小，按「儲存」才會存起來。')}).catch(x=>say(x.message));return}
+document.addEventListener('change',e=>{if(e.target.id==='dp'){const f=data&&data.days.find(z=>z.date===e.target.value);if(f){sel=f.o;armed='';render()}else if(e.target.value)say('這一天超出可以查看的範圍。');return}if(e.target.id==='pt-ag')ptAg=e.target.checked;if(e.target.dataset.ti!=null&&e.target.files&&e.target.files[0]){const i=e.target.dataset.ti;shrink(e.target.files[0]).then(u=>{const keep=$('ti-'+i).value;timg[i]=u;render();$('ti-'+i).value=keep;say('照片已縮小，按「儲存」才會存起來。')}).catch(x=>say(x.message));return}
   if(e.target.id==='j-src'){const v=e.target.value,l=$('j-srcl');l.style.display=v==='朋友介紹'||v==='其他'?'':'none';l.firstChild.nodeValue=v==='朋友介紹'?'介紹人的名字（選填）':'請簡單說明（選填）';return}
   const f=e.target.dataset.f;if(f){rp[f]=e.target.value;rp.n=100;return render()}
   const id=e.target.id;if(id!=='c-p'&&id!=='c-f')return;
