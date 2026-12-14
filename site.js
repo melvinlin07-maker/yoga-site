@@ -841,21 +841,45 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 1300);
   };
 
+  var DEFAULT_BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec";
   var bookingEndpoint = document.body.getAttribute("data-booking-track") === "true"
-    ? document.body.getAttribute("data-booking-endpoint") : "";
+    ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT) : "";
   var bookingFbc = "";
+  var bookingUtmContent = "";
   var bookingCode = "";
-  if (bookingEndpoint) {
-    var clickId = new URLSearchParams(window.location.search).get("fbclid");
-    try { bookingFbc = sessionStorage.getItem("sinyan_fbc") || ""; } catch (e) {}
+  (function initAttributionStorage() {
+    var params = new URLSearchParams(window.location.search);
+    var clickId = params.get("fbclid");
+    var utmContent = params.get("utm_content");
+    var nowMs = Date.now();
+    var maxAgeMs = 90 * 86400000;
+    try {
+      var savedFbc = localStorage.getItem("sinyan_fbc") || sessionStorage.getItem("sinyan_fbc") || "";
+      var savedAt = Number(localStorage.getItem("sinyan_fbc_ts") || 0);
+      if (savedFbc && (!savedAt || (nowMs - savedAt) < maxAgeMs)) {
+        bookingFbc = savedFbc;
+      }
+      bookingUtmContent = localStorage.getItem("sinyan_utm_content") || sessionStorage.getItem("sinyan_utm_content") || "";
+    } catch (e) {}
     if (clickId && /^[A-Za-z0-9_-]{8,512}$/.test(clickId) &&
         !bookingFbc.endsWith("." + clickId)) {
-      bookingFbc = "fb.1." + Date.now() + "." + clickId;
-      try { sessionStorage.setItem("sinyan_fbc", bookingFbc); } catch (e) {}
+      bookingFbc = "fb.1." + nowMs + "." + clickId;
+      try {
+        localStorage.setItem("sinyan_fbc", bookingFbc);
+        localStorage.setItem("sinyan_fbc_ts", String(nowMs));
+        sessionStorage.setItem("sinyan_fbc", bookingFbc);
+      } catch (e) {}
     }
-  }
+    if (utmContent && /^[A-Za-z0-9._-]{1,80}$/.test(utmContent)) {
+      bookingUtmContent = utmContent;
+      try {
+        localStorage.setItem("sinyan_utm_content", bookingUtmContent);
+        sessionStorage.setItem("sinyan_utm_content", bookingUtmContent);
+      } catch (e) {}
+    }
+  })();
 
-  function appendBookingCode(message) {
+  function appendBookingCode(message, anchorEl) {
     if (bookingCode) return message + "（預約碼：" + bookingCode + "）";
     try {
       var alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
@@ -864,12 +888,22 @@ document.addEventListener("DOMContentLoaded", function () {
         return alphabet[value % alphabet.length];
       }).join("");
       var fbp = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);
+      var body = document.body;
+      var offerSlug = (anchorEl && anchorEl.getAttribute("data-offer")) ||
+        body.getAttribute("data-offer") ||
+        window.location.pathname.replace(/^\/|\.html$/g, "") ||
+        "yoga-offer";
+      var offerValue = Number(
+        (anchorEl && (anchorEl.getAttribute("data-offer-value") || anchorEl.getAttribute("data-lead-value"))) ||
+        body.getAttribute("data-lead-value")
+      ) || 799;
       var payload = JSON.stringify({
         code: code,
         fbc: bookingFbc,
         fbp: fbp ? fbp[1] : "",
-        offer: "sat-yoga-799",
-        value: 799,
+        offer: offerSlug,
+        value: offerValue,
+        utm_content: bookingUtmContent,
         page_url: window.location.origin + window.location.pathname,
         user_agent: navigator.userAgent,
         created_at: new Date().toISOString()
@@ -996,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", function () {
         lineMessage += "（初次閱讀：#" + entryArticle + "）";
       }
       if (bookingEndpoint && lineMessage && linePurpose === "reservation") {
-        lineMessage = appendBookingCode(lineMessage);
+        lineMessage = appendBookingCode(lineMessage, a);
       }
       var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (lineMessage && navigator.clipboard && navigator.clipboard.writeText) {
