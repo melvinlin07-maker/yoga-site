@@ -852,10 +852,79 @@ document.addEventListener("DOMContentLoaded", function () {
     retryLink.textContent = "再次嘗試開啟 LINE App →";
     retryLink.style.cssText = "display:block;text-align:center;padding:10px 14px;border-radius:8px;border:1px solid #cfd6d1;color:#183a2c;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:10px;";
 
+    if (bookingEndpoint && bookingCode) {
+      var phoneBox = document.createElement("div");
+      phoneBox.style.cssText = "background:#f0f7f3;border:1px solid #b9d7c5;border-radius:10px;padding:12px;margin-bottom:10px;";
+      var phoneTitle = document.createElement("div");
+      phoneTitle.textContent = "不想切換畫面？留手機由老師加您 LINE：";
+      phoneTitle.style.cssText = "font-size:13px;font-weight:700;color:#183a2c;margin-bottom:8px;";
+      var phoneRow = document.createElement("div");
+      phoneRow.style.cssText = "display:flex;gap:8px;";
+      var phoneInput = document.createElement("input");
+      phoneInput.type = "tel";
+      phoneInput.inputMode = "tel";
+      phoneInput.maxLength = 15;
+      phoneInput.placeholder = "09xx-xxx-xxx";
+      phoneInput.style.cssText = "flex:1;min-width:0;padding:8px 10px;border:1px solid #b9d7c5;border-radius:8px;font-size:14px;background:#fff;color:#111;";
+      var phoneBtn = document.createElement("button");
+      phoneBtn.type = "button";
+      phoneBtn.textContent = "請老師加我";
+      phoneBtn.style.cssText = "background:#183a2c;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
+      var phoneMsg = document.createElement("div");
+      phoneMsg.style.cssText = "font-size:12px;color:#b42318;margin-top:6px;display:none;";
+
+      phoneBtn.addEventListener("click", function () {
+        var digits = (phoneInput.value || "").replace(/[^0-9]/g, "");
+        if (!/^09\d{8}$/.test(digits)) {
+          phoneMsg.textContent = "請輸入 09 開頭的 10 碼手機號碼";
+          phoneMsg.style.color = "#b42318";
+          phoneMsg.style.display = "block";
+          return;
+        }
+        var pPayload = JSON.stringify({
+          action: "update_phone",
+          code: bookingCode,
+          phone: digits,
+          page_url: window.location.origin + window.location.pathname
+        });
+        if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
+          fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" }).catch(function () {});
+        }
+        if (typeof gtag === "function") {
+          gtag("event", "line_fallback_phone_submitted", { page_path: window.location.pathname });
+        }
+        phoneRow.style.display = "none";
+        phoneMsg.textContent = "✓ 已收到！老師會盡快加您的 LINE 與您確認名額（預約碼 " + bookingCode + "）。";
+        phoneMsg.style.color = "#146c43";
+        phoneMsg.style.fontWeight = "600";
+        phoneMsg.style.display = "block";
+      });
+
+      phoneRow.appendChild(phoneInput);
+      phoneRow.appendChild(phoneBtn);
+      phoneBox.appendChild(phoneTitle);
+      phoneBox.appendChild(phoneRow);
+      phoneBox.appendChild(phoneMsg);
+      card.appendChild(phoneBox);
+    }
+
+    var messengerLink = document.createElement("a");
+    messengerLink.href = "https://m.me/268106253351264";
+    messengerLink.target = "_blank";
+    messengerLink.rel = "noopener";
+    messengerLink.textContent = "或直接傳 FB 粉專私訊預約 →";
+    messengerLink.style.cssText = "display:block;text-align:center;padding:10px 14px;border-radius:8px;background:#eef3ff;border:1px solid #c7d7fe;color:#1d4ed8;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:10px;";
+    messengerLink.addEventListener("click", function () {
+      if (typeof gtag === "function") {
+        gtag("event", "line_fallback_messenger_click", { page_path: window.location.pathname });
+      }
+    });
+
     var tip = document.createElement("p");
     tip.innerHTML = "💡 小提示：若仍無法開啟，請點畫面右上角 <strong>⋯</strong> → 選擇「<strong>在瀏覽器中開啟</strong>」後再點按鈕。";
     tip.style.cssText = "margin:0;font-size:12px;color:#626b65;";
 
+    card.appendChild(messengerLink);
     card.appendChild(retryLink);
     card.appendChild(tip);
     overlay.appendChild(card);
