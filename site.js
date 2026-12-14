@@ -343,7 +343,76 @@ function initExitIntentModal() {
 }
 
 // 11. 捲動深度與 10 秒實質停留追蹤（診斷 4 秒跳出與頁面承接瓶頸）
+function clarityTag(key, value) {
+  try {
+    if (typeof window.clarity === "function" && key && value) {
+      window.clarity("set", String(key), String(value));
+    }
+  } catch (e) {}
+}
+
+function clarityEvent(name) {
+  try {
+    if (typeof window.clarity === "function" && name) {
+      window.clarity("event", String(name));
+    }
+  } catch (e) {}
+}
+
 function initScrollAndEngagementTelemetry() {
+  var pageSlug = window.location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  clarityTag("offer", pageSlug);
+
+  // FAQ 展開追蹤（看清客人卡在哪些疑問）
+  document.querySelectorAll("details").forEach(function (det, idx) {
+    det.addEventListener("toggle", function () {
+      if (!det.open || det.getAttribute("data-faq-tracked") === "1") return;
+      det.setAttribute("data-faq-tracked", "1");
+      var summary = det.querySelector("summary");
+      var qText = summary ? summary.textContent.trim().slice(0, 60) : ("faq_" + (idx + 1));
+      try {
+        if (typeof gtag === "function") {
+          gtag("event", "faq_expand", {
+            page_path: window.location.pathname,
+            question: qText
+          });
+        }
+      } catch (err) {}
+      clarityEvent("faq_expand");
+    });
+  });
+
+  // 核心區塊曝光追蹤（看清客人在哪一屏離開）
+  if ("IntersectionObserver" in window) {
+    var sections = document.querySelectorAll("section[id], [data-track-section], main > section");
+    if (sections.length > 0) {
+      var seenSections = {};
+      var secObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var secId = el.id || el.getAttribute("data-track-section");
+          if (!secId) {
+            var h2 = el.querySelector("h2");
+            secId = h2 ? h2.textContent.trim().slice(0, 30) : "";
+          }
+          if (!secId || seenSections[secId]) return;
+          seenSections[secId] = true;
+          secObserver.unobserve(el);
+          try {
+            if (typeof gtag === "function") {
+              gtag("event", "section_view", {
+                page_path: window.location.pathname,
+                section_id: secId
+              });
+            }
+          } catch (err) {}
+          clarityEvent("section_" + secId.replace(/\s+/g, "_").slice(0, 32));
+        });
+      }, { threshold: 0.35 });
+      sections.forEach(function (sec) { secObserver.observe(sec); });
+    }
+  }
   var firedDepths = {};
   var depths = [25, 50, 75];
   var ticking = false;
@@ -768,6 +837,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (existing) existing.remove();
 
     var isInApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent || "");
+    clarityEvent("line_fallback_shown");
     if (typeof gtag === "function") {
       gtag("event", "line_inapp_fallback_shown", {
         page_path: window.location.pathname,
@@ -893,6 +963,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (typeof gtag === "function") {
           gtag("event", "line_fallback_phone_submitted", { page_path: window.location.pathname });
         }
+        clarityEvent("line_fallback_phone_submitted");
+        phoneBox.setAttribute("data-submitted", "1");
         phoneRow.style.display = "none";
         phoneMsg.textContent = "✓ 已收到！老師會盡快加您的 LINE 與您確認名額（預約碼 " + bookingCode + "）。";
         phoneMsg.style.color = "#146c43";
@@ -918,6 +990,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (typeof gtag === "function") {
         gtag("event", "line_fallback_messenger_click", { page_path: window.location.pathname });
       }
+      clarityEvent("line_fallback_messenger_click");
     });
 
     var tip = document.createElement("p");
@@ -931,6 +1004,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(overlay);
 
     function closeModal() {
+      var pb = card.querySelector("[data-submitted='1']");
+      if (!pb) clarityEvent("line_fallback_closed");
       overlay.remove();
       document.removeEventListener("keydown", onEsc);
     }
@@ -994,6 +1069,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sessionStorage.setItem("sinyan_utm_content", bookingUtmContent);
       } catch (e) {}
     }
+    if (bookingUtmContent) clarityTag("utm_content", bookingUtmContent);
   })();
 
   function appendBookingCode(message, anchorEl) {
@@ -1029,6 +1105,8 @@ document.addEventListener("DOMContentLoaded", function () {
         fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(function () {});
       }
       bookingCode = code;
+      clarityTag("booking_code", bookingCode);
+      clarityEvent("booking_code_created");
       return message + "（預約碼：" + bookingCode + "）";
     } catch (e) {
       return message;
