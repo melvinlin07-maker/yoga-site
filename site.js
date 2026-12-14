@@ -476,6 +476,54 @@ function initSalesPagePixelEvents() {
     window.addEventListener("scroll", onScroll75, { passive: true });
     checkScroll75();
   }
+
+  // 自訂資格訊號：滑過方案價格區（供 QualifiedLead 判斷使用，需實際捲動過）
+  if (!document.documentElement.getAttribute("data-qualified-price-seen")) {
+    var priceTargets = document.querySelectorAll("[data-qualified-price], .lp-offer-bar, .lp-steps-wrap, [data-price-section]");
+    if (priceTargets.length > 0) {
+      var priceSeen = false;
+      var hasScrolled = window.scrollY >= 60;
+      function markPriceSeenIfReady() {
+        if (priceSeen && hasScrolled) {
+          document.documentElement.setAttribute("data-qualified-price-seen", "sent");
+        }
+      }
+      function onPriceScroll() {
+        if (!hasScrolled && window.scrollY >= 60) {
+          hasScrolled = true;
+          markPriceSeenIfReady();
+        }
+        if (!priceSeen) {
+          priceTargets.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              priceSeen = true;
+            }
+          });
+          markPriceSeenIfReady();
+        }
+        if (document.documentElement.getAttribute("data-qualified-price-seen") === "sent") {
+          window.removeEventListener("scroll", onPriceScroll);
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        var priceObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              priceSeen = true;
+              markPriceSeenIfReady();
+              if (document.documentElement.getAttribute("data-qualified-price-seen") === "sent") {
+                priceObserver.disconnect();
+                window.removeEventListener("scroll", onPriceScroll);
+              }
+            }
+          });
+        }, { threshold: 0.1 });
+        priceTargets.forEach(function (el) { priceObserver.observe(el); });
+      }
+      window.addEventListener("scroll", onPriceScroll, { passive: true });
+    }
+  }
 }
 
 // 10. 毫秒級即時關鍵字模糊搜尋與標籤過濾
@@ -1019,6 +1067,28 @@ document.addEventListener("DOMContentLoaded", function () {
           reservationParams.currency = "TWD";
         }
         fbq("trackCustom", "ReservationIntent", reservationParams);
+
+        // 黃金代理事件 QualifiedLead：同時滿足「(已滑過方案價格區 或 已觸發 WatchedDemo50) AND 點擊 LINE 預約按鈕」
+        // 同一次瀏覽只送 1 次，參數僅帶中性商業資訊（offer / value / currency），保留原本 Lead 不動
+        var hasQualifiedEngagement =
+          pageRoot.getAttribute("data-qualified-price-seen") === "sent" ||
+          pageRoot.getAttribute("data-scroll75") === "sent" ||
+          pageRoot.getAttribute("data-video50") === "sent";
+        if (hasQualifiedEngagement && pageRoot.getAttribute("data-qualified-lead-sent") !== "sent") {
+          var qlOffer = offer || body.getAttribute("data-offer") ||
+            (window.location.pathname.split("/").pop().replace(/\.html$/, "") || "yoga_session");
+          var qlValue = Number(
+            a.getAttribute("data-offer-value") ||
+            a.getAttribute("data-lead-value") ||
+            body.getAttribute("data-lead-value")
+          ) || leadValue;
+          fbq("trackCustom", "QualifiedLead", {
+            offer: qlOffer,
+            value: qlValue,
+            currency: "TWD"
+          });
+          pageRoot.setAttribute("data-qualified-lead-sent", "sent");
+        }
       }
 
       // 若按鈕或 <body> 設定 data-line-message，同步複製到剪貼簿，
