@@ -841,6 +841,49 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 1300);
   };
 
+  var bookingEndpoint = document.body.getAttribute("data-booking-track") === "true"
+    ? document.body.getAttribute("data-booking-endpoint") : "";
+  var bookingFbc = "";
+  var bookingCode = "";
+  if (bookingEndpoint) {
+    var clickId = new URLSearchParams(window.location.search).get("fbclid");
+    try { bookingFbc = sessionStorage.getItem("sinyan_fbc") || ""; } catch (e) {}
+    if (clickId && /^[A-Za-z0-9_-]{8,512}$/.test(clickId) &&
+        !bookingFbc.endsWith("." + clickId)) {
+      bookingFbc = "fb.1." + Date.now() + "." + clickId;
+      try { sessionStorage.setItem("sinyan_fbc", bookingFbc); } catch (e) {}
+    }
+  }
+
+  function appendBookingCode(message) {
+    if (bookingCode) return message + "（預約碼：" + bookingCode + "）";
+    try {
+      var alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+      var random = window.crypto.getRandomValues(new Uint32Array(5));
+      var code = "#Y" + Array.from(random, function (value) {
+        return alphabet[value % alphabet.length];
+      }).join("");
+      var fbp = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);
+      var payload = JSON.stringify({
+        code: code,
+        fbc: bookingFbc,
+        fbp: fbp ? fbp[1] : "",
+        offer: "sat-yoga-799",
+        value: 799,
+        page_url: window.location.origin + window.location.pathname,
+        user_agent: navigator.userAgent,
+        created_at: new Date().toISOString()
+      });
+      if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, payload)) {
+        fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(function () {});
+      }
+      bookingCode = code;
+      return message + "（預約碼：" + bookingCode + "）";
+    } catch (e) {
+      return message;
+    }
+  }
+
   // LINE reservation buttons
   document.querySelectorAll("a.js-line").forEach(function (a) {
     a.href = LINE_URL;
@@ -951,6 +994,9 @@ document.addEventListener("DOMContentLoaded", function () {
       var lineMessage = a.getAttribute("data-line-message") || body.getAttribute("data-line-message");
       if (lineMessage && linePurpose === "reservation" && isReservationPage && entryArticle) {
         lineMessage += "（初次閱讀：#" + entryArticle + "）";
+      }
+      if (bookingEndpoint && lineMessage && linePurpose === "reservation") {
+        lineMessage = appendBookingCode(lineMessage);
       }
       var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (lineMessage && navigator.clipboard && navigator.clipboard.writeText) {
