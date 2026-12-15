@@ -875,14 +875,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var title = document.createElement("h3");
     title.id = "lineFallbackTitle";
-    title.textContent = "沒有自動跳轉到 LINE 嗎？";
+    title.textContent = isInApp ? "已為您保留預約碼，請選擇方式" : "沒有自動跳轉到 LINE 嗎？";
     title.style.cssText = "margin:0 28px 8px 0;font-size:18px;font-weight:700;color:#183a2c;";
 
     var desc = document.createElement("p");
     desc.textContent = isInApp
-      ? "偵測到您正在使用 Facebook / IG 內建瀏覽器，有時會擋住跳轉。請用下面任一方式，10 秒即可完成預約："
+      ? "Facebook / IG 內建瀏覽器有時會擋住跳轉 LINE。若剛剛沒跳過去，直接留手機由老師加您最快，或再點一次開啟 LINE："
       : "如果 LINE 沒有自動開啟，您可以直接複製下方 ID 加入好友，或再試一次：";
-    desc.style.cssText = "margin:0 0 14px;font-size:14px;color:#4a524d;";
+    desc.style.cssText = "margin:0 0 12px;font-size:14px;color:#4a524d;";
 
     var idBox = document.createElement("div");
     idBox.style.cssText = "background:#f5f7f5;border:1px solid #dce3dd;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;";
@@ -903,36 +903,14 @@ document.addEventListener("DOMContentLoaded", function () {
     card.appendChild(closeBtn);
     card.appendChild(title);
     card.appendChild(desc);
-    card.appendChild(idBox);
-
-    if (lineMessage) {
-      var msgBox = document.createElement("div");
-      msgBox.style.cssText = "background:#faf8f5;border:1px solid #e6dfd5;border-radius:10px;padding:10px 12px;margin-bottom:12px;";
-      var msgLabel = document.createElement("div");
-      msgLabel.textContent = "預約詢問文字（加入後貼上即可）：";
-      msgLabel.style.cssText = "font-size:12px;color:#6b6359;margin-bottom:4px;";
-      var msgPreview = document.createElement("div");
-      msgPreview.textContent = lineMessage;
-      msgPreview.style.cssText = "font-size:13px;color:#2c2824;margin-bottom:8px;word-break:break-word;";
-      var copyMsgBtn = document.createElement("button");
-      copyMsgBtn.type = "button";
-      copyMsgBtn.textContent = "複製預約文字";
-      copyMsgBtn.style.cssText = "width:100%;background:#183a2c;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;";
-      copyMsgBtn.addEventListener("click", function () {
-        fallbackCopy(lineMessage, "✓ 已複製預約文字，貼進 LINE 聊天室就完成了！", 3500);
-      });
-      msgBox.appendChild(msgLabel);
-      msgBox.appendChild(msgPreview);
-      msgBox.appendChild(copyMsgBtn);
-      card.appendChild(msgBox);
-    }
 
     var retryLink = document.createElement("a");
     retryLink.href = openUrl;
     retryLink.target = "_blank";
     retryLink.rel = "noopener";
-    retryLink.textContent = "再次嘗試開啟 LINE App →";
-    retryLink.style.cssText = "display:block;text-align:center;padding:10px 14px;border-radius:8px;border:1px solid #cfd6d1;color:#183a2c;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:10px;";
+    retryLink.textContent = "開啟 LINE App 預約 →";
+    retryLink.style.cssText = "display:block;text-align:center;padding:12px 14px;border-radius:10px;background:#06c755;color:#fff;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:10px;";
+    card.appendChild(retryLink);
 
     if (bookingEndpoint && bookingCode) {
       var phoneBox = document.createElement("div");
@@ -992,6 +970,30 @@ document.addEventListener("DOMContentLoaded", function () {
       card.appendChild(phoneBox);
     }
 
+    card.appendChild(idBox);
+
+    if (lineMessage) {
+      var msgBox = document.createElement("div");
+      msgBox.style.cssText = "background:#faf8f5;border:1px solid #e6dfd5;border-radius:10px;padding:10px 12px;margin-bottom:10px;";
+      var msgLabel = document.createElement("div");
+      msgLabel.textContent = "預約詢問文字（加入後貼上即可）：";
+      msgLabel.style.cssText = "font-size:12px;color:#6b6359;margin-bottom:4px;";
+      var msgPreview = document.createElement("div");
+      msgPreview.textContent = lineMessage;
+      msgPreview.style.cssText = "font-size:13px;color:#2c2824;margin-bottom:8px;word-break:break-word;";
+      var copyMsgBtn = document.createElement("button");
+      copyMsgBtn.type = "button";
+      copyMsgBtn.textContent = "複製預約文字";
+      copyMsgBtn.style.cssText = "width:100%;background:#183a2c;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;";
+      copyMsgBtn.addEventListener("click", function () {
+        fallbackCopy(lineMessage, "✓ 已複製預約文字，貼進 LINE 聊天室就完成了！", 3500);
+      });
+      msgBox.appendChild(msgLabel);
+      msgBox.appendChild(msgPreview);
+      msgBox.appendChild(copyMsgBtn);
+      card.appendChild(msgBox);
+    }
+
     var messengerLink = document.createElement("a");
     messengerLink.href = "https://m.me/268106253351264";
     messengerLink.target = "_blank";
@@ -1010,7 +1012,6 @@ document.addEventListener("DOMContentLoaded", function () {
     tip.style.cssText = "margin:0;font-size:12px;color:#626b65;";
 
     card.appendChild(messengerLink);
-    card.appendChild(retryLink);
     card.appendChild(tip);
     overlay.appendChild(card);
     document.body.appendChild(overlay);
@@ -1270,8 +1271,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : LINE_URL;
 
       if (isMobile) {
-        // 同步跳轉以保留 FB/IG 內建瀏覽器的 User Gesture 權限；若 1.3 秒後仍留在原頁，自動彈出救援視窗。
-        window.scheduleLineFallback(LINE_OA_ID, lineMessage, openUrl);
+        var isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent || "");
         if (lineMessage) {
           var copyMessage = "✓ 已複製預約文字，進入 LINE 若未自動帶入可直接貼上送出！";
           function copyWithFallback() {
@@ -1288,7 +1288,19 @@ document.addEventListener("DOMContentLoaded", function () {
             copyWithFallback();
           }
         }
-        window.location.href = openUrl;
+        if (isInAppBrowser) {
+          // FB / IG 內建瀏覽器中，直接用 window.location.href 跳 https://line.me 會立刻洗掉原頁面，
+          // 導致 1.3 秒救援彈窗來不及出現、且常卡在 LINE 網頁登入畫面。
+          // 改為保留原頁並立即顯示雙軌救援卡片（含原地留手機寫入試算表），同時開新分頁嘗試喚醒 LINE App。
+          showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl);
+          try {
+            window.open(openUrl, "_blank", "noopener");
+          } catch (e) {}
+        } else {
+          // 一般外部瀏覽器（Safari / Chrome / Threads）：維持同步跳轉以保留 User Gesture＋1.3 秒保底救援
+          window.scheduleLineFallback(LINE_OA_ID, lineMessage, openUrl);
+          window.location.href = openUrl;
+        }
       } else {
         if (lineMessage && window.showToast) {
           window.showToast("✓ 已複製預約詢問文字，加入 LINE 後可直接貼上送出！", 3200);
@@ -1317,8 +1329,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (msg && navigator.clipboard && navigator.clipboard.writeText) {
       try { navigator.clipboard.writeText(msg); } catch (e) {}
     }
-    window.scheduleLineFallback(LINE_OA_ID, msg, targetUrl);
-    window.location.href = targetUrl;
+    var isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent || "");
+    if (isInAppBrowser) {
+      showLineFallbackModal(LINE_OA_ID, msg, targetUrl);
+      try {
+        window.open(targetUrl, "_blank", "noopener");
+      } catch (e) {}
+    } else {
+      window.scheduleLineFallback(LINE_OA_ID, msg, targetUrl);
+      window.location.href = targetUrl;
+    }
   });
 
   // Mobile menu
