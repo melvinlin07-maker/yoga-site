@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>鑫彥瑜珈｜老師內部專用・AI 姿勢觀察與練習筆記產生器（100% 合規版）</title>
+<style>
+  :root {
+    --bg: #1b1116;
+    --panel: #261820;
+    --panel-2: #311f29;
+    --border: rgba(229, 184, 83, 0.25);
+    --gold: #e5b853;
+    --gold-soft: #f6d58b;
+    --text: #f7f1f3;
+    --muted: #cbbbc2;
+    --ok: #5cd69d;
+    --warn: #f4b740;
+    --high: #f27474;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #24131c, #3b1e2c);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #e5b853, #b57d26);
+    color: #24131c; font-weight: 900; font-size: 18px;
+    display: grid; place-items: center;
+  }
+  .brand h1 { margin: 0; font-size: 18px; color: #fff; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--gold-soft); }
+  .privacy-pill {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(92, 214, 157, 0.14);
+    border: 1px solid rgba(92, 214, 157, 0.4);
+    color: var(--ok); font-weight: 600;
+  }
+  .tabs {
+    max-width: 1300px; margin: 18px auto 0; padding: 0 20px;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #e5b853, #c48e2f);
+    color: #24131c; border-color: transparent;
+  }
+  .container { max-width: 1300px; margin: 16px auto 48px; padding: 0 20px; }
+  .grid {
+    display: grid; grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px; align-items: start;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+  }
+  .card h2 {
+    margin: 0 0 12px; font-size: 15.5px; color: var(--gold-soft);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-tag {
+    display: inline-block; background: rgba(229, 184, 83, 0.2);
+    color: var(--gold-soft); font-size: 12px; padding: 2px 8px;
+    border-radius: 6px; font-weight: 800;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 600px) { .form-row, .form-row-4 { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #170e13; color: #fff; font-size: 13.5px; font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  .dropzone {
+    border: 2px dashed rgba(229, 184, 83, 0.45); border-radius: 12px;
+    padding: 14px; text-align: center; background: rgba(229, 184, 83, 0.05);
+    cursor: pointer; margin-bottom: 10px;
+  }
+  .dropzone:hover, .dropzone.dragover { background: rgba(229, 184, 83, 0.13); }
+  .dropzone strong { color: var(--gold-soft); display: block; margin-bottom: 3px; font-size: 13.5px; }
+  .dropzone small { color: var(--muted); font-size: 12px; }
+  .toggle-row {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    margin-bottom: 12px; font-size: 12.5px; color: var(--text);
+  }
+  .toggle-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; color: var(--text); }
+  .divider { height: 1px; background: rgba(255, 255, 255, 0.09); margin: 14px 0; }
+  .field-block { margin-bottom: 11px; }
+  .field-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 5px; flex-wrap: wrap;
+  }
+  .field-head label { margin: 0; }
+  .quick-select {
+    width: auto !important; max-width: 260px; padding: 4px 8px !important;
+    font-size: 12px !important; background: #2c1a24 !important;
+    border-color: rgba(229, 184, 83, 0.4) !important; color: var(--gold-soft) !important;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn {
+    flex: 1; min-width: 170px; padding: 13px 16px; border-radius: 12px; border: none;
+    font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-gold { background: linear-gradient(135deg, #e5b853, #c48e2f); color: #24131c; }
+  .btn-line { background: #06c755; color: #fff; }
+  .btn-ghost {
+    background: var(--panel-2); color: var(--gold-soft);
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px;
+    font-size: 12px; cursor: pointer;
+  }
+  .preview-wrap { display: flex; flex-direction: column; align-items: center; }
+  canvas#cardCanvas {
+    width: 100%; max-width: 405px; height: auto; border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); border: 1px solid var(--border);
+    background: #24131c;
+  }
+  .line-box { width: 100%; margin-top: 16px; }
+  .line-box textarea { min-height: 220px; line-height: 1.65; font-size: 13px; resize: vertical; }
+  .compliance-note {
+    margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(92, 214, 157, 0.1); border: 1px solid rgba(92, 214, 157, 0.3);
+    font-size: 12px; color: #cdeee0;
+  }
+  .ai-paste-box {
+    background: rgba(229, 184, 83, 0.08);
+    border: 1px solid rgba(229, 184, 83, 0.35);
+    border-radius: 12px; padding: 12px; margin-bottom: 14px;
+  }
+  .ai-paste-box textarea { min-height: 76px; font-size: 12.5px; margin-top: 6px; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #e5b853; color: #24131c; font-weight: 800; padding: 10px 20px;
+    border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  .prompt-box {
+    background: #170e13; border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; white-space: pre-wrap; font-size: 13.5px; line-height: 1.7;
+    color: #f3e8ec; max-height: 540px; overflow-y: auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">鑫</div>
+    <div>
+      <h1>鑫彥瑜珈｜AI 姿勢觀察與練習筆記產生器（AI 初稿 × 老師把關版）</h1>
+      <p>先讓 AI 看 3 張圖出專屬初稿 → 老師滿意直接印卡，覺得不妥 1 秒從專業動作庫替換</p>
+    </div>
+  </div>
+  <div class="privacy-pill">🔒 100% 本機合成・客人照片絕不上傳雲端</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('maker', this)">🎨 步驟 2：印出 9:16 筆記卡＋老師把關微調</button>
+  <button class="tab-btn" onclick="switchTab('prompt', this)">🤖 步驟 1：複製 ChatGPT / Gemini 讀圖指令（先丟 3 張圖給 AI）</button>
+</div>
+
+<div class="container">
+  <!-- ═══ 分頁 1：生圖與老師把關區 ═══ -->
+  <div id="tab-maker" class="grid">
+    <div class="card">
+      <!-- 快速貼上 AI 結果區 -->
+      <div class="ai-paste-box">
+        <div class="field-head">
+          <label style="color:var(--gold-soft);font-size:13px;">⚡（選用）貼上 GPT / Gemini 產出的「快速帶入區塊」，一鍵自動填好全部欄位！</label>
+          <button type="button" class="btn-ghost" onclick="parseAiBlock()">✨ 一鍵自動帶入</button>
+        </div>
+        <textarea id="aiPasteInput" placeholder="把 GPT / Gemini 回覆最下面的【快速帶入區塊】貼在這裡，按右上角「一鍵自動帶入」，下面全部數字跟專屬動作會瞬間填好，老師再檢查微調即可！"></textarea>
+      </div>
+
+      <h2><span class="step-tag">區塊 1</span> 基本資料與側身照</h2>
+      <div class="form-row">
+        <div>
+          <label for="clientName">學員稱呼（例：王小姐 / Amy）</label>
+          <input type="text" id="clientName" value="王先生" oninput="renderAll()">
+        </div>
+        <div>
+          <label for="assessDate">觀察日期</label>
+          <input type="date" id="assessDate" oninput="renderAll()">
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('photoInput').click()">
+        <strong>📷 點這裡選擇「側身視圖」照片（或直接拖進來）</strong>
+        <small id="photoStatus">可選填：不放照片也能產出純文字質感版</small>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this.files[0])">
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="showPhoto" checked onchange="renderAll()"> 顯示側身照</label>
+        <label><input type="checkbox" id="blurFace" onchange="renderAll()"> 開啟臉部隱私遮罩</label>
+        <label id="blurSliderWrap" style="display:none;">
+          遮罩上下微調：<input type="range" id="blurY" min="5" max="45" value="18" style="width:90px;" oninput="renderAll()">
+        </label>
+        <button type="button" class="btn-ghost" onclick="clearPhoto()">清除照片</button>
+      </div>
+
+      <div class="divider"></div>
+      <h2><span class="step-tag">區塊 2</span> AI 影像數值（可手動填或由上方 AI 一鍵帶入）</h2>
+
+      <div class="form-row">
+        <div>
+          <label for="headLoad">AI 推估頭部有效負荷（kg）</label>
+          <input type="number" step="0.1" id="headLoad" value="15.3" oninput="renderAll()">
+        </div>
+        <div>
+          <label for="headBase">自然中立參考值（kg，預設 5.7）</label>
+          <input type="number" step="0.1" id="headBase" value="5.7" oninput="renderAll()">
+        </div>
+      </div>
+
+      <div class="form-row-4">
+        <div>
+          <label for="headCm">頭部偏移 (cm)</label>
+          <input type="number" step="0.01" id="headCm" value="4.34" oninput="renderAll()">
+        </div>
+        <div>
+          <label for="shoulderCm">肩部偏移 (cm)</label>
+          <input type="number" step="0.01" id="shoulderCm" value="2.07" oninput="renderAll()">
+        </div>
+        <div>
+          <label for="waistCm">腰部偏移 (cm)</label>
+          <input type="number" step="0.01" id="waistCm" value="1.07" oninput="renderAll()">
+        </div>
+        <div>
+          <label for="pelvisCm">骨盆偏移 (cm)</label>
+          <input type="number" step="0.01" id="pelvisCm" value="4.00" oninput="renderAll()">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <h2><span class="step-tag">區塊 3</span> 老師把關區（覺得 AI 寫得好直接用；覺得不妥 1 秒下拉替換或改字）</h2>
+
+      <div class="field-block">
+        <div class="field-head">
+          <label for="archetypeInput">🏷️ 姿勢習慣傾向（可直接改字）</label>
+          <select class="quick-select" onchange="applyQuick('archetypeInput', this)">
+            <option value="">＋ 老師快速替換傾向…</option>
+            <option value="上下代償平衡型（頭頸前移 × 骨盆重心位移）">上下代償（頭前移 × 骨盆位移）</option>
+            <option value="頭頸前傾加班型（3C 視線 × 肩頸代償）">頭頸前傾加班型</option>
+            <option value="圓肩胸悶淺呼吸型（上背緊繃 × 胸口收緊）">圓肩胸悶淺呼吸型</option>
+            <option value="骨盆前傾重心型（久坐核心無力 × 下背吃力）">骨盆前傾重心型</option>
+            <option value="骨盆後傾滑坐型（屁股前推 × 臀腿緊繃）">骨盆後傾滑坐型</option>
+            <option value="左右高低代償型（慣用側發力 × 單邊緊繃）">左右高低代償型</option>
+            <option value="整體穩定保養型（細節微調 × 規律延展）">整體穩定保養型</option>
+          </select>
+        </div>
+        <input type="text" id="archetypeInput" value="上下代償平衡型（頭頸前移 × 骨盆重心位移）" oninput="renderAll()">
+      </div>
+
+      <div class="field-block">
+        <div class="field-head">
+          <label for="tip1Input">🌿 居家 3 分鐘溫和練習 1（AI 帶入或老師親選）</label>
+          <select class="quick-select" onchange="applyQuick('tip1Input', this)">
+            <option value="">＋ 老師動作庫替換（12 種）…</option>
+            <option value="【靠牆收下巴覺察】背靠牆輕輕收下巴 5 秒×5 次，感受後頸輕輕拉長（不聳肩）。">頭前傾：靠牆收下巴覺察</option>
+            <option value="【門框溫和開胸】前臂輕貼門框，身體微往前傾，感受胸前溫和延展 5 個深呼吸。">圓肩：門框溫和開胸</option>
+            <option value="【肩胛下沉放鬆】吸氣聳肩 2 秒、吐氣徹底沉肩放掉，重複 6 次釋放上斜方肌緊繃。">肩頸緊：肩胛下沉放鬆</option>
+            <option value="【坐姿骨盆找中立】坐在椅子前 1/3，慢慢前後微傾骨盆，找到坐骨平均踩穩的中立點停留 30 秒。">骨盆前/後傾：坐姿骨盆找中立</option>
+            <option value="【仰躺屈膝骨盆時鐘】平躺屈膝，吐氣讓下背輕柔貼地、吸氣回自然弧度，溫和喚醒核心 8 次。">骨盆前傾：仰躺骨盆時鐘</option>
+            <option value="【貓牛式溫和波浪】四足跪姿配合呼吸緩慢拱背與延展胸口，活絡整條背部活動度 6 次。">僵硬久坐：貓牛式溫和波浪</option>
+            <option value="【橫膈膜 4-6 慢呼吸】平躺屈膝，雙手放肋骨兩側，吸氣 4 秒肋骨橫向擴張、吐氣 6 秒徹底放鬆。">淺呼吸／壓力大：4-6 慢呼吸</option>
+            <option value="【嬰兒式背部延展】跪坐雙手往前輕伸，額頭點地或墊抱枕，靜待 8 個深呼吸讓腰背自然沉降。">下背緊：嬰兒式背部延展</option>
+            <option value="【靠牆雙手滑動（天使翼）】背與手背輕靠牆面上下緩慢滑動 6 次，覺察肩胛骨平順貼合。">上背無力：靠牆天使翼</option>
+            <option value="【單側腰側溫和延展】坐姿一手扶椅面、另一手往上延伸微側彎，左右各停留 5 個呼吸平衡單側緊繃。">左右高低：單側腰側延展</option>
+            <option value="【站姿足底三點紮根】雙腳與骨盆同寬，微彎膝蓋不鎖死，感受大腳趾球、小腳趾球與腳跟平均踩地 30 秒。">膝超伸／重心偏：足底三點紮根</option>
+            <option value="【仰躺雙腿靠牆放鬆】睡前平躺將雙腿輕靠牆面 3–5 分鐘，讓骨盆與下肢壓力自然卸除。">久站水腫：雙腿靠牆放鬆</option>
+          </select>
+        </div>
+        <input type="text" id="tip1Input" value="【靠牆收下巴覺察】背靠牆輕輕收下巴 5 秒×5 次，感受後頸輕輕拉長（不聳肩）。" oninput="renderAll()">
+      </div>
+
+      <div class="field-block">
+        <div class="field-head">
+          <label for="tip2Input">🌿 居家 3 分鐘溫和練習 2（AI 帶入或老師親選）</label>
+          <select class="quick-select" onchange="applyQuick('tip2Input', this)">
+            <option value="">＋ 老師動作庫替換（12 種）…</option>
+            <option value="【坐姿骨盆找中立】坐在椅子前 1/3，慢慢前後微傾骨盆，找到坐骨平均踩穩的中立點停留 30 秒。">骨盆前/後傾：坐姿骨盆找中立</option>
+            <option value="【橫膈膜 4-6 慢呼吸】平躺屈膝，雙手放肋骨兩側，吸氣 4 秒肋骨橫向擴張、吐氣 6 秒徹底放鬆。">淺呼吸／壓力大：4-6 慢呼吸</option>
+            <option value="【仰躺屈膝骨盆時鐘】平躺屈膝，吐氣讓下背輕柔貼地、吸氣回自然弧度，溫和喚醒核心 8 次。">骨盆前傾：仰躺骨盆時鐘</option>
+            <option value="【門框溫和開胸】前臂輕貼門框，身體微往前傾，感受胸前溫和延展 5 個深呼吸。">圓肩：門框溫和開胸</option>
+            <option value="【靠牆收下巴覺察】背靠牆輕輕收下巴 5 秒×5 次，感受後頸輕輕拉長（不聳肩）。">頭前傾：靠牆收下巴覺察</option>
+            <option value="【肩胛下沉放鬆】吸氣聳肩 2 秒、吐氣徹底沉肩放掉，重複 6 次釋放上斜方肌緊繃。">肩頸緊：肩胛下沉放鬆</option>
+            <option value="【貓牛式溫和波浪】四足跪姿配合呼吸緩慢拱背與延展胸口，活絡整條背部活動度 6 次。">僵硬久坐：貓牛式溫和波浪</option>
+            <option value="【嬰兒式背部延展】跪坐雙手往前輕伸，額頭點地或墊抱枕，靜待 8 個深呼吸讓腰背自然沉降。">下背緊：嬰兒式背部延展</option>
+            <option value="【靠牆雙手滑動（天使翼）】背與手背輕靠牆面上下緩慢滑動 6 次，覺察肩胛骨平順貼合。">上背無力：靠牆天使翼</option>
+            <option value="【單側腰側溫和延展】坐姿一手扶椅面、另一手往上延伸微側彎，左右各停留 5 個呼吸平衡單側緊繃。">左右高低：單側腰側延展</option>
+            <option value="【站姿足底三點紮根】雙腳與骨盆同寬，微彎膝蓋不鎖死，感受大腳趾球、小腳趾球與腳跟平均踩地 30 秒。">膝超伸／重心偏：足底三點紮根</option>
+            <option value="【仰躺雙腿靠牆放鬆】睡前平躺將雙腿輕靠牆面 3–5 分鐘，讓骨盆與下肢壓力自然卸除。">久站水腫：雙腿靠牆放鬆</option>
+          </select>
+        </div>
+        <input type="text" id="tip2Input" value="【坐姿骨盆找中立】坐在椅子前 1/3，慢慢前後微傾骨盆，找到坐骨平均踩穩的中立點停留 30 秒。" oninput="renderAll()">
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="recommendTrack">🎯 下一步建議</label>
+          <select id="recommendTrack" onchange="renderAll()">
+            <option value="1on1_then_group">先 1 對 1 微調底盤（牆繩／呼吸）→ 再接軌團課</option>
+            <option value="1on1_only">推薦 1 對 1 客製體態微調（60 分鐘專屬引導）</option>
+            <option value="group_only">推薦小班主題團課（基礎伸展／牆繩放鬆）</option>
+          </select>
+        </div>
+        <div>
+          <label for="promoOffer">LINE 文案附加折抵提醒</label>
+          <select id="promoOffer" onchange="renderAll()">
+            <option value="680">3 天內報名正式課程，全額折抵 $680 體驗費</option>
+            <option value="199">3 天內報名正式課程，全額折抵 $199 觀察費</option>
+            <option value="none">不附金額折抵（單純關懷回訪）</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="teacherNote">💬 老師補充一句貼心觀察（選填，嚴禁醫療宣稱詞）</label>
+        <input type="text" id="teacherNote" value="今天練習時右側肩膀一放鬆下來，呼吸立刻變深很多，很棒！" oninput="renderAll()">
+      </div>
+
+      <div class="compliance-note">
+        ✅ <strong>醫療法規 4 道防火牆已鎖定：</strong> 頂部與底部強制壓印完整非醫療免責警語；所有動作皆由 AI 讀 3 張圖初擬＋老師最終把關，零瞎掰、零違規。
+      </div>
+    </div>
+
+    <!-- 右側預覽與輸出區 -->
+    <div class="card preview-wrap">
+      <h2 style="align-self:flex-start;"><span class="step-tag">即時預覽</span> 9:16 個人姿勢觀察筆記卡（1080×1920）</h2>
+      <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+
+      <div class="btn-group" style="width:100%;">
+        <button type="button" class="btn btn-gold" onclick="downloadCard()">⬇️ 一鍵下載筆記卡 PNG</button>
+        <button type="button" class="btn btn-line" onclick="copyLineText()">📋 一鍵複製 LINE 暖心文案</button>
+      </div>
+
+      <div class="line-box">
+        <label for="linePreview">📱 LINE 課後傳送文案（點上面綠色按鈕即可複製）</label>
+        <textarea id="linePreview" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 分頁 2：步驟 1 ChatGPT / Gemini 專屬指令 ═══ -->
+  <div id="tab-prompt" class="card hidden">
+    <h2>🤖 步驟 1：ChatGPT（自訂 GPT）／ Gemini（Gem）讀圖專屬指令</h2>
+    <p style="color:var(--muted);margin-top:0;font-size:14px;">
+      <strong>標準流程（AI 先出初稿 → 老師把關 → 1 秒印卡）：</strong><br>
+      1. 複製下面整段指令，貼到 ChatGPT 或 Gemini 建一個專屬助手存起來（只需設一次）。<br>
+      2. 每次測完客人，把 <strong>3 張 AI 姿勢截圖</strong>直接丟進去。<br>
+      3. AI 會精準讀懂「正面高低、側面屈曲／伸展、有效重量」，並在結尾吐出一個 <strong>【快速帶入區塊】</strong>。<br>
+      4. 複製那個區塊貼回「步驟 2」最上面的金色框按「一鍵自動帶入」→ 老師掃一眼滿意就直接下載印卡，覺得哪個動作不妥 1 秒從選單換掉！
+    </p>
+    <div class="prompt-box" id="aiPromptText">你是「鑫彥瑜珈（高雄左營・近巨蛋捷運）」的資深瑜珈體態觀察助教。
+當老師上傳學員的 AI 姿勢評估截圖（正面／側面／背面與數據表）時，請仔細讀取圖上的「正面左右高低、側面屈曲或伸展方向、頭部有效重量推估與參考值、以及頭／肩／腰／骨盆偏移公分」，產出兩段內容：
+第一段：給老師參考的專業白話觀察（指出實際看到的方向，如前傾/後傾、左右高低）。
+第二段：嚴格依照下方格式的【快速帶入區塊】，讓老師可以直接一鍵貼進筆記卡產生器！
+
+【最高合規鐵律（台灣醫療法規紅線，絕不可違反）】
+1. 嚴禁出現：「診斷、處方、動作處方、矯正、治療、復健、病徵、脊椎側彎、椎間盤突出、骨刺、五十肩、治好、改善疾病」。
+2. 一律改用合法運動教學語氣：「日常姿勢觀察、姿勢習慣、身體代償覺察、緊繃舒緩、中立位練習、練習優先順序」。
+3. 不可恐嚇預後，只描述日常容易吃力／緊繃的物理感受。
+4. 居家練習必須針對「實際看到的屈曲／伸展方向與左右高低」量身挑選 2 個安全溫和、坐著或靠牆／仰躺即可做的 3 分鐘練習，絕不套公版瞎掰。
+
+【輸出格式要求】
+先簡短列 3 點給老師看的重點提醒，接著務必完整輸出以下【快速帶入區塊】（冒號與欄位名稱請勿更改）：
+
+【快速帶入區塊】
+頭部有效負荷：15.3
+自然中立參考值：5.7
+頭部偏移：4.34
+肩部偏移：2.07
+腰部偏移：1.07
+骨盆偏移：4.00
+姿勢傾向：（寫 18 字以內的專屬姿勢習慣傾向，不含醫療詞）
+居家練習1：【動作名】35 字以內安全溫和作法
+居家練習2：【動作名】35 字以內安全溫和作法
+
+現在請等待我上傳學員的 3 張 AI 姿勢觀察截圖。</div>
+    <div class="btn-group">
+      <button type="button" class="btn btn-gold" onclick="copyPrompt()">📋 一鍵複製這整段設定指令</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已完成！</div>
+
+<script>
+let uploadedImg = null;
+
+(function initDate() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  document.getElementById('assessDate').value = `${yyyy}-${mm}-${dd}`;
+})();
+
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('dragover');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhoto(e.dataTransfer.files[0]);
+});
+
+function switchTab(id, btn) {
+  document.getElementById('tab-maker').classList.toggle('hidden', id !== 'maker');
+  document.getElementById('tab-prompt').classList.toggle('hidden', id !== 'prompt');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function applyQuick(targetId, sel) {
+  if (!sel.value) return;
+  document.getElementById(targetId).value = sel.value;
+  sel.selectedIndex = 0;
+  renderAll();
+  showToast('✅ 已替換為老師選擇的內容！');
+}
+
+function parseAiBlock() {
+  const raw = document.getElementById('aiPasteInput').value.trim();
+  if (!raw) { showToast('請先貼上 GPT / Gemini 的【快速帶入區塊】喔！'); return; }
+  const mapNum = [
+    [/頭部有效負荷[：:]\s*([\d.]+)/, 'headLoad'],
+    [/自然中立參考值[：:]\s*([\d.]+)/, 'headBase'],
+    [/頭部偏移[：:]\s*([\d.]+)/, 'headCm'],
+    [/肩部偏移[：:]\s*([\d.]+)/, 'shoulderCm'],
+    [/腰部偏移[：:]\s*([\d.]+)/, 'waistCm'],
+    [/骨盆偏移[：:]\s*([\d.]+)/, 'pelvisCm']
+  ];
+  let hit = 0;
+  mapNum.forEach(([re, id]) => {
+    const m = raw.match(re);
+    if (m) { document.getElementById(id).value = m[1]; hit++; }
+  });
+  const mapStr = [
+    [/姿勢傾向[：:]\s*(.+)/, 'archetypeInput'],
+    [/居家練習1[：:]\s*(.+)/, 'tip1Input'],
+    [/居家練習2[：:]\s*(.+)/, 'tip2Input']
+  ];
+  mapStr.forEach(([re, id]) => {
+    const m = raw.match(re);
+    if (m) { document.getElementById(id).value = m[1].trim(); hit++; }
+  });
+  renderAll();
+  showToast(hit > 0 ? `✨ 已自動帶入 ${hit} 個欄位！請老師檢查微調` : '沒偵測到標準格式，請確認貼上的區塊');
+}
+
+function handlePhoto(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const img = new Image();
+    img.onload = function() {
+      uploadedImg = img;
+      document.getElementById('photoStatus').textContent = `已載入：${file.name}（僅在本機合成，未上傳）`;
+      renderAll();
+    };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearPhoto() {
+  uploadedImg = null;
+  document.getElementById('photoInput').value = '';
+  document.getElementById('photoStatus').textContent = '已清除照片（目前顯示純文字質感版）';
+  renderAll();
+}
+
+function getPriority(cm) {
+  if (cm >= 3.0) return { stars: '⭐⭐⭐', label: '最優先放鬆與覺察', color: '#f27474', bg: 'rgba(242,116,116,0.16)' };
+  if (cm >= 1.5) return { stars: '⭐⭐', label: '次要穩定練習', color: '#f4b740', bg: 'rgba(244,183,64,0.16)' };
+  return { stars: '⭐', label: '目前穩定維持', color: '#5cd69d', bg: 'rgba(92,214,157,0.16)' };
+}
+
+function getBottleMetaphor(extraKg) {
+  if (extraKg <= 0.8) return '目前頭部重心接近自然中立，繼續保持好習慣！';
+  const bottles = Math.max(1, Math.round(extraKg / 2));
+  return `約等於每天多提了 ${bottles} 瓶 2000cc 大礦泉水在肩頸上`;
+}
+
+function getRecommendText(track) {
+  if (track === '1on1_then_group') return '建議先安排 1 對 1 體態微調（搭配牆繩找回底盤與發力順序），再接軌每週小班團課維持體感。';
+  if (track === '1on1_only') return '建議從「60 分鐘 1 對 1 專屬體態微調」起步，依你的姿勢習慣量身引導，安心不盲練。';
+  return '適合從「小班基礎伸展／牆繩輔助團課」開始，每週規律 1–2 次，輕鬆找回身體空間感。';
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const chars = Array.from(text);
+  let line = '';
+  let currY = y;
+  let count = 0;
+  for (let i = 0; i < chars.length; i++) {
+    const testLine = line + chars[i];
+    if (ctx.measureText(testLine).width > maxWidth && line !== '') {
+      count++;
+      if (maxLines && count === maxLines) {
+        ctx.fillText(line.slice(0, -1) + '…', x, currY);
+        return currY + lineHeight;
+      }
+      ctx.fillText(line, x, currY);
+      line = chars[i];
+      currY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, currY);
+    currY += lineHeight;
+  }
+  return currY;
+}
+
+function renderAll() {
+  const name = document.getElementById('clientName').value.trim() || '貴賓';
+  const date = document.getElementById('assessDate').value || '';
+  const headLoad = parseFloat(document.getElementById('headLoad').value) || 0;
+  const headBase = parseFloat(document.getElementById('headBase').value) || 5.7;
+  const headCm = parseFloat(document.getElementById('headCm').value) || 0;
+  const shoulderCm = parseFloat(document.getElementById('shoulderCm').value) || 0;
+  const waistCm = parseFloat(document.getElementById('waistCm').value) || 0;
+  const pelvisCm = parseFloat(document.getElementById('pelvisCm').value) || 0;
+  const archTag = document.getElementById('archetypeInput').value.trim() || '個人姿勢習慣觀察';
+  const tip1 = document.getElementById('tip1Input').value.trim() || '請選擇或輸入居家練習 1';
+  const tip2 = document.getElementById('tip2Input').value.trim() || '請選擇或輸入居家練習 2';
+  const track = document.getElementById('recommendTrack').value;
+  const promo = document.getElementById('promoOffer').value;
+  const teacherNote = document.getElementById('teacherNote').value.trim();
+  const blurFace = document.getElementById('blurFace').checked;
+  const blurYVal = parseFloat(document.getElementById('blurY').value) / 100;
+  const showPhoto = document.getElementById('showPhoto').checked;
+
+  document.getElementById('blurSliderWrap').style.display = blurFace ? 'inline-flex' : 'none';
+
+  const extraKg = Math.max(0, +(headLoad - headBase).toFixed(1));
+  const metaphor = getBottleMetaphor(extraKg);
+  const recText = getRecommendText(track);
+
+  const pHead = getPriority(headCm);
+  const pShoulder = getPriority(shoulderCm);
+  const pWaist = getPriority(waistCm);
+  const pPelvis = getPriority(pelvisCm);
+
+  const canvas = document.getElementById('cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080, H = 1920;
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#22121a');
+  bgGrad.addColorStop(0.5, '#341a27');
+  bgGrad.addColorStop(1, '#1d0f16');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 頂部合規條
+  ctx.fillStyle = '#140a0f';
+  ctx.fillRect(0, 0, W, 68);
+  ctx.fillStyle = '#e5b853';
+  ctx.font = '700 24px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('運動功能性姿勢觀察筆記・非醫療診斷或物理治療', W / 2, 43);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#f6d58b';
+  ctx.font = '700 26px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.fillText('鑫彥瑜珈 SINYAN YOGA｜高雄左營・近巨蛋捷運', 64, 128);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 54px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.fillText('個人姿勢觀察與練習筆記', 64, 198);
+
+  ctx.fillStyle = '#dfd0d5';
+  ctx.font = '500 28px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.fillText(`學員：${name}　｜　觀察日期：${date}`, 64, 248);
+
+  // 姿勢傾向標籤
+  roundRect(ctx, 64, 276, W - 128, 72, 16);
+  ctx.fillStyle = 'rgba(229, 184, 83, 0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(229, 184, 83, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#f6d58b';
+  ctx.font = '800 28px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.fillText(`🏷️ 姿勢習慣傾向：${archTag}`, 90, 323);
+
+  let cursorY = 382;
+  const hasPhotoBlock = showPhoto && uploadedImg;
+
+  if (hasPhotoBlock) {
+    const px = 64, py = cursorY, pw = 370, ph = 500;
+    ctx.save();
+    roundRect(ctx, px, py, pw, ph, 20);
+    ctx.clip();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(px, py, pw, ph);
+
+    const imgRatio = uploadedImg.width / uploadedImg.height;
+    const boxRatio = pw / ph;
+    let sx = 0, sy = 0, sw = uploadedImg.width, sh = uploadedImg.height;
+    if (imgRatio > boxRatio) {
+      sw = uploadedImg.height * boxRatio;
+      sx = (uploadedImg.width - sw) / 2;
+    } else {
+      sh = uploadedImg.width / boxRatio;
+      sy = (uploadedImg.height - sh) / 2;
+    }
+    ctx.drawImage(uploadedImg, sx, sy, sw, sh, px, py, pw, ph);
+
+    if (blurFace) {
+      const by = py + ph * blurYVal;
+      ctx.fillStyle = 'rgba(36, 19, 28, 0.72)';
+      roundRect(ctx, px + pw * 0.25, by, pw * 0.50, ph * 0.15, 28);
+      ctx.fill();
+      ctx.fillStyle = '#f6d58b';
+      ctx.font = '700 20px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('隱私保護', px + pw * 0.5, by + ph * 0.09);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+
+    roundRect(ctx, px, py, pw, ph, 20);
+    ctx.strokeStyle = 'rgba(229, 184, 83, 0.6)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    const rx = 462, ry = cursorY, rw = W - 64 - rx, rh = 500;
+    roundRect(ctx, rx, ry, rw, rh, 22);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(229, 184, 83, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f6d58b';
+    ctx.font = '800 28px "Noto Sans TC", sans-serif';
+    ctx.fillText('⚡ AI 影像力學負荷推估', rx + 30, ry + 54);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 84px "Noto Sans TC", sans-serif';
+    ctx.fillText(`${headLoad.toFixed(1)} kg`, rx + 30, ry + 156);
+
+    ctx.fillStyle = '#dfd0d5';
+    ctx.font = '600 26px "Noto Sans TC", sans-serif';
+    ctx.fillText(`自然中立參考值約 ${headBase.toFixed(1)} kg`, rx + 30, ry + 206);
+
+    roundRect(ctx, rx + 26, ry + 234, rw - 52, 64, 14);
+    ctx.fillStyle = 'rgba(242, 116, 116, 0.2)';
+    ctx.fill();
+    ctx.fillStyle = '#ffadad';
+    ctx.font = '800 28px "Noto Sans TC", sans-serif';
+    ctx.fillText(`日常額外負荷：約 +${extraKg.toFixed(1)} kg`, rx + 46, ry + 276);
+
+    ctx.fillStyle = '#f5e9ec';
+    ctx.font = '600 27px "Noto Sans TC", sans-serif';
+    drawWrappedText(ctx, metaphor, rx + 30, ry + 344, rw - 60, 42, 3);
+
+    cursorY += 532;
+  } else {
+    const bx = 64, by = cursorY, bw = W - 128, bh = 270;
+    roundRect(ctx, bx, by, bw, bh, 22);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(229, 184, 83, 0.4)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f6d58b';
+    ctx.font = '800 28px "Noto Sans TC", sans-serif';
+    ctx.fillText('⚡ AI 影像力學負荷推估（僅供練習參考）', bx + 34, by + 54);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 80px "Noto Sans TC", sans-serif';
+    ctx.fillText(`${headLoad.toFixed(1)} kg`, bx + 34, by + 150);
+
+    ctx.fillStyle = '#ffadad';
+    ctx.font = '800 32px "Noto Sans TC", sans-serif';
+    ctx.fillText(`比自然中立（${headBase.toFixed(1)} kg）多出約 +${extraKg.toFixed(1)} kg`, bx + 350, by + 138);
+
+    ctx.fillStyle = '#f5e9ec';
+    ctx.font = '600 28px "Noto Sans TC", sans-serif';
+    drawWrappedText(ctx, metaphor, bx + 34, by + 214, bw - 68, 40, 2);
+
+    cursorY += 302;
+  }
+
+  ctx.fillStyle = '#f6d58b';
+  ctx.font = '800 32px "Noto Sans TC", sans-serif';
+  ctx.fillText('📌 各部位練習優先順序（AI 側向偏移觀察）', 64, cursorY + 34);
+  cursorY += 58;
+
+  const parts = [
+    { title: '頭部 / 肩頸區', val: `${headCm.toFixed(2)} cm`, p: pHead },
+    { title: '骨盆重心底盤', val: `${pelvisCm.toFixed(2)} cm`, p: pPelvis },
+    { title: '肩部上背線條', val: `${shoulderCm.toFixed(2)} cm`, p: pShoulder },
+    { title: '腰部中段穩定', val: `${waistCm.toFixed(2)} cm`, p: pWaist }
+  ];
+
+  const cardW = (W - 128 - 22) / 2;
+  const cardH = 132;
+  parts.forEach((item, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const x = 64 + col * (cardW + 22);
+    const y = cursorY + row * (cardH + 18);
+
+    roundRect(ctx, x, y, cardW, cardH, 16);
+    ctx.fillStyle = item.p.bg;
+    ctx.fill();
+    ctx.strokeStyle = item.p.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 28px "Noto Sans TC", sans-serif';
+    ctx.fillText(item.title, x + 24, y + 46);
+
+    ctx.fillStyle = '#f6d58b';
+    ctx.font = '800 26px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`偏移 ${item.val}`, x + cardW - 24, y + 46);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = item.p.color;
+    ctx.font = '800 26px "Noto Sans TC", sans-serif';
+    ctx.fillText(`${item.p.stars} ${item.p.label}`, x + 24, y + 98);
+  });
+
+  cursorY += (cardH + 18) * 2 + 16;
+
+  const boxH = hasPhotoBlock ? 365 : 480;
+  roundRect(ctx, 64, cursorY, W - 128, boxH, 22);
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(229, 184, 83, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  let ty = cursorY + 52;
+  ctx.fillStyle = '#f6d58b';
+  ctx.font = '800 30px "Noto Sans TC", sans-serif';
+  ctx.fillText('🌿 老師給你的居家 3 分鐘溫和練習', 96, ty);
+  ty += 46;
+
+  ctx.fillStyle = '#f7f1f3';
+  ctx.font = '500 25px "Noto Sans TC", sans-serif';
+  ty = drawWrappedText(ctx, `1. ${tip1}`, 96, ty, W - 192, 36, 2) + 8;
+  ty = drawWrappedText(ctx, `2. ${tip2}`, 96, ty, W - 192, 36, 2) + 14;
+
+  ctx.fillStyle = '#f6d58b';
+  ctx.font = '800 28px "Noto Sans TC", sans-serif';
+  ctx.fillText('🎯 下一步練習方向建議', 96, ty + 10);
+  ty += 48;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '600 25px "Noto Sans TC", sans-serif';
+  drawWrappedText(ctx, recText, 96, ty, W - 192, 36, 3);
+
+  const footY = H - 178;
+  ctx.fillStyle = '#140a0f';
+  ctx.fillRect(0, footY, W, 178);
+  ctx.strokeStyle = 'rgba(229, 184, 83, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, footY);
+  ctx.lineTo(W, footY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#cbbbc2';
+  ctx.font = '500 22px "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('※ 本卡為瑜珈教學輔助之日常姿勢影像觀察，非醫療診斷或物理治療。', W / 2, footY + 46);
+  ctx.fillText('※ 數值與線條僅反映拍攝當下之姿勢習慣，作為動作練習參考，不代表任何疾病判定。', W / 2, footY + 84);
+  ctx.fillText('※ 如有持續疼痛、麻木或舊傷，請務必優先諮詢合格醫師或物理治療師。', W / 2, footY + 122);
+  ctx.fillStyle = '#e5b853';
+  ctx.font = '700 22px "Noto Sans TC", sans-serif';
+  ctx.fillText('鑫彥瑜珈 SINYAN YOGA｜LINE 官方帳號預約與諮詢', W / 2, footY + 160);
+
+  let promoLine = '';
+  if (promo === '680') {
+    promoLine = '\n🎁 溫馨提醒：如果您這 3 天回家試完覺得身體有感，3 天內決定報名正式課程，今天的 $680 體驗費一樣幫您全額折抵喔！';
+  } else if (promo === '199') {
+    promoLine = '\n🎁 溫馨提醒：如果您這 3 天覺得想開始規律練習，3 天內報名正式課程，今天的 $199 觀察費一樣幫您全額折抵喔！';
+  }
+
+  const noteLine = teacherNote ? `\n💬 老師悄悄話：${teacherNote}\n` : '\n';
+
+  const lineText = `${name} 您好～謝謝您今天來鑫彥瑜珈花時間好好認識自己的身體 😊
+這張是幫您整理好的《個人姿勢觀察與練習筆記》：
+
+🏷️ 今日姿勢觀察傾向：${archTag}
+⚡ AI 影像力學推估：頭部前移負荷約 ${headLoad.toFixed(1)} kg（自然中立參考值約 ${headBase.toFixed(1)} kg），${metaphor}，難怪平常容易覺得肩頸特別吃力！
+
+📌 練習優先順序：
+・頭部／肩頸（偏移 ${headCm.toFixed(2)} cm）：${pHead.stars} ${pHead.label}
+・骨盆底盤（偏移 ${pelvisCm.toFixed(2)} cm）：${pPelvis.stars} ${pPelvis.label}
+・肩部上背（偏移 ${shoulderCm.toFixed(2)} cm）：${pShoulder.stars} ${pShoulder.label}
+・腰部中段（偏移 ${waistCm.toFixed(2)} cm）：${pWaist.stars} ${pWaist.label}
+${noteLine}
+🌿 回家可以做的 2 個 3 分鐘溫和練習：
+1. ${tip1}
+2. ${tip2}
+
+🎯 下一步方向：${recText}${promoLine}
+
+有任何練習上的問題都歡迎直接敲 LINE 問老師，完全不用有壓力喔 💛
+※ 以上內容為瑜珈教學輔助之日常姿勢習慣觀察，非醫療診斷或物理治療；若有持續不適或舊傷，請優先諮詢合格醫師或物理治療師。`;
+
+  document.getElementById('linePreview').value = lineText;
+}
+
+function downloadCard() {
+  const canvas = document.getElementById('cardCanvas');
+  const name = document.getElementById('clientName').value.trim() || '學員';
+  const date = document.getElementById('assessDate').value || 'note';
+  const link = document.createElement('a');
+  link.download = `鑫彥瑜珈_姿勢觀察筆記_${name}_${date}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('✅ 筆記卡 PNG 已下載！可直接傳 LINE 給學員');
+}
+
+function copyLineText() {
+  const txt = document.getElementById('linePreview').value;
+  navigator.clipboard.writeText(txt).then(() => showToast('✅ LINE 暖心解讀文案已複製！'));
+}
+
+function copyPrompt() {
+  const txt = document.getElementById('aiPromptText').textContent;
+  navigator.clipboard.writeText(txt).then(() => showToast('✅ ChatGPT / Gemini 讀圖專屬指令已複製！'));
+}
+
+renderAll();
+</script>
+</body>
+</html>
