@@ -1,40 +1,53 @@
 User-agent: *
 Allow: /
+Disallow: /gift/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /gift/
 
 User-agent: Applebot
 Allow: /
+Disallow: /gift/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /gift/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /gift/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /gift/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /gift/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /gift/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /gift/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /gift/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /gift/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /gift/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /gift/
 
 Sitemap: https://sinyanyoga.com.tw/sitemap.xml
