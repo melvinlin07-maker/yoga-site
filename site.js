@@ -865,7 +865,7 @@ document.addEventListener("DOMContentLoaded", function () {
     overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(18,16,14,0.68);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);";
 
     var card = document.createElement("div");
-    card.style.cssText = "background:#fff;color:#1f2421;max-width:400px;width:100%;border-radius:16px;padding:22px 20px;box-shadow:0 20px 48px rgba(0,0,0,0.28);position:relative;font-family:inherit;line-height:1.6;";
+    card.style.cssText = "background:#fff;color:#1f2421;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:16px;padding:22px 20px;box-shadow:0 20px 48px rgba(0,0,0,0.28);position:relative;font-family:inherit;line-height:1.6;";
 
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
