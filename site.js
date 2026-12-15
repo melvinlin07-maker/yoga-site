@@ -465,20 +465,32 @@ function initSalesPagePixelEvents() {
     /^(ai-assessment-199|assessment|neck-release|ai-head-release-699|shoulder-checkup-v1|yoga-beginner-v1|classes)$/.test(pageSlug);
   if (!isSalesPage) return;
 
-  // 標準事件：ViewContent（每頁只送一次，參數保持中性）
+  // 標準事件：ViewContent（延遲 3 秒或捲動 ≥10% 才送，過濾誤點機器人，每頁只送一次）
   if (!document.documentElement.getAttribute("data-viewcontent")) {
-    document.documentElement.setAttribute("data-viewcontent", "sent");
-    var leadVal = Number(document.body.getAttribute("data-lead-value")) || 199;
-    try {
-      if (window.fbq) {
-        fbq("track", "ViewContent", {
-          content_name: pageSlug,
-          content_category: "yoga_session",
-          value: leadVal,
-          currency: "TWD"
-        });
-      }
-    } catch (err) {}
+    var viewContentSent = false;
+    function sendQualifiedViewContent() {
+      if (viewContentSent || document.visibilityState === "hidden") return;
+      viewContentSent = true;
+      document.documentElement.setAttribute("data-viewcontent", "sent");
+      window.removeEventListener("scroll", onVcScroll);
+      var leadVal = Number(document.body.getAttribute("data-lead-value")) || 199;
+      try {
+        if (window.fbq) {
+          fbq("track", "ViewContent", {
+            content_name: pageSlug,
+            content_category: "yoga_session",
+            value: leadVal,
+            currency: "TWD"
+          });
+        }
+      } catch (err) {}
+    }
+    function onVcScroll() {
+      var dh = document.documentElement.scrollHeight - window.innerHeight;
+      if (dh > 0 && (window.scrollY / dh) >= 0.10) sendQualifiedViewContent();
+    }
+    window.addEventListener("scroll", onVcScroll, { passive: true });
+    window.setTimeout(sendQualifiedViewContent, 3000);
   }
 
   // 自訂深度事件 1：WatchedDemo50（有 <video> 才掛載，播放達 50% 只觸發一次）

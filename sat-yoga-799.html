@@ -203,6 +203,37 @@ body.lp799 {
   color: #d6c2c9;
   text-wrap: balance;
 }
+.lp-micro-yes {
+  margin: 0 0 12px;
+}
+.lp-micro-yes__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f3e4e8;
+  margin-bottom: 6px;
+}
+.lp-micro-yes__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lp-micro-pill {
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .08);
+  color: #f7eef1;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.lp-micro-pill[aria-pressed="true"] {
+  background: #f6d58b;
+  color: #24131c;
+  border-color: #f6d58b;
+  font-weight: 800;
+}
 
 /* 首屏右側教室實景與贈品卡 */
 .lp-visual-card {
@@ -736,8 +767,8 @@ body.lp799 {
     <div class="wrap">
       <div class="lp-hero__grid">
         <div>
-          <span class="lp-pill">高雄左營週六小班・筋骨硬與零基礎友善</span>
-          <h1>筋骨很硬、沒練過瑜珈？<br>週六早上<em>小班帶妳慢慢鬆開</em></h1>
+          <span class="lp-pill" id="lpHeroPill">高雄左營週六小班・筋骨硬與零基礎友善</span>
+          <h1 id="lpHeroTitle">筋骨很硬、沒練過瑜珈？<br>週六早上<em>小班帶妳慢慢鬆開</em></h1>
 
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
@@ -746,6 +777,15 @@ body.lp799 {
             <div class="lp-offer-bar__price">
               <small>限首次新客・贈品送完為止</small>
               <strong>NT$799</strong>
+            </div>
+          </div>
+
+          <div class="lp-micro-yes" aria-label="先選偏好的週六時段">
+            <div class="lp-micro-yes__label">先點選您最想了解的時段：</div>
+            <div class="lp-micro-yes__pills">
+              <button type="button" class="lp-micro-pill" data-slot="深度放鬆＋動態塑身（2 堂）" aria-pressed="true">兩堂都想試（推薦）</button>
+              <button type="button" class="lp-micro-pill" data-slot="09:00 深度放鬆" aria-pressed="false">09:00 深度放鬆</button>
+              <button type="button" class="lp-micro-pill" data-slot="10:40 動態塑身" aria-pressed="false">10:40 動態塑身</button>
             </div>
           </div>
 
@@ -932,23 +972,71 @@ body.lp799 {
 
 <script src="site.js?v=20261214-qualified-lead"></script>
 <script>
-/* 1. 動態讀取網址 utm_content，區分 FB 廣告素材來源（預設 #FB799-sat） */
-var lpSourceTag = (function () {
+/* 1. 動態讀取網址 utm_content，區分 FB 廣告素材來源（預設 #FB799-sat）＋ 動態首屏換字 (DTR) */
+var lpRawUtm = (function () {
   try {
-    var params = new URLSearchParams(window.location.search);
-    var utmContent = (params.get("utm_content") || "").replace(/[^\w\-\u4e00-\u9fff]/g, "").slice(0, 24);
-    return utmContent ? "#FB799-" + utmContent : "#FB799-sat";
+    return (new URLSearchParams(window.location.search).get("utm_content") || "").replace(/[^\w\-\u4e00-\u9fff]/g, "").slice(0, 24);
   } catch (e) {
-    return "#FB799-sat";
+    return "";
   }
 })();
+var lpSourceTag = lpRawUtm ? "#FB799-" + lpRawUtm : "#FB799-sat";
 
-/* 2. 全頁 LINE 按鈕統一注入預填詢問文字（含動態來源碼） */
-(function syncLinePrefill() {
-  var msg = "老師您好，我從 FB 看到【週六體驗 2 堂 NT$799＋加贈 $689 雙重好禮】（來源：" + lpSourceTag + "），想詢問本週六早上「深度放鬆／動態塑身」的剩餘名額與上課時間！";
+(function applyDynamicHeroCopy() {
+  var titleEl = document.getElementById("lpHeroTitle");
+  if (!titleEl || !lpRawUtm) return;
+  var key = lpRawUtm.toLowerCase();
+  var variant = "default";
+  if (/relax|neck|shoulder|stiff/.test(key)) {
+    titleEl.innerHTML = "肩頸卡住、筋骨很硬？<br>週六早上<em>輔具帶妳慢慢鬆開</em>";
+    variant = "relax";
+  } else if (/core|sculpt|belly/.test(key)) {
+    titleEl.innerHTML = "想動起來卻怕跟不上？<br>週六早上<em>小班精準喚醒核心</em>";
+    variant = "core";
+  } else if (/prop|assist/.test(key)) {
+    titleEl.innerHTML = "怕身體折疊會受傷？<br>週六早上<em>專業輔具撐住妳的身體</em>";
+    variant = "prop";
+  }
+  try {
+    if (window.clarity) window.clarity("set", "dtr_variant", variant);
+  } catch (e) {}
+})();
+
+/* 2. Micro-Yes 時段選擇 ＋ 全頁 LINE 按鈕動態注入預填詢問文字 */
+var lpSelectedSlot = "深度放鬆＋動態塑身（2 堂）";
+function syncLinePrefill() {
+  var msg = "老師您好，我從 FB 看到【週六體驗 2 堂 NT$799＋加贈 $689 雙重好禮】（來源：" + lpSourceTag + "），想詢問本週六早上「" + lpSelectedSlot + "」的剩餘名額與上課時間！";
   document.body.setAttribute("data-line-message", msg);
   document.querySelectorAll("a.js-line").forEach(function (btn) {
     btn.setAttribute("data-line-message", msg);
+  });
+}
+syncLinePrefill();
+
+(function initMicroYesPills() {
+  var pills = document.querySelectorAll(".lp-micro-pill");
+  if (!pills.length) return;
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var slot = pill.getAttribute("data-slot") || lpSelectedSlot;
+      lpSelectedSlot = slot;
+      pills.forEach(function (p) {
+        p.setAttribute("aria-pressed", p === pill ? "true" : "false");
+      });
+      syncLinePrefill();
+      try {
+        if (window.gtag) {
+          gtag("event", "micro_yes_select", {
+            page_path: window.location.pathname,
+            slot: slot
+          });
+        }
+        if (window.clarity) {
+          window.clarity("set", "preferred_slot", slot);
+          window.clarity("event", "micro_yes_select");
+        }
+      } catch (e) {}
+    });
   });
 })();
 
