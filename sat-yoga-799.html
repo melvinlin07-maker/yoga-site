@@ -700,11 +700,45 @@ body.lp799 {
   flex-shrink: 0;
 }
 
+.lp-hero-mobile-photo {
+  display: none;
+}
 @media (max-width: 860px) {
   .lp-hero__grid,
   .lp-steps-wrap,
   .lp-reviews-grid {
     grid-template-columns: 1fr;
+  }
+  .lp-hero-mobile-photo {
+    display: block;
+    position: relative;
+    margin: 10px 0 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(224, 178, 75, .38);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+  }
+  .lp-hero-mobile-photo img {
+    display: block;
+    width: 100%;
+    height: 152px;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .lp-hero-mobile-photo span {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(28, 16, 22, .78);
+    border: 1px solid rgba(224, 178, 75, .55);
+    color: #f6d58b;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .lp-visual-card {
+    display: none;
   }
   .lp-video-card {
     order: -1;
@@ -712,7 +746,7 @@ body.lp799 {
 }
 @media (max-width: 600px) {
   .lp-brand__loc { display: none; }
-  .lp-hero { padding: 20px 0 28px; }
+  .lp-hero { padding: 14px 0 22px; }
   .lp-sec { padding: 28px 0; }
   .lp-btn-primary { width: 100%; font-size: 14.5px; padding: 13px 12px; }
   .lp-offer-bar__price { text-align: left; width: 100%; border-top: 1px dashed rgba(224, 178, 75, .28); padding-top: 8px; }
@@ -769,6 +803,11 @@ body.lp799 {
         <div>
           <span class="lp-pill" id="lpHeroPill">高雄左營週六小班・筋骨硬與零基礎友善</span>
           <h1 id="lpHeroTitle">筋骨很硬、沒練過瑜珈？<br>週六早上<em>小班帶妳慢慢鬆開</em></h1>
+
+          <div class="lp-hero-mobile-photo">
+            <img src="assets/sat-yoga-hero.webp" alt="鑫彥瑜珈運動館高雄左營明亮木地板小班實景" width="960" height="541" fetchpriority="high">
+            <span>左營明亮小班實景・零基礎友善</span>
+          </div>
 
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
@@ -859,12 +898,12 @@ body.lp799 {
             <small>點播放看實景</small>
           </div>
           <div style="position:relative">
-            <video id="lp799DemoVideo" width="960" height="540" controls playsinline preload="metadata" poster="assets/reels/sat-group-demo-cover.webp">
+            <video id="lp799DemoVideo" width="960" height="540" controls playsinline webkit-playsinline preload="auto" poster="assets/reels/sat-group-demo-cover.webp" style="display:block;width:100%;height:auto;cursor:pointer;">
               <source src="assets/reels/sat-group-demo.mp4" type="video/mp4">
               <a href="assets/reels/sat-group-demo.mp4">開啟鑫彥瑜珈團課實拍短片</a>
             </video>
             <button type="button" id="lp799PlayOverlay" aria-label="播放 11 秒團課實拍" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(36,19,28,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
-              <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點看 11 秒真實上課畫面</span>
+              <span id="lp799PlayOverlayLabel" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點看 11 秒真實上課畫面</span>
             </button>
           </div>
           <p class="lp-video-card__cap">可以先看看老師怎麼帶，學員怎麼跟著做。</p>
@@ -946,8 +985,9 @@ body.lp799 {
     <div class="lp-footer__meta">
       <strong>鑫彥瑜珈運動館</strong>
       <a href="tel:+88675567387" style="color:#f6d58b;text-decoration:underline;">07-556-7387</a>
-      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市左營區新庄仔路 726 號 3 樓（地圖導航）</a>
+      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市左營區新庄仔路 726 號 3 樓（另開地圖）</a>
     </div>
+    <p style="color:#e5d5db;margin:2px 0 6px;">📍 近漢神巨蛋・捷運巨蛋站步行約 7 分鐘・周邊好停車</p>
     <p>※ 本體驗課程為一般運動伸展與日常肌力練習，非醫療行為；若有急性疼痛、受傷或特殊健康狀況，請優先諮詢醫療專業人員並於課前告知老師。</p>
   </div>
 </footer>
@@ -1044,19 +1084,39 @@ syncLinePrefill();
 (function trackDemoVideo() {
   var video = document.getElementById("lp799DemoVideo");
   var overlay = document.getElementById("lp799PlayOverlay");
+  var overlayLabel = document.getElementById("lp799PlayOverlayLabel");
   if (!video) return;
+  function safePlay() {
+    if (overlay) overlay.style.display = "none";
+    var playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        video.muted = true;
+        var mutedPromise = video.play();
+        if (mutedPromise && typeof mutedPromise.catch === "function") {
+          mutedPromise.catch(function () {
+            if (overlay) overlay.style.display = "flex";
+          });
+        }
+      });
+    }
+  }
   if (overlay) {
     overlay.addEventListener("click", function () {
-      overlay.style.display = "none";
-      var playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(function () {});
-      }
+      if (video.ended) video.currentTime = 0;
+      safePlay();
     });
     video.addEventListener("play", function () {
       overlay.style.display = "none";
     });
+    video.addEventListener("ended", function () {
+      if (overlayLabel) overlayLabel.textContent = "↻ 再看一次 11 秒真實上課畫面";
+      overlay.style.display = "flex";
+    });
   }
+  video.addEventListener("click", function () {
+    if (video.paused) safePlay();
+  });
   var started = false;
   var completed = false;
   video.addEventListener("play", function () {
