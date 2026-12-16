@@ -152,6 +152,35 @@
     border-radius: 12px; padding: 12px; margin-bottom: 14px;
   }
   .ai-paste-box textarea { min-height: 76px; font-size: 12.5px; margin-top: 6px; }
+  .api-bar {
+    background: rgba(229, 184, 83, 0.09);
+    border: 1px solid rgba(229, 184, 83, 0.35);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .api-bar-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .api-status { font-size: 13px; font-weight: 700; color: var(--gold-soft); }
+  .api-status.ready { color: var(--ok); }
+  .api-config-panel {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
+    display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center;
+  }
+  @media (max-width: 700px) { .api-config-panel { grid-template-columns: 1fr; } }
+  .ai-insight-box {
+    margin-bottom: 14px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(92, 214, 157, 0.08); border: 1px solid rgba(92, 214, 157, 0.32);
+    font-size: 12.5px; color: #dff5eb;
+  }
+  .ai-insight-box ul { margin: 6px 0 0; padding-left: 18px; }
+  .ai-insight-box li { margin-bottom: 3px; }
+  details.backup-paste {
+    margin-bottom: 14px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px;
+  }
+  details.backup-paste summary {
+    cursor: pointer; font-size: 12.5px; color: var(--muted); font-weight: 600;
+  }
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
     background: #e5b853; color: #24131c; font-weight: 800; padding: 10px 20px;
@@ -189,16 +218,47 @@
   <!-- ═══ 分頁 1：生圖與老師把關區 ═══ -->
   <div id="tab-maker" class="grid">
     <div class="card">
-      <!-- 快速貼上 AI 結果區 -->
-      <div class="ai-paste-box">
-        <div class="field-head">
-          <label style="color:var(--gold-soft);font-size:13px;">⚡（選用）貼上 GPT / Gemini 產出的「快速帶入區塊」，一鍵自動填好全部欄位！</label>
-          <button type="button" class="btn-ghost" onclick="parseAiBlock()">✨ 一鍵自動帶入</button>
+      <!-- Gemini API 一鍵全自動讀圖設定列 -->
+      <div class="api-bar">
+        <div class="api-bar-top">
+          <span class="api-status" id="apiStatusText">🤖 Gemini 一鍵自動讀圖：尚未設定 API Key（設定一次即可永遠拖圖全自動）</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;cursor:pointer;color:var(--text);">
+              <input type="checkbox" id="autoAiRead" checked> 傳圖後自動 AI 判讀
+            </label>
+            <button type="button" class="btn-ghost" onclick="toggleApiConfig()">⚙️ 設定 API Key</button>
+          </div>
         </div>
-        <textarea id="aiPasteInput" placeholder="把 GPT / Gemini 回覆最下面的【快速帶入區塊】貼在這裡，按右上角「一鍵自動帶入」，下面全部數字跟專屬動作會瞬間填好，老師再檢查微調即可！"></textarea>
+        <div id="apiConfigPanel" class="api-config-panel hidden">
+          <input type="password" id="geminiKeyInput" placeholder="貼上 Google AI Studio 的 API Key（AIza 開頭，只存於這台電腦瀏覽器）">
+          <select id="geminiModelSelect" style="width:auto;">
+            <option value="gemini-2.5-flash">gemini-2.5-flash（極速省錢推薦）</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro（高精準進階）</option>
+          </select>
+          <button type="button" class="btn-ghost" style="background:rgba(92,214,157,0.2);color:#5cd69d;" onclick="saveGeminiKey()">💾 儲存</button>
+          <button type="button" class="btn-ghost" onclick="clearGeminiKey()">清除</button>
+        </div>
       </div>
 
-      <h2><span class="step-tag">區塊 1</span> 基本資料與側身照</h2>
+      <!-- AI 幕後給老師的 3 點重點提醒（不印在卡片上） -->
+      <div id="aiInsightBox" class="ai-insight-box hidden">
+        <strong style="color:var(--ok);">📋 AI 幕後給老師的重點觀察（僅內部參考，不會印在學員卡片上）：</strong>
+        <ul id="aiInsightList"></ul>
+      </div>
+
+      <!-- 備用：手動貼上外部 AI 快速帶入區塊（預設收合） -->
+      <details class="backup-paste">
+        <summary>📋 備用功能：貼上外部 ChatGPT / Gemini 產出的【快速帶入區塊】</summary>
+        <div class="ai-paste-box" style="margin-top:10px;margin-bottom:0;">
+          <div class="field-head">
+            <label style="color:var(--gold-soft);font-size:12.5px;">把【快速帶入區塊】貼在這裡，按右邊「一鍵自動帶入」：</label>
+            <button type="button" class="btn-ghost" onclick="parseAiBlock()">✨ 一鍵自動帶入</button>
+          </div>
+          <textarea id="aiPasteInput" placeholder="若未設定上方 API Key，可先在外部 ChatGPT / Gemini 丟圖後把【快速帶入區塊】貼來這裡。"></textarea>
+        </div>
+      </details>
+
+      <h2><span class="step-tag">區塊 1</span> 上傳姿勢報告（1 步全自動）</h2>
       <div class="form-row">
         <div>
           <label for="clientName">學員稱呼（例：王小姐 / Amy）</label>
@@ -211,8 +271,8 @@
       </div>
 
       <div class="dropzone" id="dropzone" onclick="document.getElementById('photoInput').click()">
-        <strong>📷 點這裡上傳「側身照」或整張「Combined_Client 報告」（可拖進來）</strong>
-        <small id="photoStatus">可選填：直接傳整張報告可勾下方「自動裁出側身照」，或不放照片出純文字質感版</small>
+        <strong>📷 直接把 PostureScreen「Combined_Client」報告拖進來（1 張就夠！）</strong>
+        <small id="photoStatus">🏆 推薦丟「Combined_Client」：資料最完整（含胸椎/腰/腳踝/Q-Angle），會自動裁出側身照＋AI 秒填全部數據</small>
         <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this.files[0])">
       </div>
 
@@ -227,6 +287,7 @@
         <label id="blurSliderWrap" style="display:none;">
           遮罩上下微調：<input type="range" id="blurY" min="5" max="45" value="18" style="width:90px;" oninput="renderAll()">
         </label>
+        <button type="button" class="btn-ghost" id="reAnalyzeBtn" style="display:none;" onclick="analyzeCurrentPhoto()">🤖 重新 AI 判讀</button>
         <button type="button" class="btn-ghost" onclick="clearPhoto()">清除照片</button>
       </div>
 
@@ -577,6 +638,208 @@ function detectCombinedClientSlot(img, slotIndex) {
   }
 }
 
+const LS_KEY_NAME = 'sinyan_gemini_api_key';
+const LS_MODEL_NAME = 'sinyan_gemini_model';
+const FORBIDDEN_MEDICAL_RE = /診斷|處方|動作處方|矯正|治療|復健|病徵|脊椎側彎|椎間盤突出|椎間盤|骨刺|五十肩|治好|改善疾病/;
+
+function updateApiStatusUi() {
+  const key = localStorage.getItem(LS_KEY_NAME) || '';
+  const model = localStorage.getItem(LS_MODEL_NAME) || 'gemini-2.5-flash';
+  const el = document.getElementById('apiStatusText');
+  const modelSel = document.getElementById('geminiModelSelect');
+  if (modelSel) modelSel.value = model;
+  if (key) {
+    el.textContent = `✅ Gemini 自動讀圖已就緒（${model}・Key 只存於本機瀏覽器）`;
+    el.classList.add('ready');
+  } else {
+    el.textContent = '🤖 Gemini 一鍵自動讀圖：尚未設定 Key（點右邊設定一次即可永遠拖圖全自動）';
+    el.classList.remove('ready');
+  }
+}
+
+function toggleApiConfig() {
+  const panel = document.getElementById('apiConfigPanel');
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) {
+    document.getElementById('geminiKeyInput').value = localStorage.getItem(LS_KEY_NAME) || '';
+  }
+}
+
+function saveGeminiKey() {
+  const val = document.getElementById('geminiKeyInput').value.trim();
+  const model = document.getElementById('geminiModelSelect').value;
+  if (!val) { showToast('請先貼上 Google AI Studio 的 API Key！'); return; }
+  localStorage.setItem(LS_KEY_NAME, val);
+  localStorage.setItem(LS_MODEL_NAME, model);
+  document.getElementById('apiConfigPanel').classList.add('hidden');
+  updateApiStatusUi();
+  showToast('✅ API Key 已儲存於本機瀏覽器！現在直接拖報告進來就會自動判讀');
+}
+
+function clearGeminiKey() {
+  localStorage.removeItem(LS_KEY_NAME);
+  document.getElementById('geminiKeyInput').value = '';
+  updateApiStatusUi();
+  showToast('已清除本機儲存的 API Key');
+}
+
+function imageToResizedBase64(img, maxDim = 1600) {
+  let w = img.width, h = img.height;
+  if (w > maxDim || h > maxDim) {
+    const ratio = Math.min(maxDim / w, maxDim / h);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+  }
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', 0.88).split(',')[1];
+}
+
+function sanitizeMedicalText(text, fallback) {
+  if (!text) return fallback;
+  const clean = String(text).trim();
+  if (FORBIDDEN_MEDICAL_RE.test(clean)) return fallback;
+  return clean;
+}
+
+async function analyzeCurrentPhoto() {
+  if (!uploadedImg) { showToast('請先上傳報告圖片！'); return; }
+  const apiKey = localStorage.getItem(LS_KEY_NAME);
+  if (!apiKey) {
+    document.getElementById('apiConfigPanel').classList.remove('hidden');
+    showToast('請先在上方貼上 Gemini API Key（只需設定一次）');
+    return;
+  }
+  const model = localStorage.getItem(LS_MODEL_NAME) || 'gemini-2.5-flash';
+  const statusEl = document.getElementById('photoStatus');
+  const prevStatus = statusEl.textContent;
+  statusEl.textContent = '⏳ Gemini 正在判讀報告數據並挑練習動作（約 3–5 秒）…';
+
+  const systemPrompt = `你是「鑫彥瑜珈（高雄左營・近巨蛋捷運）」的資深瑜珈體態觀察助教。
+請讀取這張 PostureScreen 報告圖片（通常是 Combined_Client 或 Combined_Pro），在幕後完整分析所有資訊（前/後視圖左右高低、右/左視圖偏移與角度、頭部等效重量、胸椎/腰角度、胸廓角度、Q-Angle、腳踝中立位），並嚴格輸出 JSON。
+
+【計算規則】
+1. clientName：從報告標題提取學員姓名（例：「为信宏 林在…」請整理為「林信宏」或保留原名；看不清則回傳空字串 ""）。
+2. assessDate：從報告提取日期並轉為 YYYY-MM-DD（例：2026/2/5 -> "2026-02-05"；看不清則回傳空字串 ""）。
+3. headLoad：頭部現在等效重量（數字，例 15.3）。
+4. headBase：自然中立參考值（數字，預設 5.7）。
+5. 以下 4 個偏移值若為 Combined_Client，請務必算「右視圖與左視圖偏移的平均值」（四捨五入到小數第 2 位）；若為 Combined_Pro 則取平均側向偏移表數字：
+   - headCm：頭部偏移平均 (cm)
+   - shoulderCm：肩膀偏移平均 (cm)
+   - pelvisCm：髖部／骨盆偏移平均 (cm)
+   - kneeCm：膝蓋偏移平均 (cm)
+
+【最高合規鐵律（台灣醫療法規紅線，絕不可違反）】
+- 嚴禁出現：「診斷、處方、動作處方、矯正、治療、復健、病徵、脊椎側彎、椎間盤突出、骨刺、五十肩、治好、改善疾病」。
+- 一律改用合法運動教學語氣：「日常姿勢觀察、姿勢習慣、身體代償覺察、緊繃舒緩、中立位練習」。
+- archetype：18 字以內的專屬姿勢習慣傾向（白話好懂，不含醫療詞）。
+- tip1、tip2：針對你看到的實際數據（頭頸、胸椎/腰、骨盆、膝蓋、左右高低）量身挑選 2 個坐著或靠牆／仰躺即可做的 3 分鐘安全溫和練習，格式為「【動作名】35字以內安全溫和作法」。
+- teacherNote：1 句給學員的暖心觀察（35 字以內，不含醫療詞）。
+- teacherInsights：陣列，3 點給老師內部參考的白話重點（點出前後左右實際方向與胸椎/腰/腳踝關鍵線索）。`;
+
+  try {
+    const b64 = imageToResizedBase64(uploadedImg, 1600);
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: systemPrompt },
+              { inline_data: { mime_type: 'image/jpeg', data: b64 } }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                clientName: { type: 'STRING' },
+                assessDate: { type: 'STRING' },
+                headLoad: { type: 'NUMBER' },
+                headBase: { type: 'NUMBER' },
+                headCm: { type: 'NUMBER' },
+                shoulderCm: { type: 'NUMBER' },
+                pelvisCm: { type: 'NUMBER' },
+                kneeCm: { type: 'NUMBER' },
+                archetype: { type: 'STRING' },
+                tip1: { type: 'STRING' },
+                tip2: { type: 'STRING' },
+                teacherNote: { type: 'STRING' },
+                teacherInsights: { type: 'ARRAY', items: { type: 'STRING' } }
+              },
+              required: ['headLoad', 'headBase', 'headCm', 'shoulderCm', 'pelvisCm', 'kneeCm', 'archetype', 'tip1', 'tip2', 'teacherInsights']
+            }
+          }
+        })
+      }
+    );
+
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`API ${resp.status}: ${errTxt.slice(0, 140)}`);
+    }
+
+    const json = await resp.json();
+    const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const data = JSON.parse(rawText);
+
+    if (data.clientName && data.clientName.trim()) {
+      document.getElementById('clientName').value = data.clientName.trim();
+    }
+    if (data.assessDate && /^\d{4}-\d{2}-\d{2}$/.test(data.assessDate.trim())) {
+      document.getElementById('assessDate').value = data.assessDate.trim();
+    }
+    if (typeof data.headLoad === 'number') document.getElementById('headLoad').value = data.headLoad.toFixed(1);
+    if (typeof data.headBase === 'number') document.getElementById('headBase').value = data.headBase.toFixed(1);
+    if (typeof data.headCm === 'number') document.getElementById('headCm').value = data.headCm.toFixed(2);
+    if (typeof data.shoulderCm === 'number') document.getElementById('shoulderCm').value = data.shoulderCm.toFixed(2);
+    if (typeof data.pelvisCm === 'number') document.getElementById('pelvisCm').value = data.pelvisCm.toFixed(2);
+    if (typeof data.kneeCm === 'number') document.getElementById('kneeCm').value = data.kneeCm.toFixed(2);
+
+    document.getElementById('archetypeInput').value = sanitizeMedicalText(
+      data.archetype, '日常姿勢習慣平衡觀察'
+    );
+    document.getElementById('tip1Input').value = sanitizeMedicalText(
+      data.tip1, '【靠牆收下巴覺察】背靠牆輕輕收下巴 5 秒×5 次，感受後頸輕輕拉長（不聳肩）。'
+    );
+    document.getElementById('tip2Input').value = sanitizeMedicalText(
+      data.tip2, '【坐姿骨盆找中立】坐在椅子前 1/3，慢慢前後微傾骨盆，找到坐骨平均踩穩的中立點停留 30 秒。'
+    );
+    if (data.teacherNote) {
+      document.getElementById('teacherNote').value = sanitizeMedicalText(
+        data.teacherNote, document.getElementById('teacherNote').value
+      );
+    }
+
+    const insightBox = document.getElementById('aiInsightBox');
+    const insightList = document.getElementById('aiInsightList');
+    if (Array.isArray(data.teacherInsights) && data.teacherInsights.length > 0) {
+      insightList.innerHTML = '';
+      data.teacherInsights.slice(0, 4).forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        insightList.appendChild(li);
+      });
+      insightBox.classList.remove('hidden');
+    }
+
+    statusEl.textContent = `✅ AI 已自動判讀完成並裁出側身照！（請老師確認右側卡片）`;
+    renderAll();
+    showToast('✨ AI 已自動讀完報告並填好所有欄位！');
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = prevStatus;
+    showToast('❌ AI 判讀失敗，請檢查 API Key 或網路（可先手動微調）');
+  }
+}
+
 function handlePhoto(file) {
   if (!file) return;
   const reader = new FileReader();
@@ -584,13 +847,20 @@ function handlePhoto(file) {
     const img = new Image();
     img.onload = function() {
       uploadedImg = img;
-      // 若檔名含 Combined 或圖片比例接近 A4 直向報告，自動提示並勾選自動裁切
+      // 若檔名含 Combined 或圖片比例接近 A4 直向報告，自動勾選自動裁切
       const looksLikeReport = /combined|posture|client/i.test(file.name) || (img.height / img.width >= 1.25 && img.width >= 600);
       if (looksLikeReport) {
         document.getElementById('autoCropReport').checked = true;
       }
-      document.getElementById('photoStatus').textContent = `已載入：${file.name}（僅在本機合成，未上傳）`;
+      document.getElementById('reAnalyzeBtn').style.display = 'inline-block';
+      document.getElementById('photoStatus').textContent = `已載入：${file.name}（僅在本機合成與連線您的 Gemini API）`;
       renderAll();
+
+      const hasKey = Boolean(localStorage.getItem(LS_KEY_NAME));
+      const autoAi = document.getElementById('autoAiRead').checked;
+      if (hasKey && autoAi) {
+        analyzeCurrentPhoto();
+      }
     };
     img.src = evt.target.result;
   };
@@ -600,6 +870,8 @@ function handlePhoto(file) {
 function clearPhoto() {
   uploadedImg = null;
   document.getElementById('photoInput').value = '';
+  document.getElementById('reAnalyzeBtn').style.display = 'none';
+  document.getElementById('aiInsightBox').classList.add('hidden');
   document.getElementById('photoStatus').textContent = '已清除照片（目前顯示純文字質感版）';
   renderAll();
 }
@@ -987,6 +1259,7 @@ function copyPrompt() {
   navigator.clipboard.writeText(txt).then(() => showToast('✅ ChatGPT / Gemini 讀圖專屬指令已複製！'));
 }
 
+updateApiStatusUi();
 renderAll();
 </script>
 </body>
