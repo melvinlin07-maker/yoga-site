@@ -133,6 +133,8 @@ body.adm.menu #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,
 .mnr{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.mnic{width:64px;height:64px;flex:none;border-radius:10px;background:#e6f6ea;display:flex;align-items:center;justify-content:center;font-size:26px}.mnu{display:flex;gap:6px;margin-top:8px}.mnu input{flex:1;min-width:0;font-size:13px}.mnu .b{margin:0}
 body.xmas #title::after{content:' 🎄'}.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.snow i{position:absolute;top:-12px;color:#b9d4e6;text-shadow:0 0 2px #fff;font-style:normal;animation:fall linear infinite}@keyframes fall{to{transform:translateY(105vh) rotate(180deg)}}@media (prefers-reduced-motion:reduce){.snow{display:none}}
 .xlights{height:10px;background:repeating-linear-gradient(90deg,#e74c3c 0 10px,#f1c40f 10px 20px,#27ae60 20px 30px,#3498db 30px 40px);border-radius:5px;margin:-4px 0 10px;opacity:.85}.pubw{font-size:13px;color:var(--mut);margin-top:4px}.catb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}.catb button{flex:none;margin:0}
+.cxh{margin:4px 0 10px}.cxh h2{margin:0}.cxst{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:#eee}.cxst.on,.cxst.y{background:#ddf5e6;color:#2f7a52}.cxst.draft,.cxst.n{background:#fff3d6;color:#8a6100}.cxst.off,.cxst.x{background:#f1f1f1;color:#888}
+.cxta{min-height:46vh;font-size:15px;line-height:1.7}.cxtags .b{margin:0}.cxhit{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}.cxhit .b{margin:0}.cxpn{display:inline-block;background:#5c6378;color:#fff;border-radius:8px;padding:6px 14px}
 .ntbx{border:1px solid #efb9b4;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.75}.ntlk{text-align:right;margin:8px 0 0}.stc .lk{background:none;border:0;color:var(--ok);font-weight:600;padding:6px 0;margin:0;cursor:pointer;box-shadow:none}
 .ntr{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.ntic{font-size:22px;width:30px;flex:none;text-align:center;padding-top:2px}.ntb{flex:1;min-width:0}.ntt{font-size:17px}
 .ntch{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.stc .ntc{border:0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:0;box-shadow:none}.stc .ntc1{background:#e8e6fb;color:#4b44b5}.stc .ntc2{background:#ddf5e6;color:#2f7a52}.stc .ntc3{background:#dcf0f7;color:#2b7a96}
@@ -217,11 +219,12 @@ function got0(res,action){
         dl([['老師',r=>r.te],['開課堂數',r=>r.n],['上課人次',r=>r.came],['薪資合計',r=>r.pay]],L,`老師薪資總表_${x.y}-${x.m}`)}
       if(!P.length)say(`${x.y} 年 ${+x.m} 月沒有開成的課，下載的檔案是空的。`);return render()}
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
+    if(res.sigtext){kx.view=res.sigtext;say('');return render()}
     if(res.ntlog){st.lgRows=res.ntlog;say('');return render()}
     if(res.bimg){bimg=res.bimg;bimgReq=0;if(MODE!=='admin')try{store.set('sy-bimg',JSON.stringify({k:bimgK,b:bimg}))}catch(e){}return render()}
     if(res.cphotos){cph=res.cphotos;try{store.set('sy-cph',JSON.stringify({v:cphv,p:cph}))}catch(e){}return render()}
     if(res.photos){tph=res.photos;store.set('sy-tph',JSON.stringify({v:tphv,p:tph}));say('');return render()}
-    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
+    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(action==='ctrsave'&&/^已(發布|儲存)/.test(res.msg||''))kx.ed=null;if(action==='sigadd'&&/^已新增/.test(res.msg||''))kx.add=null;if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
     if(action==='newslot'&&/^已新增/.test(res.msg||'')){ssh='';nf=null}
     if(action==='course'&&/^已/.test(res.msg||'')){crsh='';ce=null}
     if((action==='catsave'||action==='coursesort')&&/^已/.test(res.msg||''))crsh='';
@@ -274,7 +277,7 @@ const histHtml=h=>histBox('上課與預約紀錄',h.classes,r=>`<div class="li">
   +histBox('課卡扣堂紀錄',h.uses,r=>`<div class="li"><span>${esc(r[0])}　${esc(USE[r[2]]||r[2])} <span class="sub">${esc(r[5])} ${esc(r[6])}・${esc(r[1])}</span></span><span class="sub">${esc(r[3])} → 剩 ${esc(r[4])}</span></div>`);
 const termsHtml=t=>{if(!t)return'';const body=`<div style="white-space:pre-wrap">${esc(t.text)}</div>`;
   if(t.signed)return`<details class="card"><summary>${esc(t.title||'會員契約')}（${esc(t.signed.slice(0,10))} 已簽名）</summary>${body}</details>`;
-  return`<details class="card warn"><summary><b>${esc(t.title||'會員契約')}還沒簽名，請點開閱讀</b></summary>${body}${t.ready?`<div class="form"><label>讀完後，輸入你的姓名簽名<input id="sig" autocomplete="name"></label>${btn('sign',t.ver,'簽名確認')}</div>`:`<p class="sub">審閱期中，${esc(t.from)} 起可以簽名。有問題請先問老師。</p>`}</details>`};
+  return`<details class="card warn"><summary><b>${esc(t.title||'會員契約')}還沒簽名，請點開閱讀</b></summary>${body}${t.ready?`<div class="form"><label>讀完後，輸入你的姓名簽名<input id="sig" autocomplete="name"></label>${btn('sign',t.id||t.ver,'簽名確認')}</div>`:`<p class="sub">審閱期中，${esc(t.from)} 起可以簽名。有問題請先問老師。</p>`}</details>`};
 const SMARK={a:'到課',n:'未到',b:'已預約'};
 /* 課後評分：上完課 7 天內 */
 const rateHtml=l=>!l||!l.length?'':`<details class="card"><summary><b>上完課了，給老師一點回饋？（${l.length}）</b></summary>${l.map(x=>`<div class="li" style="display:block"><b>${esc(x.d)} ${esc(x.t)} ${esc(x.nm)}</b> <span class="sub">${esc(x.te)}</span><div class="acts"><select id="st-${esc(x.key)}" aria-label="星星">${opts([['5','★★★★★ 很棒'],['4','★★★★ 不錯'],['3','★★★ 普通'],['2','★★ 待加強'],['1','★ 不滿意']],'5')}</select><input id="sx-${esc(x.key)}" placeholder="想說的話（可不填，只有老師看得到）" style="flex:1" aria-label="留言">${btn('rate',x.key,'送出')}</div></div>`).join('')}</details>`;
@@ -475,7 +478,7 @@ function profileHtml(){
   const me=data.me;
   return`<div class="card"><h3>我的資料</h3><div class="form"><label>姓名<input value="${esc(me.n)}" disabled></label><label>手機<input value="${esc(me.phone)}" disabled></label>
     <label>生日${(data.opt||{}).rq&&data.opt.rq.birth?' <b class="rd">（必填）</b>':''}<input id="pf-bd" type="date" value="${esc(me.birth)}"></label><label>Email${(data.opt||{}).rq&&data.opt.rq.email?' <b class="rd">（必填）</b>':''}<input id="pf-em" type="email" inputmode="email" autocomplete="email" value="${esc(me.email)}" placeholder="name@example.com"></label>
-    <label>緊急聯絡人（姓名、電話）${(data.opt||{}).rq&&data.opt.rq.sos?' <b class="rd">（必填）</b>':''}<input id="pf-sos" value="${esc(me.sos)}"></label>${btn('profile','','儲存')}</div>
+    <label>身分證字號（簽契約用，選填）<input id="pf-idn" value="${esc(me.idn||'')}" autocomplete="off"></label><label>地址（簽契約用，選填）<input id="pf-addr" value="${esc(me.addr||'')}" autocomplete="street-address"></label><label>緊急聯絡人（姓名、電話）${(data.opt||{}).rq&&data.opt.rq.sos?' <b class="rd">（必填）</b>':''}<input id="pf-sos" value="${esc(me.sos)}"></label>${btn('profile','','儲存')}</div>
     <p class="sub">${me.mail?'有填 Email 的話，預約成功、取消、候補補上、課卡快到期，都會寄信通知你（家人的預約也會寄給你）。':''}姓名和手機要改請跟老師說。</p></div>
   <div class="card"><h3>家人共用</h3><p class="sub">跟你一起上課、但沒有自己帳號的家人，加在這裡，預約時就可以選「幫誰預約」，用你的課卡幫她約。上課名單會顯示她的名字。</p>
     ${me.kin.map(k=>`<div class="li"><b>${esc(k.n)}</b>${k.own?btn('delkin',k.id,armed==='delkin'+k.id?'再按一次，確定移除':'移除','g'):'<span class="sub">有自己的帳號</span>'}</div>`).join('')}
@@ -489,7 +492,7 @@ function student(){
   const tb=(v,t)=>`<button data-a="stab" data-v="${v}" aria-pressed="${stab===v}">${t}</button>`;
   $('nav').innerHTML=tb(0,'預約課程')+tb(1,`我的預約（${data.up.length}）`)+tb(3,'我的課卡')+((data.teachers||[]).length?tb(4,'老師介紹'):'')+(data.pts?tb(6,'我的點數'):'')+tb(5,'我的資料')+(data.teach?tb(2,'我的課（老師）'):'')+'<button data-a="logout">登出</button>';
   const OP=data.opt||{},need=OP.need||[],T0=data.terms,forceT=OP.force&&T0&&!T0.signed&&T0.ready;
-  const head=((data.opt||{}).xmas?'<div class="xlights" aria-hidden="true"></div>':'')+(need.length?`<div class="card warn"><h3>請先填寫你的資料</h3><p>${esc(need.join('、'))} 是必填，填好才能預約。</p>${btn('stab','5','去填寫')}</div>`:'')+(forceT?`<div class="shbg"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="會員契約"><h3>請先簽署${esc(T0.title||'會員契約')}</h3><p class="sub">簽好才能預約課程。</p><div class="trm">${esc(T0.text)}</div><div class="form"><label>讀完後，輸入你的姓名簽名<input id="sig" autocomplete="name"></label>${btn('sign',T0.ver,'簽名確認')}</div></div>`:'')+(me.pend?`<div class="card warn"><h3>已收到你的註冊</h3><p>老師確認後就可以預約，開通時會用 LINE 通知你。現在可以先看課表。</p></div>`:'')+`<div class="card"><div class="row"><b>可用堂數 ${me.balance}</b>${btn('refresh','','重新整理','g')}</div>
+  const head=((data.opt||{}).xmas?'<div class="xlights" aria-hidden="true"></div>':'')+(need.length?`<div class="card warn"><h3>請先填寫你的資料</h3><p>${esc(need.join('、'))} 是必填，填好才能預約。</p>${btn('stab','5','去填寫')}</div>`:'')+(forceT?`<div class="shbg"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="會員契約"><h3>請先簽署${esc(T0.title||'會員契約')}</h3><p class="sub">簽好才能預約課程。</p><div class="trm">${esc(T0.text)}</div><div class="form"><label>讀完後，輸入你的姓名簽名<input id="sig" autocomplete="name"></label>${btn('sign',T0.id||T0.ver,'簽名確認')}</div></div>`:'')+(me.pend?`<div class="card warn"><h3>已收到你的註冊</h3><p>老師確認後就可以預約，開通時會用 LINE 通知你。現在可以先看課表。</p></div>`:'')+`<div class="card"><div class="row"><b>可用堂數 ${me.balance}</b>${btn('refresh','','重新整理','g')}</div>
   <div class="sub">${me.passes.map(p=>`${esc(p.name)} ${p.u==='無限'?'不限堂數':p.u==='期課'?`（期課）可補課 ${p.left} 堂`:`剩 ${p.left} ${p.u||'堂'}`}，期限 ${esc(p.exp||'無')}${p.from?`，${esc(p.from)} 起可用`:''}${p.who?`（家人 ${esc(p.who)} 的卡）`:''}`).join('<br>')||'目前沒有可用課卡，請洽老師。'}</div>${stab===0?`<button class="lnk" data-a="stab" data-v="3" style="margin-top:6px">看我的課卡明細 ›</button>`:''}</div>`;
   if(stab===2&&data.teach)return teacherCards(data.teach)+btn('refresh','','重新整理','g');
   if(stab===3)return(store.get('sy-want')&&!me.balance?`<div class="card warn"><h3>你想約的課</h3><p>${esc(store.get('sy-want').split('~').join(' '))}</p><p class="sub">請在下面選方案送出購買；老師確認收款、開卡後，回到「預約課程」就可以約了（名額沒有保留）。</p>${btn('wantx','','不用了','g')}</div>`:'')+renewHtml()+payInfo()+cardsHtml()+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的購買紀錄','g'));
@@ -612,15 +615,15 @@ function teacherAdmin(){
     <div class="form" style="margin-top:8px"><label>換照片<input type="file" accept="image/&#42;" data-ti="${i}"></label><label style="grid-column:1/-1">介紹<textarea id="ti-${i}" style="min-height:90px" placeholder="例：教學年資、專長、上課風格">${esc(t.intro)}</textarea></label></div>
     <div class="acts">${btn('teacher',i,'儲存')}${btn('tsh','ed:'+i,'編輯資料（電話、IG、專長）','g')}${t.v?btn('teaimg',i,armed==='teaimg'+i?'再按一次，確定移除照片':'移除照片','g'):''}</div></div>`}).join('')||'<p class="sub">課表裡還沒有老師。</p>'}</div>`;
 }
-const MENU=[['home','營運總覽'],['att','出席管理'],['book','會員預約紀錄'],['sched','課表行事曆'],['course','課程管理'],['plan','課卡方案'],['mem','會員管理'],['tea','師資團隊'],['pay','付款審核'],['rpt','分析與報表'],['-','系統設定'],['set','系統設定'],['ctr','契約管理'],['perm','權限管理']];
+const MENU=[['home','營運總覽'],['att','出席管理'],['book','會員預約紀錄'],['sched','課表行事曆'],['course','課程管理'],['plan','課卡方案'],['mem','會員管理'],['tea','師資團隊'],['pay','付款審核'],['rpt','分析與報表'],['-','系統設定'],['set','系統設定'],['ctr','契約範本管理'],['sig','會員簽署紀錄'],['perm','權限管理']];
 const RSUB=[['sales','銷售分析'],['members','會員統計分析'],['detail','銷售明細報表'],['classes','開課狀態報表'],['cards','課卡使用報表'],['sum','摘要與名單'],['points','推薦與點數']];
 let rptOpen=false,cls='',sheet='',smore='',bk={mo:'',st:'',q:'',n:200},wkS='',teF='',ssh='',sdd='',clsFrom='',afOn=false,ash=false,af={rg:'',from:'',to:'',st:[],nm:'',te:'',q:''},afd=null,nf=null,sk='',wkSc='',wkScL=0,cr={cat:'',st:'',by:'nm',q:'',more:'',sel:[]},crsh='',ce=null,cd=[],so={order:[],cat:''},pl={ty:'',q:'',st:'show'},plsh='',pf=null,ex=null,cph=null,cphv='';
 const admOff=()=>{document.body.classList.remove('adm','menu');['burger','bell'].forEach(i=>{$(i).hidden=true})};
 const pageName=()=>tab==='note'?'通知與待辦':tab==='rpt'?(RSUB.find(x=>x[0]===rp.kind)||['','分析與報表'])[1]:(MENU.find(x=>x[0]===tab)||['',''])[1];
 const classForm=(x,pre)=>`<label>時間<input id="${pre}-t" type="time" value="${esc(x.t||'19:30')}"></label><label>課名<input id="${pre}-n" value="${esc(x.nm||'')}"></label><label>老師<input id="${pre}-te" value="${esc(x.te||'')}"></label>
   <label>名額<input id="${pre}-c" type="number" min="1" value="${x.cap||10}"></label><label>開班人數<input id="${pre}-m" type="number" min="1" value="${x.min||3}"></label>`;
-const infoForm=(pre,m)=>`<label>性別<select id="${pre}-sex">${opts([['','未填'],['女','女'],['男','男']],m.sex||'')}</select></label><label>生日<input id="${pre}-bd" type="date" value="${esc(m.birth||'')}"></label><label>Email<input id="${pre}-em" type="email" value="${esc(m.email||'')}"></label><label>暱稱<input id="${pre}-nk" value="${esc(m.nick||'')}"></label><label>標籤（逗號分開，例：膝蓋不好,VIP）<input id="${pre}-tg" value="${esc(m.tags||'')}"></label>`;
-const info=pre=>({sex:val(pre+'-sex'),birth:val(pre+'-bd'),email:val(pre+'-em'),nick:val(pre+'-nk'),tags:val(pre+'-tg')});
+const infoForm=(pre,m)=>`<label>性別<select id="${pre}-sex">${opts([['','未填'],['女','女'],['男','男']],m.sex||'')}</select></label><label>生日<input id="${pre}-bd" type="date" value="${esc(m.birth||'')}"></label><label>Email<input id="${pre}-em" type="email" value="${esc(m.email||'')}"></label><label>暱稱<input id="${pre}-nk" value="${esc(m.nick||'')}"></label><label>身分證字號（契約用）<input id="${pre}-idn" value="${esc(m.idn||'')}" autocomplete="off"></label><label>地址（契約用）<input id="${pre}-ad" value="${esc(m.addr||'')}"></label><label>標籤（逗號分開，例：膝蓋不好,VIP）<input id="${pre}-tg" value="${esc(m.tags||'')}"></label>`;
+const info=pre=>({sex:val(pre+'-sex'),birth:val(pre+'-bd'),email:val(pre+'-em'),nick:val(pre+'-nk'),tags:val(pre+'-tg'),idn:val(pre+'-idn'),addr:val(pre+'-ad')});
 /* 方案：一行顯示，按修改展開 */
 const planForm=x=>`<div class="form"><label>方案名稱<input id="pl-n" value="${esc(x.name||'')}"></label><label>堂數<input id="pl-q" type="number" min="1" value="${x.q||''}"></label><label>金額<input id="pl-a" type="number" min="0" value="${x.amt==null?'':x.amt}"></label><label>有效天數（0＝無期限）<input id="pl-d" type="number" min="0" value="${x.days==null?'':x.days}"></label>
   <label>只能約課名有這些字的課（逗號分開，空白＝不限）<input id="pl-o" value="${esc(x.only||'')}"></label><label><input type="checkbox" id="pl-am" ${x.am?'checked':''} style="width:auto;min-height:0"> 早上限定（12 點前的課）</label><label><input type="checkbox" id="pl-h" ${x.hide?'checked':''} style="width:auto;min-height:0"> 隱藏（不常賣，排在選單最後）</label>
@@ -1223,7 +1226,8 @@ tea:()=>`${teaHead()}${teaList()}
   <details class="card"><summary><b>進階：全部薪資規則（文字）</b></summary><p class="sub">上面每位老師的「薪資設定」都存在這裡。「預設」那行用在沒有設定的老師。</p><p class="sub">一行一條。左邊寫誰：預設、老師名字、老師名字/課名關鍵字（越明確的優先）。右邊寫怎麼算：<br>600 ＝每堂固定 600<br>每人150 ＝依實際上課人數，每人 150<br>600+每人50超過5人 ＝底薪 600，第 6 人起每人加 50<br>用在「銷售與獲利」報表和薪資明細下載。只有後台看得到。</p><textarea id="pay" aria-label="老師薪資設定">${esc(data.pay2)}</textarea><div class="acts">${btn('pay','','儲存薪資設定')}</div></details>
   <div class="card"><h3>老師登入後看得到的學員資料</h3><p class="sub">老師用自己的 LINE 登入，只看得到自己的課和名單。下面勾的資料才會出現在名單上。</p>
   ${[['note','學員的後台備註（例：膝蓋舊傷）'],['bal','學員剩幾堂'],['hist','學員最近上課次數與日期']].map(([k,t])=>`<label style="font-size:15px;color:var(--ink)"><input type="checkbox" id="tp-${k}" ${data.tperm[k]?'checked':''} style="width:auto;min-height:0"> ${t}</label>`).join('')}<div class="acts" style="margin-top:8px">${btn('tperm','','儲存')}</div></div>`,
-ctr:()=>contractCard(),
+ctr:()=>ctrPage(),
+sig:()=>sigPage(),
 perm:()=>`<div class="card"><h3>管理員帳號</h3><p class="sub">你現在登入的是：<b>${esc(data.me)}</b>。每個人用自己的密碼登入，會員的操作紀錄後面會記是誰做的；有人不再幫忙時，刪掉他的帳號就好，不用換大家的密碼。</p>
   ${data.main?`<div class="li"><span>主帳號名稱：${esc(data.mainName)}</span><span class="acts"><input id="mn" value="${esc(data.mainName)}" style="width:120px" aria-label="主帳號名稱">${btn('mainname','','改名','g')}</span></div>
   ${data.admins.map(n=>`<div class="li"><span>${esc(n)}</span>${btn('rmadmin',n,armed==='rmadmin'+n?'再按一次確認刪除':'刪除帳號','g')}</div>`).join('')}
@@ -1248,6 +1252,74 @@ function contractCard(){const L=data.contracts,c=ctr==='new'?{title:'',text:'',d
   <div class="form"><label>契約名稱（空白＝會員契約）<input id="ct-title" value="${esc(c.title)}" ${ctr==='new'?'':'readonly'}></label><label>審閱天數（官方範本至少 3 天）<input id="t-days" type="number" min="0" max="30" value="${esc(c.days)}"></label></div>
   <p class="sub">哪些方案的學員要簽（都不勾＝所有學員）：</p><div class="chips">${data.plans.map(p=>`<label style="font-size:14px;color:var(--ink)"><input type="checkbox" class="ct-p" value="${esc(p.name)}" ${on.includes(norm(p.name))?'checked':''} style="width:auto;min-height:0"> ${esc(p.name)}</label>`).join('')}</div>
   <textarea id="terms" aria-label="契約內容">${esc(c.text)}</textarea><div class="acts">${btn('terms','',armed==='terms'?'再按一次確認發布':'發布這份契約','g')}</div></div>`}
+/* ---------- 契約管理：契約範本管理、會員簽署紀錄（2026-12-17 照 FitBook） ---------- */
+let kx={q:'',pg:1,n:50,ed:null,sf:{c:'',st:'',q:'',pg:1,n:50},add:null,view:null};
+const CX_SKEL=`【會員姓名】 鑫彥瑜珈 會員契約
+
+簽約注意事項
+一、本契約簽訂前，於【審閱期間(購買日+3)】，經消費者攜回審閱（審閱期間須三日以上）。
+
+立契約書人
+消費者（簡稱甲方）
+姓名：【會員姓名】
+身分證：【會員身分證】
+聯絡電話：【會員手機】
+地址：【會員地址】
+
+企業經營者（簡稱乙方）
+負責人：
+身分證 或 統一編號：
+地址：
+
+購買內容
+課卡名稱：【課卡名稱】
+購買日期：【購買日期】
+購買堂(點)數：【購買堂(點)數】
+金額：【課卡金額】（平均每堂【平均金額】）
+使用期限：【購買使用期限】
+
+第一條
+
+第二條
+
+第三條
+`;
+const cxSheet=(t,body,foot)=>`<div class="shbg" data-a="cxx" data-v=""></div><div class="sheet" role="dialog" aria-label="${t}"><div class="row"><h3>${t}</h3><button class="x" data-a="cxx" data-v="" aria-label="關閉">✕</button></div>${body}${foot||''}</div>`;
+const cxPager=(o,total,pre)=>{const pages=Math.max(1,Math.ceil(total/o.n)),pg=Math.min(o.pg,pages);return`<div class="lgpg">${pg>1?btn(pre+'pg',pg-1,'‹','g'):''}<b class="cxpn">${pg}</b>${pg<pages?btn(pre+'pg',pg+1,'›','g'):''}</div><p class="sub" style="text-align:center">每頁 <select id="${pre}-n" aria-label="每頁筆數" style="width:auto">${opts([['20','20'],['50','50'],['100','100']],String(o.n))}</select> 筆　顯示 ${total?(pg-1)*o.n+1:1} 至 ${Math.min(total,pg*o.n)} 筆，共 ${total} 筆</p>`};
+const kxRead=()=>{const e=kx.ed;if(!e||!$('cx-text'))return;e.title=e.isNew?$('cx-title').value:e.title;e.text=$('cx-text').value;e.days=val('cx-days');e.mode=val('cx-mode');e.plans=[...document.querySelectorAll('.cx-p:checked')].map(x=>x.value)};
+function ctrPage(){const T=data.tpls||[],q=kx.q.trim().toLowerCase(),L=T.filter(t=>t.st!=='off'||t.n||t.wait).filter(t=>!q||(t.title||'會員契約').toLowerCase().includes(q)||t.text.toLowerCase().includes(q));
+  const V=L.slice((kx.pg-1)*kx.n,kx.pg*kx.n),stT={on:'發布中',draft:'草稿',off:'已停用'};
+  const list=V.map(t=>`<div class="card cxr"><div class="row"><b>${esc(t.title||'會員契約')}</b><span class="cxst ${t.st}">${stT[t.st]}</span></div>
+    <div class="sub">${t.ver?`發布第 ${esc(t.ver)} 版・`:''}審閱 ${esc(t.days)} 天・${t.mode==='man'?'在「會員簽署紀錄」指定的會員要簽':t.plans?'買過 '+esc(t.plans.split('|').join('、'))+' 的學員要簽':'所有學員要簽'}<br>已簽 ${t.n} 人・待簽 ${t.wait} 人・最後修改 ${esc(t.at.replace('T',' '))}${t.st==='draft'&&t.pub?'（有草稿還沒發布，學員看到的是上一版）':''}</div>
+    <div class="acts">${btn('cxed',t.title,'編輯','g')}${t.st!=='off'&&t.pub?btn('cxoff',t.title,armed==='cxoff'+t.title?'再按一次，確定停用':'停用','g'):''}</div></div>`).join('');
+  let sh='';
+  if(kx.ed){const e=kx.ed,on=e.plans||[];
+    sh=cxSheet(e.isNew?'新增契約內容':'編輯契約內容',`<div class="form"><label>契約名稱<input id="cx-title" value="${esc(e.title)}" ${e.isNew?'':'readonly'} maxlength="30"></label></div>
+      <b class="fl">動態標籤</b><p class="sub">點一下就會在游標位置插入，簽約時自動換成這位會員、這張課卡的資料。</p><div class="chips cxtags">${(data.ctags||[]).map(k=>`<button class="b g" data-a="cxtag" data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+      <b class="fl">契約內容</b>${e.text?'':`<div class="acts">${btn('cxskel','','填入範本架構','g')}</div>`}<textarea id="cx-text" class="cxta" aria-label="契約內容">${esc(e.text)}</textarea>
+      <div class="form"><label>審閱天數（官方範本至少 3 天）<input id="cx-days" type="number" min="0" max="30" value="${esc(e.days)}"></label>
+      <label>誰要簽<select id="cx-mode">${opts([['man','只有在「會員簽署紀錄」指定的會員'],['','自動：所有學員／買過指定方案的學員']],e.mode)}</select></label></div>
+      ${e.mode==='man'?'':`<p class="sub">自動模式：哪些方案的學員要簽（都不勾＝所有學員）</p><div class="chips">${data.plans.map(p=>`<label class="ck"><input type="checkbox" class="cx-p" value="${esc(p.name)}" ${on.map(norm).includes(norm(p.name))?'checked':''}> ${esc(p.name)}</label>`).join('')}</div>`}`,
+      `<div class="two">${btn('cxsave','d','儲存為草稿','g')}${btn('cxsave','p',armed==='cxpub'?'再按一次確認發布':'發布','grn')}</div>`)}
+  return`<div class="row cxh"><span class="sub">每份契約可以改版，舊版和簽名都會保留。</span>${btn('cxnew','','＋ 新增契約','grn')}</div><div class="card"><input id="cx-q" value="${esc(kx.q)}" placeholder="輸入關鍵字" aria-label="搜尋契約"></div>
+    ${list||`<div class="card" style="text-align:center"><p class="sub">目前還沒有契約範本</p>${btn('cxnew','','＋ 新增契約','grn')}</div>`}${cxPager(kx,L.length,'cx')}${sh}`}
+function sigPage(){const S=data.sigs||[],f=kx.sf,T=(data.tpls||[]).filter(t=>t.pub),names=[...new Set(S.map(x=>x.title))];
+  const L=S.filter(x=>(!f.c||x.title===f.c)&&(!f.st||x.st===f.st)&&(!f.q||x.n.includes(f.q.trim())));
+  const V=L.slice((f.pg-1)*f.n,f.pg*f.n),stT={n:'未簽署',y:'已簽署',x:'已作廢'};
+  const list=V.map(x=>`<div class="card cxr"><div class="row"><b>${esc(x.n)}</b><span class="cxst ${x.st}">${stT[x.st]}</span></div>
+    <div class="sub">${esc(x.title)}（第 ${esc(x.ver)} 版）${x.card?'・'+esc(x.card):''}<br>${x.man?'後台新增':'自動'} ${esc(x.seen)}${x.at?'・簽署 '+esc(x.at.replace('T',' ')):''}${x.void?'・作廢 '+esc(x.void):''}</div>
+    <div class="acts">${btn('sigview',x.id,'查看內容','g')}${x.man||x.void?btn('sigvoid',x.id,x.void?'取消作廢':armed==='sigvoid'+x.id?'再按一次，確定作廢':'作廢','g'):''}</div></div>`).join('');
+  let sh='';
+  if(kx.add){const a=kx.add,M=data.members.filter(m=>!m.off&&!m.dep),q=a.q.trim(),hit=q?M.filter(m=>m.n.includes(q)||String(m.phone||'').includes(q)).slice(0,8):[],m=M.find(x=>x.id===a.m),C=m?(data.mcards||[]).filter(p=>p.m===m.id).reverse():[];
+    sh=cxSheet('新增會員課卡契約',`<div class="form"><label>會員名稱<input id="sa-q" value="${esc(m?m.n:a.q)}" placeholder="請輸入會員姓名" autocomplete="off"></label></div>
+      ${!m&&hit.length?`<div class="cxhit">${hit.map(x=>`<button class="b g" data-a="sapick" data-v="${esc(x.id)}">${esc(x.n)} <span class="sub">${esc(String(x.phone||'').slice(-4))}</span></button>`).join('')}</div>`:''}${m?`<p class="sub">✓ ${esc(m.n)}${m.ln?'（已綁 LINE）':'（還沒綁 LINE，綁了才能線上簽）'} ${btn('sapick','','換人','g')}</p>`:''}
+      <div class="form"><label>選擇課卡<select id="sa-p">${opts([['','不指定課卡']].concat(C.map(p=>[p.id,`${p.name}（${p.at||'—'} 購買${p.exp?'，到 '+p.exp:''}）`])),a.pid)}</select></label>
+      <label>選擇契約<select id="sa-c">${opts([['','請選擇課卡契約']].concat(T.map(t=>[t.title,t.title||'會員契約'])),a.c)}</select></label></div>`,
+      `<div class="acts">${btn('sigadd','','確定新增','grn')}</div>`)}
+  if(kx.view){const v=kx.view;sh=cxSheet(esc(v.title)+'：'+esc(v.n),`<p class="sub">${v.at?`已於 ${esc(v.at.slice(0,16))} 簽名（${esc(v.name)}），下面是簽名當下的內容。`:'還沒簽，下面是帶入目前會員資料的內容。'}</p><div class="trm">${esc(v.text)}</div>`,`<div class="acts">${btn('cxx','','關閉','g')}</div>`)}
+  return`<div class="row cxh"><span class="sub">最新的在最上面。</span>${btn('sanew','','＋ 新增契約','grn')}</div>
+    <div class="card"><div class="csf"><select id="sf-c" aria-label="契約">${opts([['','請選擇契約']].concat(names.map(n=>[n,n])),f.c)}</select><select id="sf-st" aria-label="狀態">${opts([['','請選擇狀態'],['n','未簽署'],['y','已簽署'],['x','已作廢']],f.st)}</select></div><input id="sf-q" value="${esc(f.q)}" placeholder="輸入會員名稱" aria-label="會員名稱"></div>
+    ${list||'<div class="card" style="text-align:center"><p class="sub">目前還沒有會員簽署紀錄</p></div>'}${cxPager(f,L.length,'sf')}${sh}`}
 /* ---------- 分析報表 ---------- */
 const RPT=[['home','營運總覽'],['sum','摘要與名單'],['classes','開課狀態'],['cards','課卡使用'],['sales','銷售與獲利'],['detail','銷售明細'],['members','會員分析'],['points','推薦與點數']];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1497,7 +1569,7 @@ const payload={
   ptsset:()=>({on:val('ps-on')==='1',bind:val('ps-bind'),trial:val('ps-trial'),buy:val('ps-buy'),ten:val('ps-ten'),early:val('ps-early'),bday:val('ps-bday'),days:val('ps-days')}),
   ptsrules:()=>({text:$('pt-rules').value}),
   ptitem:v=>({id:v==='new'?'':v,name:val('pi-n-'+v),pts:val('pi-p-'+v),kind:val('pi-k-'+v),plan:val('pi-l-'+v),q:val('pi-q-'+v),days:val('pi-d-'+v),on:$('pi-o-'+v).checked}),ptitemdel:v=>({id:v}),
-  book:v=>kk(v),cancel:v=>kk(v),wait:v=>kk(v),unwait:v=>kk(v),profile:()=>({birth:val('pf-bd'),email:val('pf-em'),sos:val('pf-sos')}),addkin:()=>({n:val('kn')}),delkin:v=>({id:v}),
+  book:v=>kk(v),cancel:v=>kk(v),wait:v=>kk(v),unwait:v=>kk(v),profile:()=>({birth:val('pf-bd'),email:val('pf-em'),sos:val('pf-sos'),idn:val('pf-idn'),addr:val('pf-addr')}),addkin:()=>({n:val('kn')}),delkin:v=>({id:v}),
   teacher:v=>({te:data.teachers[v].te,intro:$('ti-'+v).value,img:timg[v]||''}),teaimg:v=>({te:data.teachers[v].te,intro:$('ti-'+v).value,img:'x'}),mailon:v=>({on:!!v}),
   att:v=>kv(v),ns:v=>kv(v),rm:v=>kv(v),rmk:v=>kv(v),add:v=>({key:v,m:val('add-'+v)}),addweeks:v=>({key:v,m:val('add-'+v),n:val('wk-'+v)}),off:v=>({key:v}),on:v=>({key:v}),
   newclass:()=>Object.assign(cf('f'),{w:val('f-w'),d:val('f-d')}),editclass:v=>Object.assign(cf('x'),{id:v}),delclass:v=>({id:v}),
@@ -1513,7 +1585,7 @@ const payload={
   order:()=>({m:val('c-m'),name:val('c-n'),q:val('c-q'),from:val('c-f'),exp:val('c-e'),amt:val('c-a'),way:val('c-w')}),approve:v=>({id:v}),collect:v=>({id:v.split('|')[0],w:v.split('|')[1]}),void:v=>({id:v}),
   history:v=>({id:v}),plus:v=>({id:v}),minus:v=>({id:v}),ext:v=>({id:v}),transfer:v=>({id:v,to:val('tr-'+v)}),import:()=>({text:$('imp').value}),wipe:()=>({}),
   setteacher:v=>({id:v,name:val('e-tea')}),teast:v=>({st:v.split(':')[0],te:data.teachers[+v.split(':')[1]].te}),teaarc:v=>({te:data.teachers[+v].te}),teaunbind:v=>({te:data.teachers[+v].te}),payruledel:v=>({te:data.teachers[+v.split(':')[0]].te,old:v.slice(v.indexOf(':')+1)}),renew:v=>({id:v}),terms:()=>({text:$('terms').value,days:val('t-days'),title:val('ct-title'),plans:[...document.querySelectorAll('.ct-p:checked')].map(x=>x.value)}),
-  cardamt:v=>({id:v,amt:val('ca-'+v)}),msgclass:v=>({key:v,text:val('mc-'+v)}),todo:()=>({text:val('td-t'),to:val('td-to'),due:val('td-d')}),tododone:v=>({id:v}),tododel:v=>({id:v}),rateon:v=>({on:!!v}),okmember:v=>({id:v}),nomember:v=>({id:v}),approveon:v=>({on:!!v}),rate:v=>({key:v,star:val('st-'+v),text:val('sx-'+v)}),pay:()=>({text:$('pay').value}),sign:v=>({ver:v,name:val('sig')}),unline:v=>({id:v}),testpush:v=>({id:v}),lineconf:()=>({id:val('l-id'),secret:val('l-sec')}),msgconf:()=>({token:val('m-tok')}),remind:v=>({on:!!v}),askcard:v=>({plan:v,tok:((data.renew||{plans:[]}).plans.find(x=>x.id===v)||{}).via||''}),pldel:v=>({id:v}),bookw:v=>Object.assign(kk(v),{weeks:val('rw-'+v)}),needdone:v=>({id:v}),srcopts:()=>({text:$('so').value}),calset:()=>({addr:val('cs-a'),min:val('cs-m')}),remset:()=>({nsN:val('rs-n'),nsD:val('rs-d'),oweD:val('rs-o')}),teanote:v=>({on:!!v}),expiry:v=>({on:!!v}),phonelogin:v=>({on:!!v}),
+  cardamt:v=>({id:v,amt:val('ca-'+v)}),msgclass:v=>({key:v,text:val('mc-'+v)}),todo:()=>({text:val('td-t'),to:val('td-to'),due:val('td-d')}),tododone:v=>({id:v}),tododel:v=>({id:v}),rateon:v=>({on:!!v}),okmember:v=>({id:v}),nomember:v=>({id:v}),approveon:v=>({on:!!v}),rate:v=>({key:v,star:val('st-'+v),text:val('sx-'+v)}),pay:()=>({text:$('pay').value}),sign:v=>({id:v,ver:v,name:val('sig')}),unline:v=>({id:v}),testpush:v=>({id:v}),lineconf:()=>({id:val('l-id'),secret:val('l-sec')}),msgconf:()=>({token:val('m-tok')}),remind:v=>({on:!!v}),askcard:v=>({plan:v,tok:((data.renew||{plans:[]}).plans.find(x=>x.id===v)||{}).via||''}),pldel:v=>({id:v}),bookw:v=>Object.assign(kk(v),{weeks:val('rw-'+v)}),needdone:v=>({id:v}),srcopts:()=>({text:$('so').value}),calset:()=>({addr:val('cs-a'),min:val('cs-m')}),remset:()=>({nsN:val('rs-n'),nsD:val('rs-d'),oweD:val('rs-o')}),teanote:v=>({on:!!v}),expiry:v=>({on:!!v}),phonelogin:v=>({on:!!v}),
   link:()=>({ref:store.get('sy-ref')||'',phone:(bindPh=val('phone')),n:val('j-n'),sos:val('j-s'),src:val('j-src'),srcNote:val('j-srcn'),ln:store.get('sy-lname')||''}),bind:()=>({phone:val('phone'),ln:store.get('sy-lname')||''}),join:()=>({n:val('j-n'),phone:val('j-p'),sos:val('j-s'),ln:store.get('sy-lname')||''})
 };
 document.addEventListener('click',e=>{
@@ -1716,6 +1788,20 @@ if(a==='rpsh'){rp.psh=v?1:0;rp.pq='';return render()}
   const exRead=()=>{if(ex&&$('ex-d')){ex.d=$('ex-d').value;ex.no=$('ex-no').value}};
 if(a==='exgo'){exRead();return call('cardext',{id:ex.id,days:ex.d,note:ex.no})}
 if(a==='pftab'){pfRead();pf.tab=v;return pfRender()}
+if(a==='cxnew'){kx.ed={isNew:1,title:'',text:'',days:'3',mode:'man',plans:[]};return render()}
+if(a==='cxed'){const t=(data.tpls||[]).find(x=>x.title===v);if(!t)return;kx.ed={isNew:0,title:t.title,text:t.text,days:t.days,mode:t.mode,plans:t.plans?t.plans.split('|'):[]};return render()}
+if(a==='cxx'){kx.ed=null;kx.add=null;kx.view=null;return render()}
+if(a==='cxskel'){kxRead();kx.ed.text=CX_SKEL;return render()}
+if(a==='cxtag'){const t=$('cx-text');if(!t)return;const k='【'+v+'】',i=t.selectionStart||t.value.length;t.value=t.value.slice(0,i)+k+t.value.slice(t.selectionEnd||i);t.focus();t.selectionStart=t.selectionEnd=i+k.length;return}
+if(a==='cxsave'){kxRead();const e=kx.ed;if(v==='p'&&armed!=='cxpub'){armed='cxpub';return render()}armed='';return call('ctrsave',{isNew:e.isNew,title:e.title,text:e.text,days:e.days,mode:e.mode,plans:e.plans,draft:v==='d'})}
+if(a==='cxoff'){if(armed!=='cxoff'+v){armed='cxoff'+v;return render()}armed='';return call('ctroff',{title:v})}
+if(a==='cxpg'){kx.pg=+v;return render()}
+if(a==='sfpg'){kx.sf.pg=+v;return render()}
+if(a==='sanew'){kx.add={q:'',m:'',pid:'',c:''};return render()}
+if(a==='sapick'){kx.add.m=v;kx.add.q='';kx.add.pid='';return render()}
+if(a==='sigadd'){const x=kx.add;x.pid=val('sa-p');x.c=$('sa-c').value;if(!x.m){say('請先輸入並點選會員。');return}if(!$('sa-c').value&&!(data.tpls||[]).some(t=>t.pub&&t.title===''&&x.c==='')){}return call('sigadd',{m:x.m,pid:x.pid,title:x.c})}
+if(a==='sigvoid'){const s=(data.sigs||[]).find(x=>x.id===v);if(s&&!s.void&&armed!=='sigvoid'+v){armed='sigvoid'+v;return render()}armed='';return call('sigvoid',{id:v})}
+if(a==='sigview')return call('sigtext',{id:v});
 if(a==='ostab'){st.os=v;st.rqsh=0;return render()}
 if(a==='rqsh'){st.rqsh=v?1:0;return render()}
 if(a==='optsw'){const O=data.opts;O[v]=!O[v];render();return call('optset',{k:v,on:O[v]})}
@@ -1771,7 +1857,7 @@ function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.on
     for(let q=.82;q>.4;q-=.1){const u=c.toDataURL('image/jpeg',q);if(u.length<46000)return ok(u)}}
   no(new Error('照片太大'))};im.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.bimg&&e.target.files&&e.target.files[0]){const k=e.target.dataset.bimg;if(k==='logo')stbRead();else stpRead();shrink(e.target.files[0]).then(u=>{if(k==='logo')stLogo=u;else stQr=u;render();say('圖片已縮小，按「確定儲存」才會存起來。')}).catch(x=>say(x.message));return}
-  if(['lg-st','lg-k','lg-ch','lg-n'].includes(e.target.id)){const k=e.target.id.slice(3);st.lf[k]=k==='n'?+e.target.value:e.target.value;st.lf.pg=1;return render()}if(e.target.id==='cu-n'){rp.un=+e.target.value;rp.up=1;return render()}if(e.target.id==='cs-n'){rp.cn=+e.target.value;rp.cp=1;return render()}if(e.target.id==='sd-n'){rp.dn=+e.target.value;rp.dp=1;return render()}if(e.target.id==='r-pre'){const v=e.target.value;if(v==='cu'){rp.cu=1;return render()}rp.cu=0;[rp.from,rp.to]=range(v);return rptLoad()}
+  if(['sf-c','sf-st'].includes(e.target.id)){kx.sf[e.target.id.slice(3)]=e.target.value;kx.sf.pg=1;return render()}if(e.target.id==='sf-n'||e.target.id==='cx-n'){(e.target.id==='cx-n'?kx:kx.sf).n=+e.target.value;(e.target.id==='cx-n'?kx:kx.sf).pg=1;return render()}if(e.target.id==='sa-p'){kx.add.pid=e.target.value;return}if(e.target.id==='sa-c'){kx.add.c=e.target.value;return}if(e.target.id==='cx-mode'){kxRead();return render()}if(['lg-st','lg-k','lg-ch','lg-n'].includes(e.target.id)){const k=e.target.id.slice(3);st.lf[k]=k==='n'?+e.target.value:e.target.value;st.lf.pg=1;return render()}if(e.target.id==='cu-n'){rp.un=+e.target.value;rp.up=1;return render()}if(e.target.id==='cs-n'){rp.cn=+e.target.value;rp.cp=1;return render()}if(e.target.id==='sd-n'){rp.dn=+e.target.value;rp.dp=1;return render()}if(e.target.id==='r-pre'){const v=e.target.value;if(v==='cu'){rp.cu=1;return render()}rp.cu=0;[rp.from,rp.to]=range(v);return rptLoad()}
   if(e.target.id==='py-st'){py.st=e.target.value;py.pg=0;py.dd='';return render()}if(e.target.id==='py-n'){py.n=+e.target.value;py.pg=0;return render()}
   if(e.target.id==='tq-by'){tq.by=e.target.value;return render()}if(e.target.id==='tr-mo'&&trc){trc.mo=e.target.value;trc.pg=0;return loadRec()}
   if(e.target.id==='cr-cat'||e.target.id==='cr-st'||e.target.id==='cr-by'){cr[e.target.id.slice(3)]=e.target.value;return render()}
@@ -1806,7 +1892,7 @@ if(e.target.id==='pf-own'||e.target.id==='pf-tr'){const t=e.target.parentNode.qu
   const p=data.plans.find(x=>x.id===val('c-p'));
   if(id==='c-p'){$('l-n').style.display=p?'none':'';$('c-n').value=p?p.name:'';if($('c-ql'))$('c-ql').textContent=p&&p.type==='點數'?'點數（點數卡）':p&&p.type==='無限'?'堂數（無限卡不用填）':p&&p.type==='期課'?'堂數（期課，開卡時自動預約每一堂）':'堂數';if(p){$('c-q').value=p.q;$('c-a').value=p.amt;if(p.vfrom&&p.vfrom>expIn(0))$('c-f').value=p.vfrom}}
   if(p)$('c-e').value=planExp(p,val('c-f')||expIn(0))});
-document.addEventListener('input',e=>{if(e.target.id==='rp-pq'){rp.pq=e.target.value;const q=rp.pq.trim().toLowerCase();document.querySelectorAll('.rpq').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)});return}
+document.addEventListener('input',e=>{if(['cx-q','sf-q','sa-q'].includes(e.target.id)){const id=e.target.id,v=e.target.value;if(id==='cx-q'){kx.q=v;kx.pg=1}else if(id==='sf-q'){kx.sf.q=v;kx.sf.pg=1}else{kx.add.q=v;kx.add.m=''}render();const t=$(id);if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length}return}if(e.target.id==='rp-pq'){rp.pq=e.target.value;const q=rp.pq.trim().toLowerCase();document.querySelectorAll('.rpq').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)});return}
   if(e.target.id==='tq-q'){tq.q=e.target.value;const q=tq.q.trim().toLowerCase();document.querySelectorAll('.tcd').forEach(c=>{c.hidden=!!q&&!(tq.by==='nm'?c.dataset.tn.includes(q):c.dataset.tr.split('\n').some(x=>x.includes(q)))});return}
   if(e.target.id==='cc-n')return ccPv();if(e.target.id==='pl-q'){pl.q=e.target.value;const t=pl.q.trim().toLowerCase();let n=0;document.querySelectorAll('.plc').forEach(c=>{c.hidden=!!t&&!c.dataset.n.includes(t);if(!c.hidden)n++});const z=$('pl-none');if(z){z.hidden=!!n||!t;z.textContent=`沒有符合「${pl.q}」的方案。`}return}if(e.target.id==='cr-q'){cr.q=e.target.value;const t=cr.q.trim().toLowerCase();let n=0;document.querySelectorAll('.crc').forEach(c=>{c.hidden=!!t&&!(cr.by==='card'?c.dataset.c:c.dataset.n).includes(t);if(!c.hidden)n++});const k=$('cr-n');if(k)k.textContent=`共 ${n} 門${cr.st==='off'?'封存的':''}課`;return}if(e.target.dataset.bk==='q'){bk.q=e.target.value;bk.n=200;clearTimeout(window.__bkT);window.__bkT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=document.querySelector('[data-bk=q]');if(i){i.focus();i.setSelectionRange(pos,pos)}},350);return}if(e.target.id==='as-q'){const t=e.target.value.toLowerCase().trim();document.querySelectorAll('.mi').forEach(o=>{o.hidden=!!t&&!o.dataset.k.includes(t)});return}if(e.target.id==='q'){q=e.target.value.toLowerCase();mpg=1;const st=e.target.selectionStart;render();const e2=$('q');if(e2){e2.focus();try{e2.setSelectionRange(st,st)}catch(x){}}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sb-it'){e.preventDefault();return stItAdd()}if(e.key==='Enter'&&e.target.id==='py-q'){e.preventDefault();py.q=e.target.value;py.pg=0;return render()}
