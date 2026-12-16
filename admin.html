@@ -197,7 +197,7 @@ function got0(res,action){
     if(action==='newslot'&&/^已新增/.test(res.msg||'')){ssh='';nf=null}
     if(action==='course'&&/^已/.test(res.msg||'')){crsh='';ce=null}
     if((action==='catsave'||action==='coursesort')&&/^已/.test(res.msg||''))crsh='';
-    if((action==='plan'||action==='plansort')&&/^已/.test(res.msg||'')){plsh='';pf=null}
+    if((action==='plan'||action==='plansort'||action==='cardext')&&/^已/.test(res.msg||'')){plsh='';pf=null}
     if(action==='askcard'&&/^已送出/.test(res.msg||'')){store.set('sy-buy',null);buyHi=''}
     if((action==='coursest'||action==='coursedel')&&/^已/.test(res.msg||''))cr.sel=[];
     if((action==='slotcopy'&&/^已複製/.test(res.msg||''))||(action==='slotdel'&&/^已刪除/.test(res.msg||''))){ssh='';sk=''}
@@ -353,7 +353,7 @@ function teacherAdmin(){
 }
 const MENU=[['home','營運總覽'],['att','出席管理'],['book','會員預約紀錄'],['sched','課表行事曆'],['course','課程管理'],['plan','課卡方案'],['mem','會員管理'],['tea','師資團隊'],['pay','付款審核'],['rpt','分析與報表'],['-','系統設定'],['set','系統設定'],['ctr','契約管理'],['perm','權限管理']];
 const RSUB=[['sales','銷售分析'],['members','會員統計分析'],['detail','銷售明細報表'],['classes','開課狀態報表'],['cards','課卡使用報表'],['sum','摘要與名單'],['points','推薦與點數']];
-let rptOpen=false,cls='',sheet='',smore='',bk={mo:'',st:'',q:'',n:200},wkS='',teF='',ssh='',sdd='',clsFrom='',afOn=false,ash=false,af={rg:'',from:'',to:'',st:[],nm:'',te:'',q:''},afd=null,nf=null,sk='',wkSc='',wkScL=0,cr={cat:'',st:'',by:'nm',q:'',more:'',sel:[]},crsh='',ce=null,cd=[],so={order:[],cat:''},pl={ty:'',q:'',st:'show'},plsh='',pf=null,cph=null,cphv='';
+let rptOpen=false,cls='',sheet='',smore='',bk={mo:'',st:'',q:'',n:200},wkS='',teF='',ssh='',sdd='',clsFrom='',afOn=false,ash=false,af={rg:'',from:'',to:'',st:[],nm:'',te:'',q:''},afd=null,nf=null,sk='',wkSc='',wkScL=0,cr={cat:'',st:'',by:'nm',q:'',more:'',sel:[]},crsh='',ce=null,cd=[],so={order:[],cat:''},pl={ty:'',q:'',st:'show'},plsh='',pf=null,ex=null,cph=null,cphv='';
 const admOff=()=>{document.body.classList.remove('adm','menu');['burger','bell'].forEach(i=>{$(i).hidden=true})};
 const pageName=()=>tab==='note'?'通知與待辦':tab==='rpt'?(RSUB.find(x=>x[0]===rp.kind)||['','分析與報表'])[1]:(MENU.find(x=>x[0]===tab)||['',''])[1];
 const classForm=(x,pre)=>`<label>時間<input id="${pre}-t" type="time" value="${esc(x.t||'19:30')}"></label><label>課名<input id="${pre}-n" value="${esc(x.nm||'')}"></label><label>老師<input id="${pre}-te" value="${esc(x.te||'')}"></label>
@@ -725,6 +725,14 @@ plan:()=>{const P=data.plans,stOf=p=>p.off?'off':p.hide?'hide':'show',sl=d=>Stri
     <div class="tmbox">${L.length?L.map(k=>`<div class="tmli"><span>${esc(tmTx(tmInfo(k)))}</span><button class="x" data-a="pfrm" data-v="${esc(k)}" aria-label="移除 ${esc(tmTx(tmInfo(k)))}">✕</button></div>`).join(''):'<div class="tmemp"><div class="tmic">📋</div>尚未挑選任何期課課程</div>'}</div>
     <p class="sub">學員買這期、你確認收款開卡時，系統會自動幫她預約上面每一堂（已經過的跳過）。</p>`;
     return sh4(x?'編輯期課方案':'新增期課方案',tabs+(f.tab==='c'?pick:set)+`<div class="two">${btn('plsh','','取消','g')}${btn('pfgo','','儲存','grn')}</div>`)};
+  const exSheet=()=>{const L=P.filter(x=>ptk(x)===ex.ty),x=L.find(v=>v.id===ex.id);
+    return sh4('課卡延展',`<label>方案類型<select id="ex-ty">${opts([['點數','點數方案'],['堂數','堂數方案'],['無限','無限方案'],['體驗','體驗方案'],['期課','期課方案']],ex.ty)}</select></label>
+    <label>課卡類型<select id="ex-id">${opts([['','請選擇課卡']].concat(L.map(v=>[v.id,v.name+(v.off?'（已封存）':'')])),ex.id)}</select></label>
+    ${x?`<p class="sub">「${esc(x.name)}」目前有 <b class="okc">${x.act||0}</b> 張使用中的課卡會延展（已過期、用完的、點數兌換來的、沒有期限的不動）。</p>`:''}
+    <label>延展天數<input id="ex-d" type="number" min="1" inputmode="numeric" value="${esc(ex.d)}" placeholder="例：14"></label>
+    <label>備註<textarea id="ex-no" rows="4" placeholder="例：農曆年休館兩週，課卡全部延長 14 天（會寫進課卡紀錄，也會通知學員）">${esc(ex.no)}</textarea></label>
+    <p class="sub">儲存後，這個方案每一張使用中的課卡期限都往後延，學員會收到通知。</p>
+    <div class="two">${btn('plsh','','取消','g')}${btn('exgo','','儲存','grn')}</div>`)};
   const pkSheet=()=>{const k=pf.pk,T=data.tmc||[],co=nm=>(data.courses||[]).find(c=>c.nm===nm)||{},cats=[...new Set(T.map(x=>co(x.nm).cat).filter(Boolean))];
     const nms=[...new Set(T.filter(x=>!k.cat||co(x.nm).cat===k.cat).map(x=>x.nm))],S=k.nm?T.filter(x=>x.nm===k.nm):[];
     const body=`<select id="pk-cat" aria-label="課程分類">${opts([['','全部分類']].concat(cats.map(c=>[c,c])),k.cat)}</select>
@@ -761,12 +769,12 @@ plan:()=>{const P=data.plans,stOf=p=>p.off?'off':p.hide?'hide':'show',sl=d=>Stri
     <div class="sotb">${[['show','顯示課卡'],['hide','隱藏課卡']].map(([k,t])=>`<button data-a="sotab" data-v="${k}" aria-pressed="${so.tab===k}">${t}</button>`).join('')}</div>
     <div class="sot"><div class="sorow sorow2 soh"><span></span><span>類型</span><span>課卡名稱</span></div><div id="solist">${vis.map(id=>{const x=P.find(v=>v.id===id),e=0;return`<div class="sorow sorow2" data-nm="${esc(id)}"><span class="drg" aria-label="拖曳 ${esc(x.name)} 調整順序" title="按住拖曳">≡</span><span><i class="ttag ${ptc(x)}">${ptn(x)}</i></span><span>${esc(x.name)}</span><span class="son" hidden></span></div>`}).join('')||'<p class="sub" style="padding:12px 4px">這裡沒有方案。</p>'}</div></div>
     <p class="sub">學員「我要續卡」和後台「登記付款」的方案選單都會照這個順序（顯示的排在隱藏的前面）。</p><div class="two">${btn('plsh','','取消','g')}${btn('plsogo','','儲存','grn')}</div>`)};
-  return`<div class="wkbar"><div class="actw">${btn('sdd',sdd==='pa'?'':'pa','動作 ▾','g')}${sdd==='pa'?`<div class="dd l">${btn('plsh','so','≡ 拖曳排序','g')}</div>`:''}</div>${btn('plsh','tm:new','＋ 新增期課','blu')}${btn('plsh','ed:new','＋ 新增方案','grn')}</div>
+  return`<div class="wkbar"><div class="actw">${btn('sdd',sdd==='pa'?'':'pa','動作 ▾','g')}${sdd==='pa'?`<div class="dd l">${btn('plsh','so','≡ 拖曳排序','g')}${btn('plsh','ex','📅 課卡延展','g')}</div>`:''}</div>${btn('plsh','tm:new','＋ 新增期課','blu')}${btn('plsh','ed:new','＋ 新增方案','grn')}</div>
   <div class="card"><div class="plq"><select id="pl-ty" aria-label="方案類型">${opts([['','全部方案']].concat(PTY.map(x=>[x[0],x[1]])),pl.ty)}</select><input id="pl-q" value="${esc(pl.q)}" placeholder="輸入關鍵字" aria-label="關鍵字"></div>
   <div class="pls">${[['show','顯示'],['hide','隱藏'],['off','封存']].map(([k,t])=>`<button data-a="plst" data-v="${k}" aria-pressed="${pl.st===k}">${t} ${cnt(k)}</button>`).join('')}</div>
   <p class="sub">${pl.st==='show'?'學員在「我要續卡」看得到、可以送出購買的方案。':pl.st==='hide'?'學員看不到（不常賣的）；後台登記付款還是可以選，開了分享網址的人也能買。':'不再賣的方案，誰都不能買，後台選單也不列；過去的銷售紀錄都還在。'}</p></div>
   ${L.map(p=>card(p).replace('<div class="card plc"',`<div class="card plc"${qq&&!String(p.name).toLowerCase().includes(qq)?' hidden':''}`)).join('')||`<div class="card"><p class="sub">${qq?'':'這裡沒有方案。'}</p></div>`}<p class="sub" id="pl-none" ${!qq||L.some(p=>String(p.name).toLowerCase().includes(qq))?'hidden':''}>沒有符合「${esc(pl.q)}」的方案。</p>
-  ${plsh.startsWith('ed')&&pf?edSheet():plsh.startsWith('sh:')?shSheet():plsh==='so'?soSheet():''}`},
+  ${plsh==='ex'&&ex?exSheet():plsh.startsWith('ed')&&pf?edSheet():plsh.startsWith('sh:')?shSheet():plsh==='so'?soSheet():''}`},
 tea:()=>`${teacherAdmin()}
   <div class="card"><h3>老師薪資（每堂）</h3><p class="sub">一行一條。左邊寫誰：預設、老師名字、老師名字/課名關鍵字（越明確的優先）。右邊寫怎麼算：<br>600 ＝每堂固定 600<br>每人150 ＝依實際上課人數，每人 150<br>600+每人50超過5人 ＝底薪 600，第 6 人起每人加 50<br>用在「銷售與獲利」報表和薪資明細下載。只有後台看得到。</p><textarea id="pay" aria-label="老師薪資設定">${esc(data.pay2)}</textarea><div class="acts">${btn('pay','','儲存薪資設定')}</div></div>
   <div class="card"><h3>老師登入後看得到的學員資料</h3><p class="sub">老師用自己的 LINE 登入，只看得到自己的課和名單。下面勾的資料才會出現在名單上。</p>
@@ -1133,11 +1141,13 @@ document.addEventListener('click',e=>{
   if(a==='paycsv')return paycsv();
   if(a==='bedit'){bedit=bedit===v?'':v;return render()}
   if(a==='pedit'){pedit=v;return render()}
-  if(a==='plsh'){sdd='';armed='';if(v==='tm:new'){plsh='ed:new';pf=Object.assign(PF0(''),{type:'期課'});return render()}plsh=v;pf=v.startsWith('ed:')?PF0(v.slice(3)):null;if(v==='so')so={order:data.plans.filter(x=>!x.off).map(x=>x.id),cat:'',tab:'show',ty:''};return render()}
+  if(a==='plsh'){sdd='';armed='';if(v==='ex')ex={ty:'點數',id:'',d:'',no:''};if(v==='tm:new'){plsh='ed:new';pf=Object.assign(PF0(''),{type:'期課'});return render()}plsh=v;pf=v.startsWith('ed:')?PF0(v.slice(3)):null;if(v==='so')so={order:data.plans.filter(x=>!x.off).map(x=>x.id),cat:'',tab:'show',ty:''};return render()}
   if(a==='sotab'){so.tab=v;return render()}
   if(a==='plst'){pl.st=v;armed='';return render()}
   if(a==='plst2'){const i=v.lastIndexOf(':');return call('planst',{id:v.slice(0,i),st:v.slice(i+1)})}
-  if(a==='pftab'){pfRead();pf.tab=v;return pfRender()}
+  const exRead=()=>{if(ex&&$('ex-d')){ex.d=$('ex-d').value;ex.no=$('ex-no').value}};
+if(a==='exgo'){exRead();return call('cardext',{id:ex.id,days:ex.d,note:ex.no})}
+if(a==='pftab'){pfRead();pf.tab=v;return pfRender()}
 if(a==='pfpk'){pfRead();pf.pk={cat:'',nm:'',sel:pf.cls.slice()};return render()}
 if(a==='pkx'){pf.pk=null;return render()}
 if(a==='pkok'){pf.cls=pf.pk.sel.slice().sort();pf.pk=null;pf.tab='c';return render()}
@@ -1161,7 +1171,8 @@ document.addEventListener('change',e=>{if(e.target.id==='cr-cat'||e.target.id===
   if(e.target.id==='ce-col'){ceRead();ce.color=e.target.value;ce.cdd=false;return ceRender()}
   if(e.target.id==='so-cat'){so.cat=e.target.value;return render()}
   if(e.target.id==='pf-ty'||e.target.name==='pf-vm'){pfRead();pf.vm=document.querySelector('input[name=pf-vm]:checked').value;if(pf.type==='無限'&&pf.vm==='n')pf.vm='d';return pfRender()}
-  if(e.target.id==='pk-cat'&&pf&&pf.pk){pf.pk.cat=e.target.value;pf.pk.nm='';return render()}
+  if((e.target.id==='ex-ty'||e.target.id==='ex-id')&&ex){ex.d=$('ex-d').value;ex.no=$('ex-no').value;if(e.target.id==='ex-ty'){ex.ty=e.target.value;ex.id=''}else ex.id=e.target.value;return render()}
+if(e.target.id==='pk-cat'&&pf&&pf.pk){pf.pk.cat=e.target.value;pf.pk.nm='';return render()}
 if(e.target.id==='pk-nm'&&pf&&pf.pk){pf.pk.nm=e.target.value;return render()}
 if(e.target.name==='pk-k'&&pf&&pf.pk){const k=e.target.value;pf.pk.sel=pf.pk.sel.filter(x=>x!==k);if(e.target.checked)pf.pk.sel.push(k);const b=document.querySelector('[data-a=pkok]');if(b)b.textContent=`確定（已勾 ${pf.pk.sel.length} 堂）`;return}
 if(e.target.id==='pf-own'||e.target.id==='pf-tr'){const t=e.target.parentNode.querySelector('.tgt');if(t)t.textContent=e.target.checked?'是':'否';return}
