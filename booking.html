@@ -96,7 +96,9 @@ body.adm.menu #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,
 .wkbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.dd.l{left:0;right:auto;min-width:230px}.b.grn{background:#4caf50;border-color:#4caf50}
 .wkh{font-size:24px;margin:2px 0 12px}.wksel{display:flex;align-items:center;gap:8px;border:1px solid #cfd3da;border-radius:10px;padding:2px 12px;margin-bottom:12px;color:#8a7f99}.wksel select{flex:1;border:0;min-height:42px;background:none;color:var(--ink)}
 .wknav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.wkpick{position:relative}.wkpick .b{padding:0 12px;display:inline-flex;align-items:center}.wkpick input{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
-@media(min-width:900px){body.adm.wide main{max-width:1400px}}.fbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}.fdh{font-size:17px;margin:16px 0 8px}.fsum .sub{margin-top:4px}.afs .fl{display:block;margin:14px 0 8px}.afs .chips .b{min-height:42px}.afs .sub{margin:0 0 6px}.wkcard0{min-width:0;max-width:100%;overflow:hidden}.wkg{position:relative;width:100%;display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+@media(min-width:900px){body.adm.wide main{max-width:1400px}}.ddhr{border:0;border-top:1px solid var(--line);margin:4px 0}.btd{display:flex;flex-wrap:wrap;gap:4px 16px}.btd .ck{margin:4px 0!important}.btw{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.tg{position:relative;display:inline-block;margin:0!important}.tg input{position:absolute;opacity:0;width:1px;height:1px}.tg span{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid #4caf50;color:#2e7d32;background:#fff;font-weight:700;font-size:15px;cursor:pointer}.tg input:checked+span{background:#4caf50;color:#fff}.tg input:focus-visible+span{outline:2px solid var(--plum)}.tg.wide span{display:block;text-align:center}
+.btn-n{font-weight:700;margin:12px 0 0}.fbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}.fdh{font-size:17px;margin:16px 0 8px}.fsum .sub{margin-top:4px}.afs .fl{display:block;margin:14px 0 8px}.afs .chips .b{min-height:42px}.afs .sub{margin:0 0 6px}.wkcard0{min-width:0;max-width:100%;overflow:hidden}.wkg{position:relative;width:100%;display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
 .wkc{display:flex;flex-direction:column;gap:10px;min-width:0;scroll-snap-align:start}
 .wkd{background:#eef1f6;border-radius:8px;text-align:center;padding:12px 4px;font-weight:700;font-size:16px;line-height:1.6;color:#333}.wkd.today{background:#e85d4f;color:#fff}.wkd.out{opacity:.45}
 .wkcard{position:relative;background:#eceef2;border:1px solid #d9dce2;border-radius:8px}.wkcard.off{opacity:.55}
@@ -364,6 +366,11 @@ const afSheet=()=>{const f=afd,L=data.days,lo=L[0].date,hi=L[L.length-1].date,[a
   <label>老師<select id="af-te"><option value="">全部老師</option>${opts(tea.map(t=>[t,t]),f.te)}</select></label>
   <label>會員<input id="af-q" value="${esc(f.q)}" placeholder="輸入會員姓名或暱稱，列出他有預約的課程" autocomplete="off"></label>
   <div class="two">${btn('afreset','','重設','g')}${btn('afgo','','套用篩選','grn')}</div></div>`};
+const btSel=()=>({days:[...document.querySelectorAll('.bt-d:checked')].map(x=>+x.value),types:[...document.querySelectorAll('.bt-t:checked')].map(x=>x.value)});
+const btCount=()=>{const e=$('bt-n');if(!e)return;const s=btSel(),cp=ssh==='bcopy';let n=0,b=0;
+  for(let i=0;i<7;i++){const d=data.days.find(z=>z.date===addD(wkS,i));if(!d||!s.days.includes(d.w))continue;
+    d.classes.forEach(c=>{if(!s.types.includes(c.cap===1?'o':'g')||(!cp&&c.past)||(ssh==='bopen'&&c.st!=='close')||(ssh==='bclose'&&c.st==='close'))return;n++;b+=c.r.length})}
+  e.textContent=`這週符合的課：${n} 堂`+(ssh==='bdel'&&b?`，其中 ${b} 人次已預約（會取消並退堂）`:'')+(ssh==='bopen'||ssh==='bclose'?'（只算需要改的）':'')};
 const afRender=()=>{const s=document.querySelector('.sheet'),y=s?s.scrollTop:0;render();const t=document.querySelector('.sheet');if(t)t.scrollTop=y};
 const stTag=c=>(c.sub?'<span class="tag">代課</span>':'')+(c.st==='nc'?'<span class="tag">預約後不可取消</span>':c.st==='close'?'<span class="tag">關閉預約</span>':'')+(c.adj?'<span class="tag">這堂有單獨調整</span>':'');
 const endT=t=>{const m=+(data.cal&&data.cal.min)||0;if(!m||!/^\d\d:\d\d$/.test(t))return'';const x=+t.slice(0,2)*60+ +t.slice(3)+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
@@ -437,14 +444,23 @@ sched:()=>{const L=data.days,t0=L.find(d=>d.o===0).date;if(!wkS)wkS=monOf(t0);
   const col=x=>{const d=L.find(z=>z.date===x),dt=new Date(x+'T00:00:00'),cs=d?d.classes.filter(c=>!teF||teOf(c).includes(teF)):[];
     return`<div class="wkc"><div class="wkd${x===t0?' today':''}${d?'':' out'}">${dt.getMonth()+1}月${dt.getDate()}日<br>週${WD[dt.getDay()]}</div>${d?cs.map(c=>card(d,c)).join(''):'<p class="wkempty">超出可查看的範圍</p>'}</div>`};
   const sh2=(t,body)=>`<div class="shbg" data-a="ssh" data-v=""></div><div class="sheet" role="dialog" aria-label="${t}"><div class="row"><h3>${t}</h3><button class="x" data-a="ssh" data-v="" aria-label="關閉">✕</button></div>${body}</div>`;
+  const wl=s=>s+'~'+addD(s,6),bt=(k,t,ttl,ok,extra)=>sh2(ttl,`<p class="sub">處理的是畫面上這一週：<b>${wkS.replace(/-/g,'/')}～${addD(wkS,6).replace(/-/g,'/')}</b>。${k==='bcopy'?'':'已經開始或上完的課不會動。'}</p>
+      <b class="fl">${t}</b><div class="btd">${[1,2,3,4,5,6,0].map(w=>`<label class="ck"><input type="checkbox" class="bt-d" value="${w}" checked> 週${WD[w]}</label>`).join('')}</div>
+      <b class="fl">${ttl.replace(/整週課程|預約課程/,'')}的課程類型</b><div class="chips">${[['g','團體課程'],['o','一對一課程']].map(([v,n])=>`<label class="tg"><input type="checkbox" class="bt-t" value="${v}" checked><span>${n}</span></label>`).join('')}</div><p class="sub">一對一課程＝名額 1 人的課（課表上標「私」）。點一下可以取消選取。</p>
+      ${extra||''}<p class="btn-n" id="bt-n"></p><div class="two">${btn('ssh','','取消','g')}${btn('btgo',k,ok,k==='bdel'?'no':'grn')}</div>`);
   const sheets={
+    bopen:()=>bt('bopen','選擇要開放預約的天數','開放預約課程','確定修改'),
+    bclose:()=>bt('bclose','選擇要關閉預約的課程','關閉預約課程','確定修改'),
+    bdel:()=>bt('bdel','選擇要刪除的課程','刪除整週課程','確定刪除',`<div class="cwarn">⚠ 有人預約的課，刪除時會自動取消預約、退回堂數，有綁 LINE 的學員會收到通知。每週固定課只刪這一週那一天，下週照常。</div>`),
+    bcopy:()=>bt('bcopy','選擇要複製的天數','複製整週課程','確定複製',`<b class="fl">複製到以下日期（可複選）</b><div class="btw">${[1,2,3,4,5].map(i=>{const s=addD(wkS,7*i);return`<label class="tg wide"><input type="checkbox" class="bt-w" value="${s}"><span>${wl(s)}</span></label>`}).join('')}</div>
+      <label>預約狀態<select id="bt-s">${opts([['orig','依原始課程狀態'],['close','關閉預約'],['open','開放預約']],'orig')}</select></label><p class="sub">每週固定課本來就會每週自動排，那週已經有同時間、同課名的課就不會重複新增。</p>`),
     newW:()=>sh2('新增每週固定課程',`<div class="form"><label>星期<select id="f-w">${opts([1,2,3,4,5,6,0].map(w=>[String(w),'週'+WD[w]]))}</select></label>${classForm({},'f')}</div><p class="sub">新增後每週自動排課。名額填 1 會當成一對一／私人課，課表上標「私」。</p><div class="two">${btn('ssh','','取消','g')}${btn('newclass','','新增課程')}</div>`),
     newD:()=>sh2('新增單次課程',`<div class="form"><label>日期<input id="f-d" type="date" min="${t0}" value="${t0}"></label>${classForm({},'f')}</div><p class="sub">只開這一天，不會每週重複（工作坊、一對一、補課）。一對一請名額填 1，再到課程頁「＋ 新增預約」幫學員約。</p><div class="two">${btn('ssh','','取消','g')}${btn('newclass','','新增課程')}</div>`),
     tpl:()=>sh2('每週固定課表',`<p class="sub">這裡改的是「每週固定」的設定，之後每週都會跟著變。只想改某一天的那一堂，請在課表上點那堂課 → 動作 → 編輯課程。</p>
       ${[1,2,3,4,5,6,0].map(w=>{const l=data.tpl.filter(x=>!x.d&&x.w===w).sort((a,b)=>a.t.localeCompare(b.t));return l.length?`<h3>週${WD[w]}</h3>${l.map(tplRow).join('')}`:''}).join('')||'<p>還沒有每週固定課程。</p>'}
       ${(o=>o.length?`<h3>單次課</h3>${o.map(tplRow).join('')}`:'')(data.tpl.filter(x=>x.d).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)))}<div class="acts">${btn('ssh','','關閉','g')}</div>`)
   };
-  return`<div class="wkbar"><div class="actw">${btn('sdd',sdd==='bat'?'':'bat','批次處理 ▾','g')}${sdd==='bat'?`<div class="dd l">${btn('ssh','tpl','每週固定課表（修改／刪除）','g')}${btn('schedcsv','','下載課表（Excel）','g')}</div>`:''}</div>
+  return`<div class="wkbar"><div class="actw">${btn('sdd',sdd==='bat'?'':'bat','批次處理 ▾','g')}${sdd==='bat'?`<div class="dd l">${btn('ssh','bcopy','複製整週課程','g')}${btn('ssh','bdel','刪除整週課程','g')}${btn('ssh','bopen','開放預約','g')}${btn('ssh','bclose','關閉預約','g')}<hr class="ddhr">${btn('ssh','tpl','每週固定課表（修改／刪除）','g')}${btn('schedcsv','','下載課表（Excel）','g')}</div>`:''}</div>
     <div class="actw">${btn('sdd',sdd==='new'?'':'new','＋ 新增課程 ▾','grn')}${sdd==='new'?`<div class="dd l">${btn('ssh','newW','每週固定課程','g')}${btn('ssh','newD','單次課程（只開一天）','g')}</div>`:''}</div></div>
   <div class="card wkcard0"><h2 class="wkh">${mid.getFullYear()}年${mid.getMonth()+1}月</h2>
   <label class="wksel">${IC_P}<select id="sf-te" aria-label="篩選老師"><option value="">所有老師</option>${opts(tea.map(t=>[t,t]),teF)}</select></label>
@@ -739,6 +755,7 @@ function render(){
   if(data&&data.preview){admOff();$('hint').textContent='老師畫面預覽';$('nav').innerHTML='<button data-a="refresh">回到管理後台</button>';$('app').innerHTML=teacherCards(data);return}
   $('app').innerHTML=!data?login():MODE==='admin'?admin():student();
   document.querySelectorAll('.scroll.end').forEach(e=>e.scrollLeft=e.scrollWidth);
+  if(data&&$('bt-n'))btCount();
   {const t=document.querySelector('.wkd.today')||document.querySelector('.wkd:not(.out)');if(t)t.closest('.wkg').scrollLeft=t.parentElement.offsetLeft-8}
   const on=document.querySelector('nav [aria-pressed=true]');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
@@ -781,6 +798,11 @@ document.addEventListener('click',e=>{
   if(a==='ssh'){ssh=v;sdd='';edit=null;armed='';return render()}
   if(a==='spick'){const i=$('sf-d');try{i.showPicker()}catch(x){i.focus();i.click()}return}
   if(a==='newclass')ssh='';
+  if(a==='btgo'){const s=btSel(),p=Object.assign({from:wkS},s);
+    if(!s.days.length)return say('請至少勾選一天。');if(!s.types.length)return say('請至少選一種課程類型（團體課程／一對一課程）。');
+    if(v==='bcopy'){p.to=[...document.querySelectorAll('.bt-w:checked')].map(x=>x.value);if(!p.to.length)return say('請選要複製到哪幾週。');p.st=val('bt-s');ssh='';return call('wkcopy',p)}
+    if(v==='bdel'&&b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='再按一次：確定刪除';say('刪除後，有人預約的課會取消並退堂。確定請再按一次。');return}
+    ssh='';return v==='bdel'?call('wkdel',p):call('wkst',Object.assign(p,{st:v==='bclose'?'close':''}))}
   if(a==='afopen'){afd=JSON.parse(JSON.stringify(af));ash=true;return render()}
   if(a==='afx'){ash=false;return render()}
   if(a==='afrg'){afRead();afd.rg=afd.rg===v?'':v;return afRender()}
@@ -858,7 +880,7 @@ function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.on
   for(const side of [360,280,220]){const k=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     for(let q=.82;q>.4;q-=.1){const u=c.toDataURL('image/jpeg',q);if(u.length<46000)return ok(u)}}
   no(new Error('照片太大'))};im.src=r.result};r.readAsDataURL(file)})}
-document.addEventListener('change',e=>{if(e.target.id==='sf-te'){teF=e.target.value;return render()}if(e.target.id==='sf-d'){if(e.target.value){wkS=monOf(e.target.value);render()}return}const bkf=e.target.dataset.bk;if(bkf==='mo'){bk.mo=e.target.value;return bkLoad()}if(bkf==='st'){bk.st=e.target.value;bk.n=200;return render()}if(e.target.id==='dp'){const f=data&&data.days.find(z=>z.date===e.target.value);if(f){sel=f.o;armed='';cls='';sheet='';render()}else if(e.target.value)say('這一天超出可以查看的範圍。');return}if(e.target.id==='pt-ag')ptAg=e.target.checked;if(e.target.dataset.ti!=null&&e.target.files&&e.target.files[0]){const i=e.target.dataset.ti;shrink(e.target.files[0]).then(u=>{const keep=$('ti-'+i).value;timg[i]=u;render();$('ti-'+i).value=keep;say('照片已縮小，按「儲存」才會存起來。')}).catch(x=>say(x.message));return}
+document.addEventListener('change',e=>{if(e.target.classList.contains('bt-d')||e.target.classList.contains('bt-t'))return btCount();if(e.target.id==='sf-te'){teF=e.target.value;return render()}if(e.target.id==='sf-d'){if(e.target.value){wkS=monOf(e.target.value);render()}return}const bkf=e.target.dataset.bk;if(bkf==='mo'){bk.mo=e.target.value;return bkLoad()}if(bkf==='st'){bk.st=e.target.value;bk.n=200;return render()}if(e.target.id==='dp'){const f=data&&data.days.find(z=>z.date===e.target.value);if(f){sel=f.o;armed='';cls='';sheet='';render()}else if(e.target.value)say('這一天超出可以查看的範圍。');return}if(e.target.id==='pt-ag')ptAg=e.target.checked;if(e.target.dataset.ti!=null&&e.target.files&&e.target.files[0]){const i=e.target.dataset.ti;shrink(e.target.files[0]).then(u=>{const keep=$('ti-'+i).value;timg[i]=u;render();$('ti-'+i).value=keep;say('照片已縮小，按「儲存」才會存起來。')}).catch(x=>say(x.message));return}
   if(e.target.id==='j-src'){const v=e.target.value,l=$('j-srcl');l.style.display=v==='朋友介紹'||v==='其他'?'':'none';l.firstChild.nodeValue=v==='朋友介紹'?'介紹人的名字（選填）':'請簡單說明（選填）';return}
   const f=e.target.dataset.f;if(f){rp[f]=e.target.value;rp.n=100;return render()}
   const id=e.target.id;if(id!=='c-p'&&id!=='c-f')return;
