@@ -135,6 +135,14 @@ body.adm.menu #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,
 .stur{display:flex;gap:8px;align-items:center}.stur input{flex:1;min-width:0}.stcol{display:flex;flex-wrap:wrap;gap:10px}.stsw{width:46px;height:46px;border:1px solid #ddd;border-radius:4px;background:#fff;padding:6px;margin:0}.stsw::after{content:'';display:block;width:100%;height:100%;background:var(--c)}.stsw[aria-pressed=true]{border:2px solid #222}.stx{border:0;background:none;padding:0 2px;margin:0;color:var(--mut);cursor:pointer}
 .stcx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.stc .stcx input{width:72px!important;flex:0 0 72px;min-width:0;margin:0}.stc .stcx select{width:auto!important;flex:0 0 auto;margin:0}.stc .stcx>span{flex:0 0 auto}.stlb{flex:1 0 100%;font-size:14px;color:var(--mut)}.stas{padding:8px 0;border-bottom:1px solid var(--line)}.stas3{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;margin:4px 0}.stas3>*{min-width:0;width:100%}.ston{width:100%}
 .stpi{padding:16px 0;border-bottom:1px solid var(--line)}.stpi:last-child{border:0}.stpi h3{margin:0 0 4px}.stst{text-align:center;margin:10px 0 6px;font-weight:600}.stst.on{color:var(--ok)}.stst.off{color:var(--bad)}.stst.na{color:var(--mut)}.stpi>.b{display:block;margin:0 auto}.stbk{font-size:14px;line-height:1.7}.stgo{justify-content:center;margin-top:16px}
+.sheet .stcx{display:flex;align-items:center;gap:8px}.sheet .stcx input{width:90px!important;flex:0 0 90px}
+.ntbx{border:1px solid #efb9b4;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.75}.ntlk{text-align:right;margin:8px 0 0}.stc .lk{background:none;border:0;color:var(--ok);font-weight:600;padding:6px 0;margin:0;cursor:pointer;box-shadow:none}
+.ntr{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.ntic{font-size:22px;width:30px;flex:none;text-align:center;padding-top:2px}.ntb{flex:1;min-width:0}.ntt{font-size:17px}
+.ntch{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.stc .ntc{border:0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:0;box-shadow:none}.stc .ntc1{background:#e8e6fb;color:#4b44b5}.stc .ntc2{background:#ddf5e6;color:#2f7a52}.stc .ntc3{background:#dcf0f7;color:#2b7a96}
+.ntsr{display:flex;align-items:center;gap:12px;margin:6px 0}.ntl{min-width:120px;font-size:14px;color:var(--mut)}
+.ntsw{position:relative;width:52px;height:28px;border-radius:14px;border:0;background:#ccc;padding:0;margin:0;flex:none;cursor:pointer;box-shadow:none}.ntsw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.ntsw[aria-checked=true]{background:#4caf50}.ntsw[aria-checked=true]::after{left:27px}.ntsw:disabled{opacity:.45;cursor:default}
+.ntth{display:flex;justify-content:space-between;background:#f1f1f4;padding:10px 12px;font-weight:600;font-size:14px;margin-top:14px}.ntr2{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lgbt{display:flex;gap:8px;margin:10px 0}.lgr{border-bottom:1px solid var(--line);padding:10px 0}.lgst{font-size:13px;font-weight:600}.lgok{color:var(--ok)}.lgbad{color:var(--bad)}.lgtx{font-size:14px;white-space:pre-line;margin-top:4px}.lgpg{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:12px}.ntpv{white-space:pre-line;background:#f6f6f6;border-radius:10px;padding:12px;font-size:14px;line-height:1.7}
 .blogo{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-right:8px}.pyqr{width:220px;max-width:100%;margin:8px 0;border:1px solid var(--line);border-radius:8px}
 .shbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:18px 18px 0 0;padding:16px 18px 24px;max-height:85vh;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
 @media(min-width:900px){.sheet{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:10vh;border-radius:18px}}
@@ -209,10 +217,11 @@ function got0(res,action){
         dl([['老師',r=>r.te],['開課堂數',r=>r.n],['上課人次',r=>r.came],['薪資合計',r=>r.pay]],L,`老師薪資總表_${x.y}-${x.m}`)}
       if(!P.length)say(`${x.y} 年 ${+x.m} 月沒有開成的課，下載的檔案是空的。`);return render()}
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
+    if(res.ntlog){st.lgRows=res.ntlog;say('');return render()}
     if(res.bimg){bimg=res.bimg;bimgReq=0;if(MODE!=='admin')try{store.set('sy-bimg',JSON.stringify({k:bimgK,b:bimg}))}catch(e){}return render()}
     if(res.cphotos){cph=res.cphotos;try{store.set('sy-cph',JSON.stringify({v:cphv,p:cph}))}catch(e){}return render()}
     if(res.photos){tph=res.photos;store.set('sy-tph',JSON.stringify({v:tphv,p:tph}));say('');return render()}
-    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}
+    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
     if(action==='newslot'&&/^已新增/.test(res.msg||'')){ssh='';nf=null}
     if(action==='course'&&/^已/.test(res.msg||'')){crsh='';ce=null}
     if((action==='catsave'||action==='coursesort')&&/^已/.test(res.msg||''))crsh='';
@@ -271,7 +280,7 @@ const rateHtml=l=>!l||!l.length?'':`<details class="card"><summary><b>上完課�
 const NOTES=['建議提早 10 分鐘到，換衣服、告訴老師身體狀況。','正餐請在課前 1.5～2 小時吃完；快上課才餓，可以吃半根香蕉或兩片燕麥餅乾，不要空腹硬撐。','穿合身、有彈性的運動服。太寬鬆容易捲到繩子，不要有金屬拉鍊或釦子。','建議赤腳；要穿襪子請穿止滑五趾襪。','自備水壺和毛巾，瑜珈墊和輔具教室有。','有舊傷、開刀、高血壓、懷孕或產後，上課前一定要先告訴老師。血壓偏高且沒有規律服藥，不做倒掛動作。','上課中不舒服、頭暈、刺痛就停下來告訴老師，不用勉強。','@R@。超過時間不能線上取消，請在上課前直接傳 LINE 告訴我們，越早越好。'];
 const notes=open=>`<details class="card" ${open?'open':''}><summary>上課須知</summary><ol>${NOTES.map(t=>`<li>${t.replace('@R@',esc((data.cal||{}).rule||''))}</li>`).join('')}</ol></details>`;
 /* ---------- 系統設定：品牌資訊、預約設定、收款設定 ---------- */
-let st={tab:'b',sh:'',as:'m',b:null,pf:null},bimg=null,bimgReq=0,bimgK=null,stLogo='',stQr='';
+let st={tab:'b',sh:'',as:'m',b:null,pf:null,lg:0,lgRows:null,lgadv:0,lf:{st:'',k:'',ch:'',d:'',q:'',pg:1,n:50},ntp:'',ntk:'',admsh:0},bimg=null,bimgReq=0,bimgK=null,stLogo='',stQr='';
 const BK_URL='https://sinyanyoga.com.tw/booking.html',p2=v=>('0'+v).slice(-2);
 /* 品牌圖片（LOGO、付款 QRCode）放在另一個分頁，用到才讀；學員端存在手機裡 */
 function needBimg(){let k='a';if(MODE!=='admin'){const lv=((data&&data.brand)||{}).lv||'',q=((((data&&data.renew)||{}).pw||{}).info||{}).qr;k=lv+'|'+((q&&q.v)||'')}
@@ -323,6 +332,49 @@ function stPay(S){const P=S.pay,ss=on=>`<div class="stst ${on?'on':'off'}">${on?
   <div class="stpi"><h3>QRCode掃描付款</h3><p class="sub">提供 QRCode 掃描轉帳付款，學員付款後傳 LINE 告訴老師，你在「付款審核」確認後開卡。</p>${ss(P.qr.on)}${btn('stsh','qr','設定','g')}</div>
   <div class="stpi"><h3>${esc(P.cash.nm||'現場付款')}【先給課卡後付款】</h3><p class="sub">學員可以選現場付款，你先開卡讓學員約課，上課時再到櫃台付款 <span class="rd">※ 先給課卡後付款，會員有可能爽約占名額，請斟酌使用</span></p>${ss(P.cash.on)}${btn('stsh','cash','設定','g')}</div>
   <div class="stpi"><h3>電子發票</h3><p class="sub">串接 ezPay藍新 或 Amego光貿 電子發票，購買後自動開立。</p>${na}<p class="sub">FitBook 這項目前也是關閉的。要開電子發票，要先跟發票公司申請，再請人串接。</p></div></div>${sh}`}
+/* ---------- 通知設定、LINE 發送紀錄、管理員通知 ---------- */
+const NTD=[['book','📅','預約成功通知',c=>'會員自己預約課程成功的通知'],['cancel','🗓','取消預約通知',c=>'會員自己取消預約的通知'],['wait','🔁','候補通知',c=>'有人取消，候補的會員自動補上時通知'],['off','🚫','停課通知',c=>'課程確定停課後，立即通知預約的會員（含自動停課）'],['pay','💲','付款通知',c=>'會員送出購買課卡，通知付款資訊（ATM 帳號、QRCode、現場付款）'],['card','✅','課卡審核通知',c=>'確認收款、開卡後通知會員'],
+  ['exp','⏱','課卡即將到期通知',c=>`會員課卡使用期限<span class="rd">到期前${c.exp.days}天</span>通知`],['remind','🔈','上課提醒通知',c=>`上課前一天 <span class="rd">${p2(c.remind.h)}:00</span> 通知明天要上課的會員`],['low','ℹ️','課卡即將用完通知',c=>`課卡<span class="rd">剩 ${c.low.left} 堂以下</span>時通知（每張卡一次）`],['trial','🛒','體驗會員體驗後通知',c=>`體驗會員上完體驗課，隔天 <span class="rd">${p2(c.remind.h)}:00</span> 發送通知`],['sleep','🛏','沉睡會員喚醒通知',c=>`超過<span class="rd">${c.sleep.days}天</span>沒上課而且沒有預約的會員，隔天 <span class="rd">${p2(c.remind.h)}:00</span> 發送通知`]];
+const NTPAR={exp:1,remind:1,low:1,trial:1,sleep:1};
+const ntSheet=(t,body,foot)=>`<div class="shbg" data-a="ntx" data-v=""></div><div class="sheet" role="dialog" aria-label="${t}"><div class="row"><h3>${t}</h3><button class="x" data-a="ntx" data-v="" aria-label="關閉">✕</button></div>${body}${foot||''}</div>`;
+function ntSample(k,ch){const c=data.sets.nt,S={book:'預約成功：12/18（四）09:30 哈達瑜珈・郭美岑，扣 1 堂，「10堂卡」還剩 5 堂。不能來請在 12/17（三）21:00 前取消。',cancel:'已取消 12/18（四）09:30 哈達瑜珈，已退回 1 堂。',wait:'候補補上了！12/18（四）09:30 哈達瑜珈 已幫你預約並扣 1 堂。不能來的話請取消，期限：12/17（三）21:00。',off:'12/18（四）09:30 哈達瑜珈 停課，堂數已退回。造成不便很抱歉。',
+  pay:'已收到你的購買需求：3個月12堂（12 堂 $4200）。付款方式：\nATM轉帳：第一銀行(007) 博愛分行，戶名 鑫彥瑜珈運動館，帳號 …（匯款後請告訴老師帳號後五碼）\n現場付款：上課時到櫃台付款',card:'已收到款項，3個月12堂 12 堂已開卡，期限到 2027-03-18。',exp:'你的「10堂卡」還有 3 堂，3/1（一）到期，過期就不能使用。要續約請在到期前跟老師說。',
+  remind:'提醒你明天 12/18（四）09:30 哈達瑜珈（郭美岑）。不能來的話請盡快取消（期限：12/17（三）21:00），名額會讓給候補的同學。',low:`提醒你，目前只剩 ${c.low.left} 堂可以預約。要續約可以跟老師說。`,trial:c.trial.text,sleep:c.sleep.text};
+  return ch==='line'?'鑫彥瑜珈｜'+S[k]:`王小美 你好：\n\n${S[k]}\n\n查看或取消預約：${BK_URL}\n\n鑫彥瑜珈\n（這封信由預約系統自動寄出，有問題請直接傳 LINE 給老師）`}
+function stNt(S){const c=S.nt,lineOn=S.lineOn,mOk=!!(S.mail&&S.mail.on&&S.mail.left>=0);
+  const sw=(k,ch,on,dis)=>`<button class="ntsw" role="switch" aria-checked="${!!on&&!dis}" data-a="ntsw" data-v="${k}:${ch}" aria-label="${ch==='line'?'LINE':'Email'}" ${dis?'disabled':''}></button>`;
+  const row=([k,ic,t,d])=>`<div class="ntr"><div class="ntic" aria-hidden="true">${ic}</div><div class="ntb"><b class="ntt">${t}</b><div class="sub">${d(c)}</div><div class="ntch">${NTPAR[k]?btn('ntpar',k,'設定','ntc ntc1'):''}${btn('ntpv',k+':line','LINE訊息','ntc ntc2')}${btn('ntpv',k+':mail','Mail訊息','ntc ntc3')}</div>
+    <div class="ntsr"><span class="ntl">LINE${lineOn?'':' <span class="rd">（未開通）</span>'}</span>${sw(k,'line',c[k].line,!lineOn)}</div><div class="ntsr"><span class="ntl">Email${mOk?'':` <span class="rd">（${S.mail&&S.mail.left<0?'未授權':'總開關關閉'}）</span>`}</span>${sw(k,'mail',c[k].mail,!mOk)}</div></div></div>`;
+  let sh='';
+  if(st.ntp){const[k,ch]=st.ntp.split(':'),d=NTD.find(x=>x[0]===k);sh=ntSheet((ch==='line'?'LINE訊息：':'Mail訊息：')+d[2],`<p class="sub">實際內容會換成會員自己的課和名字。</p><div class="ntpv">${esc(ntSample(k,ch))}</div>`)}
+  else if(st.ntk){const k=st.ntk,x=c[k],d=NTD.find(z=>z[0]===k),num=(id,l,v,a,z,u)=>`<label>${l}<div class="stcx"><input id="${id}" type="number" min="${a}" max="${z}" inputmode="numeric" value="${v}"><span>${u}</span></div></label>`;
+    const body=k==='exp'?num('nt-days','到期前幾天通知',x.days,1,90,'天')+'<p class="sub">只有 14 天、30 天的短卡，改成最後 5、7 天才通知。每張卡只通知一次。</p>'
+      :k==='low'?num('nt-left','剩幾堂以下通知',x.left,1,10,'堂')+'<p class="sub">算會員所有能用的堂數加起來；單堂、一對一、姿勢檢測卡不通知。</p>'
+      :k==='remind'?`<label>每天發送時間<select id="nt-h">${opts(Array.from({length:17},(_,i)=>[String(i+6),p2(i+6)+':00']),String(x.h))}</select></label><p class="sub">上課提醒、課卡到期、課卡用完、體驗後、沉睡喚醒，都在這個時間一起檢查和發送（可能晚幾分鐘）。</p>`
+      :k==='trial'?`<label>通知內容<textarea id="nt-text" rows="6" maxlength="300">${esc(x.text)}</textarea></label><p class="sub">昨天上了體驗課、而且還沒買其他課卡的會員才會收到，每人只收一次。</p>`
+      :num('nt-days','超過幾天沒上課',x.days,7,180,'天')+`<label>通知內容<textarea id="nt-text" rows="6" maxlength="300">${esc(x.text)}</textarea></label><p class="sub">最後一次上課剛好滿這個天數、而且沒有任何預約的會員才收到；同一段沒來的期間只收一次。停用的會員不會收到。</p>`;
+    sh=ntSheet(d[2]+'設定',body,`<div class="two">${btn('ntx','','取消','g')}${btn('ntgo',k,'確認儲存','grn')}</div>`)}
+  return`<div class="card stc"><div class="ntbx"><b class="rd">🔈 LINE 通知${lineOn?'已開通':'還沒開通（最下面「LINE 通知連線設定」貼上 token 就能開通）'}</b><br>- 推播費用：依照官方 LINE 的方案收費，輕用量每月 200 則免費<br>- 會員要綁定 LINE、而且加入官方 LINE 好友才收得到 LINE 通知<br>- Email 免費（每天最多約 100 封），會員要在「我的資料」填 Email 才收得到</div>
+  <div class="ntlk">${btn('ntlog','','🗒 LINE發送紀錄','lk')}</div>${NTD.map(row).join('')}
+  <p class="sub">老師代約、代取消、審核通過、課卡延長、點數這些通知不在上面，一律照舊用 LINE 傳。</p></div>${sh}`}
+const NTK=()=>Object.assign(Object.fromEntries(NTD.map(x=>[x[0],x[2]])),{adm:'管理員通知',x:'其他通知'});
+function ntLogHtml(){const L0=st.lgRows,f=st.lf,KL=NTK();
+  if(!L0)return`<div class="card stc"><button class="lk" data-a="ntlogx">← 返回通知設定</button><p class="sub">讀取中…</p></div>`;
+  const L=L0.filter(x=>(!f.st||x.st===f.st)&&(!f.k||(x.k||'x')===f.k)&&(!f.ch||x.ch===f.ch)&&(!f.d||x.at.slice(0,10)===f.d)&&(!f.q||x.n.indexOf(f.q)>=0));
+  const n=f.n,pages=Math.max(1,Math.ceil(L.length/n)),pg=Math.min(f.pg,pages),V=L.slice((pg-1)*n,pg*n);
+  const adv=st.lgadv?ntSheet('進階搜尋',`<div class="csf"><input id="lg-d" type="date" value="${esc(f.d)}" aria-label="建立日期"><input id="lg-q" value="${esc(f.q)}" placeholder="通知人姓名" aria-label="通知人姓名"></div>`,`<div class="acts">${btn('lgok','','套用','grn')}</div>`):'';
+  return`<div class="card stc"><button class="lk" data-a="ntlogx">← 返回通知設定</button><h3>LINE 通知發送紀錄</h3>
+  <div class="csf"><select id="lg-st" aria-label="狀態">${opts([['','全部狀態'],['成功','發送成功'],['失敗','發送失敗']],f.st)}</select><select id="lg-k" aria-label="類型">${opts([['','全部類型']].concat(Object.entries(KL)),f.k)}</select><select id="lg-ch" aria-label="管道">${opts([['','LINE＋Email'],['LINE','只看 LINE'],['Email','只看 Email']],f.ch)}</select></div>
+  <div class="lgbt">${btn('lgadv','','⏷','g')}${btn('lgclr','','清除','g csc')}</div>
+  <p class="sub">通知在事情發生時馬上發送（每天提醒類的在設定的時間發），紀錄保留最近 30 天。${f.d||f.q?`<br>篩選：${esc(f.d)} ${esc(f.q)}`:''}</p>
+  ${V.map(x=>`<div class="lgr"><div class="row"><b>${esc(x.n||'—')}</b><span class="lgst ${x.st==='成功'?'lgok':'lgbad'}">${esc(x.st==='成功'?'發送成功':'發送失敗')}</span></div><div class="sub">${esc(x.at)}・${esc(KL[x.k||'x']||x.k)}・${esc(x.ch)}</div><div class="lgtx">${esc(x.text)}</div></div>`).join('')||'<p class="sub" style="text-align:center;padding:30px 0">沒有任何資料</p>'}
+  <div class="lgpg">${pg>1?btn('lgpg',pg-1,'‹','g'):''}<b>${pg} / ${pages}</b>${pg<pages?btn('lgpg',pg+1,'›','g'):''}</div><p class="sub" style="text-align:center">每頁 <select id="lg-n" aria-label="每頁筆數" style="width:auto">${opts([['20','20'],['50','50'],['100','100']],String(n))}</select> 筆，共 ${L.length} 筆</p></div>${adv}`}
+function stAdm(S){const A=S.adm,on=A.on,nm=id=>(A.list.find(x=>x.id===id)||{}).n||'（已解除綁定）';
+  const R=[['book','📢','預約成功通知','會員自己預約課程成功的通知'],['cancel','🗓','取消預約通知','會員自己取消預約課程的通知'],['pay','🔁','審核通知','會員送出購買課卡、要你確認收款的通知'],['off','🚫','停課通知','課程停課後立即通知（含自動停課）'],['pend','🙋','新會員待審核通知','新同學註冊、等你審核時通知（要開「新會員審核」）'],['exp','⏱','課卡即將到期通知',`會員課卡到期前 ${S.nt.exp.days} 天通知（跟傳給會員的同一時間）`],['low','ℹ️','課卡即將用完通知',`會員課卡剩 ${S.nt.low.left} 堂以下時通知`]];
+  const sheet=st.admsh?ntSheet('LINE 帳號設定',`<b class="fl">新增接收帳號</b><div class="stur"><select id="adm-id" aria-label="選會員">${opts([['','選一位已綁 LINE 的會員']].concat(A.list.filter(x=>!A.ids.includes(x.id)).map(x=>[x.id,x.n])),'')}</select>${btn('admadd','','新增','grn')}</div><p class="sub">老師自己要先用 LINE 在預約頁登入（成為會員），這裡才選得到。</p>
+    <b class="fl">已綁定帳號</b>${A.ids.map(id=>`<div class="li"><span>👤 <b>${esc(nm(id))}</b></span><span class="acts">${btn('admrm',id,'🗑','g')}${btn('admtest',id,'▷ 測試','g')}</span></div>`).join('')||'<p class="sub">沒有綁定任何帳號</p>'}`):'';
+  return`<div class="card stc"><div class="ntbx"><b class="rd">🔈 管理員 LINE 推播通知</b><br>會員預約、取消、送出購買…的時候，用 LINE 傳給你（或其他管理員），不用另外安裝 APP。<br>每則算官方 LINE 一則訊息；接收的人要加官方 LINE 好友。${S.lineOn?'':'<br><b class="rd">LINE 通知還沒開通，請先到「通知設定」最下面設定。</b>'}<div class="acts" style="margin-top:8px">${btn('admsh','1','綁定接收的 LINE 帳號','grn')}</div><span class="sub">目前 ${A.ids.length} 個：${esc(A.ids.map(nm).join('、')||'還沒有')}</span></div>
+  <div class="ntth"><span>通知說明</span><span>LINE訊息通知</span></div>${R.map(([k,ic,t,d])=>`<div class="ntr2"><div class="ntic" aria-hidden="true">${ic}</div><div class="ntb"><b class="ntt">${t}</b><div class="sub">${d}</div></div><button class="ntsw" role="switch" aria-checked="${!!on[k]}" data-a="admsw" data-v="${k}" aria-label="${t}"></button></div>`).join('')}</div>${sheet}`}
 /* 學員端：預約說明、關於我們、付款方式 */
 const bkNote=()=>data.bknote?`<details class="card" open><summary>預約說明</summary><p style="white-space:pre-line;margin:8px 0 0">${esc(data.bknote)}</p></details>`:'';
 const brandFoot=()=>{const b=data.brand||{},L=[['ig','Instagram'],['fb','Facebook'],['line','官方LINE'],['yt','YouTube']].filter(([k])=>b[k]),it=b.items||[];if(!L.length&&!it.length)return'';
@@ -1015,17 +1067,17 @@ rpt:()=>{const r=data.report,head='';if(rp.kind!=='sum')return head+rptBody();re
   <p class="sub">收款只算在這個系統按過「開卡」的；FitBook 時期的不在裡面。預約數保留最近 ${120} 天，更早的在試算表「預約封存」分頁。</p></div>
   ${list('該續約了：堂數 ≤ 2 或 14 天內到期',r.renew,'目前沒有。')}${list('有堂數但 30 天沒來',r.idle,'目前沒有。')}${list('最近 60 天過期但還有剩堂數',r.lapsed,'目前沒有。')}`},
 set:()=>{const S=data.sets;needBimg();
-  const tabs=`<div class="pftb sttb">${[['b','品牌資訊'],['k','預約設定'],['p','收款設定'],['n','通知設定'],['o','其他設定']].map(([k,t])=>`<button data-a="sttab" data-v="${k}" aria-pressed="${st.tab===k}">${t}</button>`).join('')}</div>`;
-  if(st.tab==='n')return tabs+`  <div class="card"><h3>LINE 通知</h3><p class="sub">狀態：${data.line.msg?'✓ 已開啟':'未開啟'}。開啟後會自動傳：候補補上、老師代約／取消、停課、開卡。只有綁了 LINE、而且有加官方帳號好友的學員收得到。每則都算官方帳號的訊息則數。</p>
+  const tabs=`<div class="pftb sttb">${[['b','品牌資訊'],['k','預約設定'],['p','收款設定'],['n','通知設定'],['a','管理員通知'],['o','其他設定']].map(([k,t])=>`<button data-a="sttab" data-v="${k}" aria-pressed="${st.tab===k}">${t}</button>`).join('')}</div>`;
+  if(st.tab==='n')return tabs+(st.lg?ntLogHtml():stNt(S)+`  <div class="card"><h3>LINE 通知連線設定</h3><p class="sub">狀態：${data.line.msg?'✓ 已開啟':'未開啟'}。要傳哪些通知，在上面每一種通知各自打開；老師代約／取消、審核通過這些一律會傳。只有綁了 LINE、而且有加官方帳號好友的學員收得到。每則都算官方帳號的訊息則數。</p>
   <div class="form"><label>Messaging API 的 Channel access token${data.line.msg?'（已存，不改就留空；要關閉請按右邊）':''}<input id="m-tok" type="password" autocomplete="off"></label>${btn('msgconf','','儲存')}${data.line.msg?btn('msgoff','','關閉通知','g'):''}</div>
-  <div class="li"><span>每天晚上 8 點提醒明天的課：${data.line.remind?'開啟中':'關閉'}<br><span class="sub">每位有課的學員一則，課多的月份則數會比較多。</span></span>${btn('remind',data.line.remind?'':'1',data.line.remind?'關閉提醒':'開啟提醒','g',!data.line.msg&&!data.line.remind)}</div>
-  <div class="li"><span>課卡到期／快用完提醒：${data.line.expiry?'開啟中':'關閉'}<br><span class="sub">晚上 8 點檢查。到期前 30 天（14 天、30 天的短卡為前 5、7 天）、或只剩 2 堂時傳，每張卡各傳一次。</span></span>${btn('expiry',data.line.expiry?'':'1',data.line.expiry?'關閉提醒':'開啟提醒','g',!data.line.msg&&!data.line.expiry)}</div></div>
-  <div class="card"><h3>Email 通知</h3><p class="sub">學員在「我的資料」填了 Email，預約成功、取消、候補補上、課卡快到期都會自動寄信，不用 LINE 額度。用這套系統的 Google 帳號寄出，每天最多約 100 封。</p>
+  </div>
+  <div class="card"><h3>Email 通知</h3><p class="sub">這裡是 Email 總開關。學員在「我的資料」填了 Email 才收得到；要寄哪些在上面每一種通知各自打開。不用 LINE 額度。用這套系統的 Google 帳號寄出，每天最多約 100 封。</p>
     <p>狀態：${!data.mail?'':data.mail.left<0?'<b style="color:var(--bad)">還沒授權寄信</b>（要在 Apps Script 編輯器執行一次「授權」才寄得出去）':data.mail.on?`✓ 開啟中・今天還能寄 ${data.mail.left} 封`:'已關閉'}</p>${data.mail?btn('mailon',data.mail.on?'':'1',data.mail.on?'關閉 Email 通知':'開啟 Email 通知','g'):''}</div>
   <div class="card"><h3>後台提醒（只標示給管理者看）</h3><p class="sub">系統只會在後台標出來，不會自動停課、不會通知學員、不會處罰任何人，要怎麼處理由你決定。</p>
   <div class="form"><label>幾次未到就標示<input id="rs-n" type="number" min="1" max="20" value="${data.rem.nsN}"></label><label>算最近幾天<input id="rs-d" type="number" min="1" max="365" value="${data.rem.nsD}"></label><label>開卡後幾天沒收款就標紅<input id="rs-o" type="number" min="1" max="365" value="${data.rem.oweD}"></label>${btn('remset','','儲存')}</div>
   <div class="li"><span>學員自己取消時，傳 LINE 通知那堂課的老師：${data.rem.teaNote?'開啟中':'關閉'}<br><span class="sub">老師要在「會員管理 → 詳細 → 老師身分」設定好、而且綁了 LINE 才收得到。每則算官方帳號一則訊息。老師代取消、管理者取消、停課不會再通知老師本人。</span></span>${btn('teanote',data.rem.teaNote?'':'1',data.rem.teaNote?'關閉通知':'開啟通知','g')}</div>
-  <p class="sub">人數不足的提醒：從最晚取消時間起（系統設定 → 預約設定可以改），預約人數少於「開班人數」就標紅。開班人數在「課表行事曆」每堂課可以改。</p></div>`;
+  <p class="sub">人數不足的提醒：從最晚取消時間起（系統設定 → 預約設定可以改），預約人數少於「開班人數」就標紅。開班人數在「課表行事曆」每堂課可以改。</p></div>`);
+  if(st.tab==='a')return tabs+stAdm(S);
   if(st.tab==='o')return tabs+`<div class="card"><h3>LINE 登入設定</h3><p class="sub">狀態：${data.line.ready?'✓ 已啟用，學員頁會出現「用 LINE 登入」':'尚未設定'}</p>
   <p class="sub">在 LINE Developers 的 LINE Login channel →「LINE Login」分頁 → Callback URL 填這串（一字不差）：</p><input readonly value="${esc(data.line.redirect)}" onclick="this.select()" aria-label="Callback URL">
   <div class="form"><label>Channel ID<input id="l-id" inputmode="numeric" value="${esc(data.line.id)}" autocomplete="off"></label><label>Channel secret ${data.line.ready?'（已存，不改就留空）':''}<input id="l-sec" type="password" autocomplete="off"></label>${btn('lineconf','','儲存 LINE 設定')}</div>
@@ -1619,7 +1671,23 @@ if(a==='rpsh'){rp.psh=v?1:0;rp.pq='';return render()}
   const exRead=()=>{if(ex&&$('ex-d')){ex.d=$('ex-d').value;ex.no=$('ex-no').value}};
 if(a==='exgo'){exRead();return call('cardext',{id:ex.id,days:ex.d,note:ex.no})}
 if(a==='pftab'){pfRead();pf.tab=v;return pfRender()}
-if(a==='sttab'){stbRead();st.tab=v;st.sh='';return render()}
+if(a==='sttab'){stbRead();st.tab=v;st.sh='';st.lg=0;st.ntp=st.ntk='';st.admsh=0;return render()}
+if(a==='ntsw'){const[k,ch]=v.split(':'),c=data.sets.nt[k];c[ch]=!c[ch];render();return call('ntset',{k,ch,on:c[ch]})}
+if(a==='ntpv'){st.ntp=v;st.ntk='';return render()}
+if(a==='ntpar'){st.ntk=v;st.ntp='';return render()}
+if(a==='ntx'){st.ntp=st.ntk='';st.lgadv=0;st.admsh=0;return render()}
+if(a==='ntgo')return call('ntset',{k:v,days:val('nt-days'),left:val('nt-left'),h:val('nt-h'),text:$('nt-text')?$('nt-text').value:''});
+if(a==='ntlog'){st.lg=1;st.lgRows=null;render();return call('ntlog')}
+if(a==='ntlogx'){st.lg=0;return render()}
+if(a==='lgadv'){st.lgadv=1;return render()}
+if(a==='lgok'){st.lf.d=val('lg-d');st.lf.q=val('lg-q');st.lf.pg=1;st.lgadv=0;return render()}
+if(a==='lgclr'){st.lf={st:'',k:'',ch:'',d:'',q:'',pg:1,n:st.lf.n};return render()}
+if(a==='lgpg'){st.lf.pg=+v;return render()}
+if(a==='admsh'){st.admsh=1;return render()}
+if(a==='admsw'){const o=data.sets.adm.on;o[v]=!o[v];render();return call('admnt',{op:'on',k:v,on:o[v]})}
+if(a==='admadd'){const id=val('adm-id');if(!id){say('請先選一位會員。');return}return call('admnt',{op:'add',id})}
+if(a==='admrm')return call('admnt',{op:'rm',id:v});
+if(a==='admtest')return call('admnt',{op:'test',id:v});
 if(a==='stcol'){stbRead();st.b.color=v;return render()}
 if(a==='stitx'){stbRead();st.b.items.splice(+v,1);return render()}
 if(a==='stitadd')return stItAdd();
@@ -1648,7 +1716,7 @@ function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.on
     for(let q=.82;q>.4;q-=.1){const u=c.toDataURL('image/jpeg',q);if(u.length<46000)return ok(u)}}
   no(new Error('照片太大'))};im.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.bimg&&e.target.files&&e.target.files[0]){const k=e.target.dataset.bimg;if(k==='logo')stbRead();else stpRead();shrink(e.target.files[0]).then(u=>{if(k==='logo')stLogo=u;else stQr=u;render();say('圖片已縮小，按「確定儲存」才會存起來。')}).catch(x=>say(x.message));return}
-  if(e.target.id==='cu-n'){rp.un=+e.target.value;rp.up=1;return render()}if(e.target.id==='cs-n'){rp.cn=+e.target.value;rp.cp=1;return render()}if(e.target.id==='sd-n'){rp.dn=+e.target.value;rp.dp=1;return render()}if(e.target.id==='r-pre'){const v=e.target.value;if(v==='cu'){rp.cu=1;return render()}rp.cu=0;[rp.from,rp.to]=range(v);return rptLoad()}
+  if(['lg-st','lg-k','lg-ch','lg-n'].includes(e.target.id)){const k=e.target.id.slice(3);st.lf[k]=k==='n'?+e.target.value:e.target.value;st.lf.pg=1;return render()}if(e.target.id==='cu-n'){rp.un=+e.target.value;rp.up=1;return render()}if(e.target.id==='cs-n'){rp.cn=+e.target.value;rp.cp=1;return render()}if(e.target.id==='sd-n'){rp.dn=+e.target.value;rp.dp=1;return render()}if(e.target.id==='r-pre'){const v=e.target.value;if(v==='cu'){rp.cu=1;return render()}rp.cu=0;[rp.from,rp.to]=range(v);return rptLoad()}
   if(e.target.id==='py-st'){py.st=e.target.value;py.pg=0;py.dd='';return render()}if(e.target.id==='py-n'){py.n=+e.target.value;py.pg=0;return render()}
   if(e.target.id==='tq-by'){tq.by=e.target.value;return render()}if(e.target.id==='tr-mo'&&trc){trc.mo=e.target.value;trc.pg=0;return loadRec()}
   if(e.target.id==='cr-cat'||e.target.id==='cr-st'||e.target.id==='cr-by'){cr[e.target.id.slice(3)]=e.target.value;return render()}
