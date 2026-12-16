@@ -173,8 +173,8 @@
   <div class="brand">
     <div class="brand-badge">鑫</div>
     <div>
-      <h1>鑫彥瑜珈｜AI 姿勢觀察與練習筆記產生器（AI 初稿 × 老師把關版）</h1>
-      <p>先讓 AI 看 3 張圖出專屬初稿 → 老師滿意直接印卡，覺得不妥 1 秒從專業動作庫替換</p>
+      <h1>鑫彥瑜珈｜AI 姿勢觀察與練習筆記產生器（Combined_Client 專用版）</h1>
+      <p>丟 1 張 PostureScreen 報告給 AI 幕後讀全圖 → 前台只印極簡精華卡，老師 1 秒把關微調</p>
     </div>
   </div>
   <div class="privacy-pill">🔒 100% 本機合成・客人照片絕不上傳雲端</div>
@@ -182,7 +182,7 @@
 
 <div class="tabs">
   <button class="tab-btn active" onclick="switchTab('maker', this)">🎨 步驟 2：印出 9:16 筆記卡＋老師把關微調</button>
-  <button class="tab-btn" onclick="switchTab('prompt', this)">🤖 步驟 1：複製 ChatGPT / Gemini 讀圖指令（先丟 3 張圖給 AI）</button>
+  <button class="tab-btn" onclick="switchTab('prompt', this)">🤖 步驟 1：複製 ChatGPT / Gemini 讀圖指令（丟 1 張報告給 AI）</button>
 </div>
 
 <div class="container">
@@ -211,13 +211,18 @@
       </div>
 
       <div class="dropzone" id="dropzone" onclick="document.getElementById('photoInput').click()">
-        <strong>📷 點這裡選擇「側身視圖」照片（或直接拖進來）</strong>
-        <small id="photoStatus">可選填：不放照片也能產出純文字質感版</small>
+        <strong>📷 點這裡上傳「側身照」或整張「Combined_Client 報告」（可拖進來）</strong>
+        <small id="photoStatus">可選填：直接傳整張報告可勾下方「自動裁出側身照」，或不放照片出純文字質感版</small>
         <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this.files[0])">
       </div>
 
       <div class="toggle-row">
         <label><input type="checkbox" id="showPhoto" checked onchange="renderAll()"> 顯示側身照</label>
+        <label><input type="checkbox" id="autoCropReport" onchange="renderAll()"> 整張報告自動裁出側身照</label>
+        <select id="cropSideSelect" class="quick-select" style="display:none;" onchange="renderAll()">
+          <option value="1">裁第 2 格：右側視圖</option>
+          <option value="3">裁第 4 格：左側視圖</option>
+        </select>
         <label><input type="checkbox" id="blurFace" onchange="renderAll()"> 開啟臉部隱私遮罩</label>
         <label id="blurSliderWrap" style="display:none;">
           遮罩上下微調：<input type="range" id="blurY" min="5" max="45" value="18" style="width:90px;" oninput="renderAll()">
@@ -245,16 +250,16 @@
           <input type="number" step="0.01" id="headCm" value="4.34" oninput="renderAll()">
         </div>
         <div>
-          <label for="shoulderCm">肩部偏移 (cm)</label>
-          <input type="number" step="0.01" id="shoulderCm" value="2.07" oninput="renderAll()">
+          <label for="shoulderCm">肩膀偏移 (cm)</label>
+          <input type="number" step="0.01" id="shoulderCm" value="2.08" oninput="renderAll()">
         </div>
         <div>
-          <label for="waistCm">腰部偏移 (cm)</label>
-          <input type="number" step="0.01" id="waistCm" value="1.07" oninput="renderAll()">
+          <label for="pelvisCm">髖部／骨盆偏移 (cm)</label>
+          <input type="number" step="0.01" id="pelvisCm" value="1.08" oninput="renderAll()">
         </div>
         <div>
-          <label for="pelvisCm">骨盆偏移 (cm)</label>
-          <input type="number" step="0.01" id="pelvisCm" value="4.00" oninput="renderAll()">
+          <label for="kneeCm">膝蓋偏移 (cm)</label>
+          <input type="number" step="0.01" id="kneeCm" value="4.80" oninput="renderAll()">
         </div>
       </div>
 
@@ -347,7 +352,7 @@
       </div>
 
       <div class="compliance-note">
-        ✅ <strong>醫療法規 4 道防火牆已鎖定：</strong> 頂部與底部強制壓印完整非醫療免責警語；所有動作皆由 AI 讀 3 張圖初擬＋老師最終把關，零瞎掰、零違規。
+        ✅ <strong>醫療法規 4 道防火牆已鎖定：</strong> 頂部與底部強制壓印完整非醫療免責警語；所有動作皆由 AI 讀報告初擬＋老師最終把關，零瞎掰、零違規。
       </div>
     </div>
 
@@ -370,24 +375,33 @@
 
   <!-- ═══ 分頁 2：步驟 1 ChatGPT / Gemini 專屬指令 ═══ -->
   <div id="tab-prompt" class="card hidden">
-    <h2>🤖 步驟 1：ChatGPT（自訂 GPT）／ Gemini（Gem）讀圖專屬指令</h2>
+    <h2>🤖 步驟 1：ChatGPT（自訂 GPT）／ Gemini（Gem）讀圖專屬指令（Combined_Client 專用）</h2>
     <p style="color:var(--muted);margin-top:0;font-size:14px;">
-      <strong>標準流程（AI 先出初稿 → 老師把關 → 1 秒印卡）：</strong><br>
+      <strong>標準流程（AI 幕後看全圖 → 前台只印極簡精華卡 → 老師把關 1 秒印卡）：</strong><br>
       1. 複製下面整段指令，貼到 ChatGPT 或 Gemini 建一個專屬助手存起來（只需設一次）。<br>
-      2. 每次測完客人，把 <strong>3 張 AI 姿勢截圖</strong>直接丟進去。<br>
-      3. AI 會精準讀懂「正面高低、側面屈曲／伸展、有效重量」，並在結尾吐出一個 <strong>【快速帶入區塊】</strong>。<br>
+      2. 每次測完客人，直接把 <strong>1 張 PostureScreen「Combined_Client」報告截圖</strong>丟進去即可。<br>
+      3. AI 會在幕後讀完所有細節（胸椎、腰、左右腳踝、Q-Angle、前後左右偏差），自動算出左右視圖平均，並在結尾只吐出精簡的 <strong>【快速帶入區塊】</strong>。<br>
       4. 複製那個區塊貼回「步驟 2」最上面的金色框按「一鍵自動帶入」→ 老師掃一眼滿意就直接下載印卡，覺得哪個動作不妥 1 秒從選單換掉！
     </p>
     <div class="prompt-box" id="aiPromptText">你是「鑫彥瑜珈（高雄左營・近巨蛋捷運）」的資深瑜珈體態觀察助教。
-當老師上傳學員的 AI 姿勢評估截圖（正面／側面／背面與數據表）時，請仔細讀取圖上的「正面左右高低、側面屈曲或伸展方向、頭部有效重量推估與參考值、以及頭／肩／腰／骨盆偏移公分」，產出兩段內容：
-第一段：給老師參考的專業白話觀察（指出實際看到的方向，如前傾/後傾、左右高低）。
+當老師上傳學員的 1 張 PostureScreen「Combined_Client」姿勢報告截圖（含前／右／後／左四視圖與文字偏差說明）時，請在幕後完整讀取圖上所有資訊（包含前／後視圖左右高低、右／左視圖前後偏移與角度、頭部等效重量、胸椎／腰角度、胸廓角度、Q-Angle、腳踝中立位等），用來精準判斷代償來源，但輸出給學員的內容務必保持「極簡好懂、不塞滿專業術語」，只產出兩段內容：
+第一段：給老師內部參考的 3 點重點提醒（白話指出實際看到的關鍵方向與左右差異）。
 第二段：嚴格依照下方格式的【快速帶入區塊】，讓老師可以直接一鍵貼進筆記卡產生器！
+
+【數據計算規則（請自動幫老師算好，不要漏掉）】
+- 頭部有效負荷：直接取報告上「頭部現在等效重量」（例：15.3）。
+- 自然中立參考值：直接取報告上「而非 X.X kg」（預設 5.7）。
+- 以下 4 格請自動計算「右視圖偏移」與「左視圖偏移」的平均值（四捨五入到小數第 2 位）：
+  ・頭部偏移＝(右視圖頭部偏移 + 左視圖頭部偏移) ÷ 2
+  ・肩膀偏移＝(右視圖肩膀偏移 + 左視圖肩膀偏移) ÷ 2
+  ・髖部／骨盆偏移＝(右視圖髖部偏移 + 左視圖髖部偏移) ÷ 2
+  ・膝蓋偏移＝(右視圖膝蓋偏移 + 左視圖膝蓋偏移) ÷ 2
 
 【最高合規鐵律（台灣醫療法規紅線，絕不可違反）】
 1. 嚴禁出現：「診斷、處方、動作處方、矯正、治療、復健、病徵、脊椎側彎、椎間盤突出、骨刺、五十肩、治好、改善疾病」。
 2. 一律改用合法運動教學語氣：「日常姿勢觀察、姿勢習慣、身體代償覺察、緊繃舒緩、中立位練習、練習優先順序」。
 3. 不可恐嚇預後，只描述日常容易吃力／緊繃的物理感受。
-4. 居家練習必須針對「實際看到的屈曲／伸展方向與左右高低」量身挑選 2 個安全溫和、坐著或靠牆／仰躺即可做的 3 分鐘練習，絕不套公版瞎掰。
+4. 居家練習必須結合你幕後看到的「頭頸前移、胸椎／腰角度、骨盆重心、膝蓋彎曲或鎖死、左右高低」量身挑選 2 個安全溫和、坐著或靠牆／仰躺即可做的 3 分鐘練習，絕不套公版瞎掰。
 
 【輸出格式要求】
 先簡短列 3 點給老師看的重點提醒，接著務必完整輸出以下【快速帶入區塊】（冒號與欄位名稱請勿更改）：
@@ -396,14 +410,14 @@
 頭部有效負荷：15.3
 自然中立參考值：5.7
 頭部偏移：4.34
-肩部偏移：2.07
-腰部偏移：1.07
-骨盆偏移：4.00
+肩膀偏移：2.08
+髖部／骨盆偏移：1.08
+膝蓋偏移：4.80
 姿勢傾向：（寫 18 字以內的專屬姿勢習慣傾向，不含醫療詞）
 居家練習1：【動作名】35 字以內安全溫和作法
 居家練習2：【動作名】35 字以內安全溫和作法
 
-現在請等待我上傳學員的 3 張 AI 姿勢觀察截圖。</div>
+現在請等待我上傳學員的 PostureScreen「Combined_Client」報告圖片。</div>
     <div class="btn-group">
       <button type="button" class="btn btn-gold" onclick="copyPrompt()">📋 一鍵複製這整段設定指令</button>
     </div>
@@ -461,9 +475,9 @@ function parseAiBlock() {
     [/頭部有效負荷[：:]\s*([\d.]+)/, 'headLoad'],
     [/自然中立參考值[：:]\s*([\d.]+)/, 'headBase'],
     [/頭部偏移[：:]\s*([\d.]+)/, 'headCm'],
-    [/肩部偏移[：:]\s*([\d.]+)/, 'shoulderCm'],
-    [/腰部偏移[：:]\s*([\d.]+)/, 'waistCm'],
-    [/骨盆偏移[：:]\s*([\d.]+)/, 'pelvisCm']
+    [/(?:肩膀|肩部)偏移[：:]\s*([\d.]+)/, 'shoulderCm'],
+    [/(?:髖部[／/]?骨盆|骨盆|髖部)偏移[：:]\s*([\d.]+)/, 'pelvisCm'],
+    [/(?:膝蓋|膝部)偏移[：:]\s*([\d.]+)/, 'kneeCm']
   ];
   let hit = 0;
   mapNum.forEach(([re, id]) => {
@@ -483,6 +497,86 @@ function parseAiBlock() {
   showToast(hit > 0 ? `✨ 已自動帶入 ${hit} 個欄位！請老師檢查微調` : '沒偵測到標準格式，請確認貼上的區塊');
 }
 
+function detectCombinedClientSlot(img, slotIndex) {
+  // 偵測 PostureScreen Combined_Client 上方四格黑色邊框位置；若偵測不到則套用安全預設比例
+  const fallback = slotIndex === 3
+    ? { sx: img.width * 0.752, sy: img.height * 0.214, sw: img.width * 0.210, sh: img.height * 0.178 }
+    : { sx: img.width * 0.275, sy: img.height * 0.214, sw: img.width * 0.210, sh: img.height * 0.178 };
+  try {
+    const sampleW = 480;
+    const scale = sampleW / img.width;
+    const sampleH = Math.round(img.height * scale);
+    const tmp = document.createElement('canvas');
+    tmp.width = sampleW;
+    tmp.height = sampleH;
+    const tctx = tmp.getContext('2d');
+    tctx.drawImage(img, 0, 0, sampleW, sampleH);
+    const data = tctx.getImageData(0, 0, sampleW, sampleH).data;
+
+    const isDark = (x, y) => {
+      const i = (y * sampleW + x) * 4;
+      return data[i] < 70 && data[i + 1] < 70 && data[i + 2] < 70;
+    };
+
+    // 在上半部（10% ~ 48% 高度）尋找 4 格照片的上下黑框橫線
+    const yStart = Math.floor(sampleH * 0.10);
+    const yEnd = Math.floor(sampleH * 0.48);
+    const darkRowScores = [];
+    for (let y = yStart; y < yEnd; y++) {
+      let count = 0;
+      for (let x = Math.floor(sampleW * 0.03); x < Math.floor(sampleW * 0.97); x++) {
+        if (isDark(x, y)) count++;
+      }
+      if (count > sampleW * 0.62) darkRowScores.push(y);
+    }
+    if (darkRowScores.length < 2) return fallback;
+
+    // 聚類相鄰的 y 成橫線群組，取最上方與最下方群組作為四格的 top / bottom
+    const clusters = [];
+    darkRowScores.forEach(y => {
+      const last = clusters[clusters.length - 1];
+      if (!last || y - last[last.length - 1] > 4) clusters.push([y]);
+      else last.push(y);
+    });
+    if (clusters.length < 2) return fallback;
+    const topY = clusters[0][clusters[0].length - 1];
+    const botY = clusters[clusters.length - 1][0];
+    if (botY - topY < sampleH * 0.10 || botY - topY > sampleH * 0.28) return fallback;
+
+    // 在 topY..botY 之間找垂直黑框線（每格左右各 1 條，共 8 條）
+    const boxH = botY - topY;
+    const darkCols = [];
+    for (let x = Math.floor(sampleW * 0.02); x < Math.floor(sampleW * 0.98); x++) {
+      let count = 0;
+      for (let y = topY + 2; y < botY - 2; y++) {
+        if (isDark(x, y)) count++;
+      }
+      if (count > boxH * 0.72) darkCols.push(x);
+    }
+    const colClusters = [];
+    darkCols.forEach(x => {
+      const last = colClusters[colClusters.length - 1];
+      if (!last || x - last[last.length - 1] > 4) colClusters.push([x]);
+      else last.push(x);
+    });
+    if (colClusters.length < 8) return fallback;
+
+    // 取每格左右邊界（0-1: 前視圖, 2-3: 右側視圖, 4-5: 後視圖, 6-7: 左側視圖）
+    const leftEdge = colClusters[slotIndex * 2][colClusters[slotIndex * 2].length - 1] + 2;
+    const rightEdge = colClusters[slotIndex * 2 + 1][0] - 2;
+    if (rightEdge - leftEdge < sampleW * 0.12) return fallback;
+
+    return {
+      sx: leftEdge / scale,
+      sy: (topY + 2) / scale,
+      sw: (rightEdge - leftEdge) / scale,
+      sh: (botY - topY - 4) / scale
+    };
+  } catch (e) {
+    return fallback;
+  }
+}
+
 function handlePhoto(file) {
   if (!file) return;
   const reader = new FileReader();
@@ -490,6 +584,11 @@ function handlePhoto(file) {
     const img = new Image();
     img.onload = function() {
       uploadedImg = img;
+      // 若檔名含 Combined 或圖片比例接近 A4 直向報告，自動提示並勾選自動裁切
+      const looksLikeReport = /combined|posture|client/i.test(file.name) || (img.height / img.width >= 1.25 && img.width >= 600);
+      if (looksLikeReport) {
+        document.getElementById('autoCropReport').checked = true;
+      }
       document.getElementById('photoStatus').textContent = `已載入：${file.name}（僅在本機合成，未上傳）`;
       renderAll();
     };
@@ -567,8 +666,8 @@ function renderAll() {
   const headBase = parseFloat(document.getElementById('headBase').value) || 5.7;
   const headCm = parseFloat(document.getElementById('headCm').value) || 0;
   const shoulderCm = parseFloat(document.getElementById('shoulderCm').value) || 0;
-  const waistCm = parseFloat(document.getElementById('waistCm').value) || 0;
   const pelvisCm = parseFloat(document.getElementById('pelvisCm').value) || 0;
+  const kneeCm = parseFloat(document.getElementById('kneeCm').value) || 0;
   const archTag = document.getElementById('archetypeInput').value.trim() || '個人姿勢習慣觀察';
   const tip1 = document.getElementById('tip1Input').value.trim() || '請選擇或輸入居家練習 1';
   const tip2 = document.getElementById('tip2Input').value.trim() || '請選擇或輸入居家練習 2';
@@ -578,8 +677,11 @@ function renderAll() {
   const blurFace = document.getElementById('blurFace').checked;
   const blurYVal = parseFloat(document.getElementById('blurY').value) / 100;
   const showPhoto = document.getElementById('showPhoto').checked;
+  const autoCropReport = document.getElementById('autoCropReport').checked;
+  const cropSlot = parseInt(document.getElementById('cropSideSelect').value, 10) || 1;
 
   document.getElementById('blurSliderWrap').style.display = blurFace ? 'inline-flex' : 'none';
+  document.getElementById('cropSideSelect').style.display = autoCropReport ? 'inline-block' : 'none';
 
   const extraKg = Math.max(0, +(headLoad - headBase).toFixed(1));
   const metaphor = getBottleMetaphor(extraKg);
@@ -587,8 +689,8 @@ function renderAll() {
 
   const pHead = getPriority(headCm);
   const pShoulder = getPriority(shoulderCm);
-  const pWaist = getPriority(waistCm);
   const pPelvis = getPriority(pelvisCm);
+  const pKnee = getPriority(kneeCm);
 
   const canvas = document.getElementById('cardCanvas');
   const ctx = canvas.getContext('2d');
@@ -644,15 +746,20 @@ function renderAll() {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(px, py, pw, ph);
 
-    const imgRatio = uploadedImg.width / uploadedImg.height;
+    let baseX = 0, baseY = 0, baseW = uploadedImg.width, baseH = uploadedImg.height;
+    if (autoCropReport) {
+      const box = detectCombinedClientSlot(uploadedImg, cropSlot);
+      baseX = box.sx; baseY = box.sy; baseW = box.sw; baseH = box.sh;
+    }
+    const imgRatio = baseW / baseH;
     const boxRatio = pw / ph;
-    let sx = 0, sy = 0, sw = uploadedImg.width, sh = uploadedImg.height;
+    let sx = baseX, sy = baseY, sw = baseW, sh = baseH;
     if (imgRatio > boxRatio) {
-      sw = uploadedImg.height * boxRatio;
-      sx = (uploadedImg.width - sw) / 2;
+      sw = baseH * boxRatio;
+      sx = baseX + (baseW - sw) / 2;
     } else {
-      sh = uploadedImg.width / boxRatio;
-      sy = (uploadedImg.height - sh) / 2;
+      sh = baseW / boxRatio;
+      sy = baseY + (baseH - sh) / 2;
     }
     ctx.drawImage(uploadedImg, sx, sy, sw, sh, px, py, pw, ph);
 
@@ -741,9 +848,9 @@ function renderAll() {
 
   const parts = [
     { title: '頭部 / 肩頸區', val: `${headCm.toFixed(2)} cm`, p: pHead },
-    { title: '骨盆重心底盤', val: `${pelvisCm.toFixed(2)} cm`, p: pPelvis },
-    { title: '肩部上背線條', val: `${shoulderCm.toFixed(2)} cm`, p: pShoulder },
-    { title: '腰部中段穩定', val: `${waistCm.toFixed(2)} cm`, p: pWaist }
+    { title: '肩膀 / 上背區', val: `${shoulderCm.toFixed(2)} cm`, p: pShoulder },
+    { title: '髖部 / 骨盆底盤', val: `${pelvisCm.toFixed(2)} cm`, p: pPelvis },
+    { title: '膝蓋 / 下肢重心', val: `${kneeCm.toFixed(2)} cm`, p: pKnee }
   ];
 
   const cardW = (W - 128 - 22) / 2;
@@ -843,9 +950,9 @@ function renderAll() {
 
 📌 練習優先順序：
 ・頭部／肩頸（偏移 ${headCm.toFixed(2)} cm）：${pHead.stars} ${pHead.label}
-・骨盆底盤（偏移 ${pelvisCm.toFixed(2)} cm）：${pPelvis.stars} ${pPelvis.label}
-・肩部上背（偏移 ${shoulderCm.toFixed(2)} cm）：${pShoulder.stars} ${pShoulder.label}
-・腰部中段（偏移 ${waistCm.toFixed(2)} cm）：${pWaist.stars} ${pWaist.label}
+・肩膀／上背（偏移 ${shoulderCm.toFixed(2)} cm）：${pShoulder.stars} ${pShoulder.label}
+・髖部／骨盆（偏移 ${pelvisCm.toFixed(2)} cm）：${pPelvis.stars} ${pPelvis.label}
+・膝蓋／下肢（偏移 ${kneeCm.toFixed(2)} cm）：${pKnee.stars} ${pKnee.label}
 ${noteLine}
 🌿 回家可以做的 2 個 3 分鐘溫和練習：
 1. ${tip1}
