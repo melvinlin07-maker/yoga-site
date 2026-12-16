@@ -133,6 +133,7 @@ body.adm.menu #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,
 .mnr{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.mnic{width:64px;height:64px;flex:none;border-radius:10px;background:#e6f6ea;display:flex;align-items:center;justify-content:center;font-size:26px}.mnu{display:flex;gap:6px;margin-top:8px}.mnu input{flex:1;min-width:0;font-size:13px}.mnu .b{margin:0}
 body.xmas #title::after{content:' 🎄'}.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.snow i{position:absolute;top:-12px;color:#b9d4e6;text-shadow:0 0 2px #fff;font-style:normal;animation:fall linear infinite}@keyframes fall{to{transform:translateY(105vh) rotate(180deg)}}@media (prefers-reduced-motion:reduce){.snow{display:none}}
 .xlights{height:10px;background:repeating-linear-gradient(90deg,#e74c3c 0 10px,#f1c40f 10px 20px,#27ae60 20px 30px,#3498db 30px 40px);border-radius:5px;margin:-4px 0 10px;opacity:.85}.pubw{font-size:13px;color:var(--mut);margin-top:4px}.catb{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}.catb button{flex:none;margin:0}
+.acr{display:flex;gap:12px;align-items:flex-start;position:relative;margin:10px 0 0;flex-wrap:wrap}.acr.acoff{opacity:.65}.acav{width:46px;height:46px;border-radius:50%;background:#5b5bd6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex:none}.acb{flex:1;min-width:0}.acb .sub{word-break:break-all}.acrole{font-size:12px;font-weight:600;border-radius:5px;padding:1px 7px;background:#e3f2fb;color:#2a7fae}.acrole.own{background:#e8e6fb;color:#4b45b8}.acrole.op{background:#fff1dc;color:#8a5a00}.acrole.offx{background:#f1f1f1;color:#888}.chip0{display:inline-block;margin-top:6px;background:#f1eeee;border-radius:5px;padding:2px 8px;font-size:13px}.acdot{background:none;border:0;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer;color:#666;min-height:auto}.acm{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}.acm .b{margin:0}.form.one{grid-template-columns:1fr}
 .cxh{margin:4px 0 10px}.cxh h2{margin:0}.cxst{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:#eee}.cxst.on,.cxst.y{background:#ddf5e6;color:#2f7a52}.cxst.draft,.cxst.n{background:#fff3d6;color:#8a6100}.cxst.off,.cxst.x{background:#f1f1f1;color:#888}
 .cxta{min-height:46vh;font-size:15px;line-height:1.7}.cxtags .b{margin:0}.cxhit{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}.cxhit .b{margin:0}.cxpn{display:inline-block;background:#5c6378;color:#fff;border-radius:8px;padding:6px 14px}
 .ntbx{border:1px solid #efb9b4;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.75}.ntlk{text-align:right;margin:8px 0 0}.stc .lk{background:none;border:0;color:var(--ok);font-weight:600;padding:6px 0;margin:0;cursor:pointer;box-shadow:none}
@@ -224,7 +225,7 @@ function got0(res,action){
     if(res.bimg){bimg=res.bimg;bimgReq=0;if(MODE!=='admin')try{store.set('sy-bimg',JSON.stringify({k:bimgK,b:bimg}))}catch(e){}return render()}
     if(res.cphotos){cph=res.cphotos;try{store.set('sy-cph',JSON.stringify({v:cphv,p:cph}))}catch(e){}return render()}
     if(res.photos){tph=res.photos;store.set('sy-tph',JSON.stringify({v:tphv,p:tph}));say('');return render()}
-    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(action==='ctrsave'&&/^已(發布|儲存)/.test(res.msg||''))kx.ed=null;if(action==='sigadd'&&/^已新增/.test(res.msg||''))kx.add=null;if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
+    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';bimg=null;bimgReq=0}if(/^acct(save|pw)$/.test(action)&&/^已/.test(res.msg||''))acx.ed=null;if(action==='ctrsave'&&/^已(發布|儲存)/.test(res.msg||''))kx.ed=null;if(action==='sigadd'&&/^已新增/.test(res.msg||''))kx.add=null;if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
     if(action==='newslot'&&/^已新增/.test(res.msg||'')){ssh='';nf=null}
     if(action==='course'&&/^已/.test(res.msg||'')){crsh='';ce=null}
     if((action==='catsave'||action==='coursesort')&&/^已/.test(res.msg||''))crsh='';
@@ -1228,11 +1229,7 @@ tea:()=>`${teaHead()}${teaList()}
   ${[['note','學員的後台備註（例：膝蓋舊傷）'],['bal','學員剩幾堂'],['hist','學員最近上課次數與日期']].map(([k,t])=>`<label style="font-size:15px;color:var(--ink)"><input type="checkbox" id="tp-${k}" ${data.tperm[k]?'checked':''} style="width:auto;min-height:0"> ${t}</label>`).join('')}<div class="acts" style="margin-top:8px">${btn('tperm','','儲存')}</div></div>`,
 ctr:()=>ctrPage(),
 sig:()=>sigPage(),
-perm:()=>`<div class="card"><h3>管理員帳號</h3><p class="sub">你現在登入的是：<b>${esc(data.me)}</b>。每個人用自己的密碼登入，會員的操作紀錄後面會記是誰做的；有人不再幫忙時，刪掉他的帳號就好，不用換大家的密碼。</p>
-  ${data.main?`<div class="li"><span>主帳號名稱：${esc(data.mainName)}</span><span class="acts"><input id="mn" value="${esc(data.mainName)}" style="width:120px" aria-label="主帳號名稱">${btn('mainname','','改名','g')}</span></div>
-  ${data.admins.map(n=>`<div class="li"><span>${esc(n)}</span>${btn('rmadmin',n,armed==='rmadmin'+n?'再按一次確認刪除':'刪除帳號','g')}</div>`).join('')}
-  <div class="form"><label>新管理員名字<input id="ad-n" autocomplete="off"></label><label>他的密碼（至少 6 個字，請他自己輸入）<input id="ad-p" type="password" autocomplete="new-password"></label>${btn('addadmin','','新增／重設密碼')}</div><p class="sub">同一個名字再按一次＝重設他的密碼。</p>`:'<p class="sub">只有主帳號可以新增或刪除管理員。</p>'}
-  <h3 style="margin-top:14px">修改我的密碼</h3><p class="sub">改的是「${esc(data.me)}」自己的密碼。新密碼至少 6 個字，中文、英文、數字都可以，例如一句好記的話。系統只存加密後的內容，沒有人看得到，請自己記好。</p>
+perm:()=>acctPage()+`<div class="card"><h3>修改我的密碼</h3><p class="sub">改的是「${esc(data.me)}」自己的密碼。新密碼至少 6 個字，中文、英文、數字都可以，例如一句好記的話。系統只存加密後的內容，沒有人看得到，請自己記好。</p>
   <div class="form"><label>目前的密碼<input id="mp-o" type="password" autocomplete="current-password"></label><label>新密碼<input id="mp-n" type="password" autocomplete="new-password"></label><label>再輸入一次新密碼<input id="mp-n2" type="password" autocomplete="new-password"></label>${btn('mypw','','儲存新密碼')}</div></div>`,
 note:()=>{const N=data.notice;if(!nt)nt=N.pend.length?'pend':'book';const K=[['pend','待審核新會員'],['short','人數不足的課'],['ns','常未到的學員'],['oweLate','逾期未收款'],['need','續卡／兌換'],['book','會員預約'],['cancel','取消預約'],['move','課卡轉移'],['exp','14 天內到期'],['low','快用完（≤2 堂）'],['rate','課後評分']];
   const who=[...new Set([data.mainName,...data.admins,data.me].filter(Boolean))],td=data.todos.filter(x=>!mine||!x.to||x.to===data.me),t0=data.days.find(d=>d.o===0).date;
@@ -1252,6 +1249,29 @@ function contractCard(){const L=data.contracts,c=ctr==='new'?{title:'',text:'',d
   <div class="form"><label>契約名稱（空白＝會員契約）<input id="ct-title" value="${esc(c.title)}" ${ctr==='new'?'':'readonly'}></label><label>審閱天數（官方範本至少 3 天）<input id="t-days" type="number" min="0" max="30" value="${esc(c.days)}"></label></div>
   <p class="sub">哪些方案的學員要簽（都不勾＝所有學員）：</p><div class="chips">${data.plans.map(p=>`<label style="font-size:14px;color:var(--ink)"><input type="checkbox" class="ct-p" value="${esc(p.name)}" ${on.includes(norm(p.name))?'checked':''} style="width:auto;min-height:0"> ${esc(p.name)}</label>`).join('')}</div>
   <textarea id="terms" aria-label="契約內容">${esc(c.text)}</textarea><div class="acts">${btn('terms','',armed==='terms'?'再按一次確認發布':'發布這份契約','g')}</div></div>`}
+/* ---------- 權限管理（2026-12-17 照 FitBook）：創始者／管理員／操作人員，啟用／停權 ---------- */
+let acx={q:'',f:'all',menu:'',ed:null};
+const ROLE_T={own:'創始者',admin:'管理員',op:'操作人員'};
+const acPw=()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';const r=new Uint32Array(8);crypto.getRandomValues(r);r.forEach(x=>o+=c[x%c.length]);return o};
+function acctPage(){if(data.role==='op')return`<div class="card"><p class="sub">你現在登入的是：<b>${esc(data.me)}</b>（操作人員）。操作人員看不到報表和系統設定，也不能管理帳號；需要的話請找管理員。</p></div>`;
+  const A=data.accts||[],q=acx.q.trim().toLowerCase(),on=A.filter(a=>!a.off),off=A.filter(a=>a.off);
+  const L=(acx.f==='on'?on:acx.f==='off'?off:A).filter(a=>!q||a.n.toLowerCase().includes(q)||a.email.toLowerCase().includes(q));
+  const row=a=>{const me=a.n===data.me,mn=acx.menu===a.n;return`<div class="card acr${a.off?' acoff':''}"><div class="acav" aria-hidden="true">${esc(a.n.slice(0,1))}</div><div class="acb"><div><b>${esc(a.n)}</b> <span class="acrole ${a.role}">${ROLE_T[a.role]}</span>${a.off?' <span class="acrole offx">停權中</span>':''}${me?' <span class="sub">（你）</span>':''}</div><div class="sub">${a.email?esc(a.email):'（沒有填 Email）'}</div><span class="chip0">鑫彥瑜珈</span></div>
+    <button class="acdot" data-a="acmenu" data-v="${esc(a.n)}" aria-label="${esc(a.n)} 的更多動作" aria-expanded="${mn}">⋯</button>
+    ${mn?`<div class="acm">${btn('acedit',a.n,'編輯','g')}${a.role!=='own'?btn('acpw',a.n,'重設密碼','g'):''}${a.role!=='own'&&!me?btn('acoff',a.n,a.off?'恢復啟用':armed==='acoff'+a.n?'再按一次，確定停權':'停權','g'):''}${a.role!=='own'&&!me?btn('rmadmin',a.n,armed==='rmadmin'+a.n?'再按一次，確定刪除':'刪除帳號','g'):''}</div>`:''}</div>`};
+  let sh='';
+  if(acx.ed){const e=acx.ed,isPw=e.k==='pw';
+    sh=`<div class="shbg" data-a="acx" data-v=""></div><div class="sheet" role="dialog" aria-label="帳號"><div class="row"><h3>${isPw?'重設密碼：'+esc(e.old):e.old?'編輯成員':'新增成員'}</h3><button class="x" data-a="acx" data-v="" aria-label="關閉">✕</button></div><div class="form one">
+    ${isPw?'':`<b class="fl">管理場館</b><label class="ck"><input type="checkbox" checked disabled> 鑫彥瑜珈</label>
+    ${e.role==='own'?`<p class="sub">權限：創始者（不能改）</p>`:`<label>管理權限<select id="ac-r" ${e.old===data.me?'disabled':''}>${opts([['admin','管理員'],['op','操作人員']],e.role)}</select></label><p class="sub">管理員：所有功能都能用。操作人員：看不到營運總覽、分析報表、系統設定、契約範本，也不能管理帳號。</p>`}
+    <label>帳號名稱<input id="ac-n" value="${esc(e.n)}" maxlength="20" autocomplete="off"></label>
+    <label>Email（聯絡用，登入只要密碼）<input id="ac-e" type="email" value="${esc(e.email)}" placeholder="輸入Email" autocomplete="off"></label>`}
+    ${e.old&&!isPw?'':`<label>登入密碼<input id="ac-p" value="${esc(e.pw)}" autocomplete="off" spellcheck="false"></label><p class="sub">系統先幫你產生一組，也可以自己改（至少 6 個字）。按確定前請先抄下來交給他，之後系統只存加密後的內容，看不到原文。</p>`}
+    </div><div class="two">${btn('acx','','關閉','g')}${btn('acsave','','確定','grn')}</div></div>`}
+  return`<div class="row cxh"><span class="sub">你現在登入的是：<b>${esc(data.me)}</b>（${ROLE_T[data.role]||'管理員'}）</span>${btn('acnew','','＋ 新增成員','grn')}</div>
+  <div class="card"><input id="ac-q" value="${esc(acx.q)}" placeholder="搜尋名稱或 Email" aria-label="搜尋名稱或 Email">
+  <div class="chips" style="margin-top:10px">${[['all','全部',A.length],['on','啟用',on.length],['off','停權',off.length]].map(([k,t,n])=>btn('acf',k,`${t} ${n||''}`.trim(),acx.f===k?'grn':'g')).join('')}</div>
+  ${L.map(row).join('')||`<div class="card" style="text-align:center"><p class="sub">${acx.f==='off'?'目前沒有停權的成員':'找不到符合的成員'}</p></div>`}</div>${sh}`}
 /* ---------- 契約管理：契約範本管理、會員簽署紀錄（2026-12-17 照 FitBook） ---------- */
 let kx={q:'',pg:1,n:50,ed:null,sf:{c:'',st:'',q:'',pg:1,n:50},add:null,view:null};
 const CX_SKEL=`【會員姓名】 鑫彥瑜珈 會員契約
@@ -1541,9 +1561,10 @@ function admin(){
   const N=data.notice,cnt=N.pend.length+N.short.length+N.ns.length+N.oweLate.length+N.need.length;$('bellN').textContent=cnt?(cnt>99?'99+':String(cnt)):'';
   $('bell').setAttribute('aria-label','通知與待辦'+(cnt?'，'+cnt+' 件待處理':''));
   const it=(v,t,on)=>`<button data-a="pg" data-v="${v}" ${on?'aria-current="page"':''}>${t}</button>`;
-  $('side').innerHTML='<div class="sec">鑫彥瑜珈</div>'+MENU.map(([v,t])=>v==='-'?`<div class="sec">${t}</div>`
+  $('side').innerHTML='<div class="sec">鑫彥瑜珈</div>'+MENU.filter(([v])=>data.role!=='op'||!['home','rpt','-','set','ctr'].includes(v)).map(([v,t])=>v==='-'?`<div class="sec">${t}</div>`
     :v==='rpt'?`<button data-a="pg" data-v="rptx" aria-expanded="${rptOpen}">${t}<span aria-hidden="true">${rptOpen?'▾':'›'}</span></button>${rptOpen?`<div class="subm">${RSUB.map(([k,n])=>it('rpt:'+k,n,tab==='rpt'&&rp.kind===k)).join('')}</div>`:''}`
     :it(v,t,tab===v)).join('')+'<div class="sec">帳號</div><button data-a="refresh">重新整理</button><button data-a="logout">登出</button>';
+  if(data.role==='op'&&['home','rpt','set','ctr'].includes(tab))tab='att';
   return(tab==='att'&&cls?'':`<h2 class="pgt">${esc(pageName())}</h2>`)+views[tab==='home'?'rpt':tab]();
 }
 function render(){
@@ -1788,6 +1809,14 @@ if(a==='rpsh'){rp.psh=v?1:0;rp.pq='';return render()}
   const exRead=()=>{if(ex&&$('ex-d')){ex.d=$('ex-d').value;ex.no=$('ex-no').value}};
 if(a==='exgo'){exRead();return call('cardext',{id:ex.id,days:ex.d,note:ex.no})}
 if(a==='pftab'){pfRead();pf.tab=v;return pfRender()}
+if(a==='acmenu'){acx.menu=acx.menu===v?'':v;return render()}
+if(a==='acf'){acx.f=v;return render()}
+if(a==='acnew'){acx.ed={k:'new',old:'',role:'admin',n:'',email:'',pw:acPw()};acx.menu='';return render()}
+if(a==='acedit'){const x=(data.accts||[]).find(y=>y.n===v);if(!x)return;acx.ed={k:'ed',old:x.n,role:x.role,n:x.n,email:x.email,pw:''};acx.menu='';return render()}
+if(a==='acpw'){acx.ed={k:'pw',old:v,pw:acPw()};acx.menu='';return render()}
+if(a==='acx'){acx.ed=null;return render()}
+if(a==='acsave'){const e=acx.ed;if($('ac-n'))e.n=$('ac-n').value;if($('ac-e'))e.email=$('ac-e').value;if($('ac-r'))e.role=$('ac-r').value;if($('ac-p'))e.pw=$('ac-p').value;if(e.k==='pw')return call('acctpw',{n:e.old,pw:e.pw});return call('acctsave',{old:e.old,n:e.n,email:e.email,role:e.role,pw:e.pw})}
+if(a==='acoff'){const x=(data.accts||[]).find(y=>y.n===v);if(x&&!x.off&&armed!=='acoff'+v){armed='acoff'+v;return render()}armed='';acx.menu='';return call('acctoff',{n:v})}
 if(a==='cxnew'){kx.ed={isNew:1,title:'',text:'',days:'3',mode:'man',plans:[]};return render()}
 if(a==='cxed'){const t=(data.tpls||[]).find(x=>x.title===v);if(!t)return;kx.ed={isNew:0,title:t.title,text:t.text,days:t.days,mode:t.mode,plans:t.plans?t.plans.split('|'):[]};return render()}
 if(a==='cxx'){kx.ed=null;kx.add=null;kx.view=null;return render()}
@@ -1892,7 +1921,7 @@ if(e.target.id==='pf-own'||e.target.id==='pf-tr'){const t=e.target.parentNode.qu
   const p=data.plans.find(x=>x.id===val('c-p'));
   if(id==='c-p'){$('l-n').style.display=p?'none':'';$('c-n').value=p?p.name:'';if($('c-ql'))$('c-ql').textContent=p&&p.type==='點數'?'點數（點數卡）':p&&p.type==='無限'?'堂數（無限卡不用填）':p&&p.type==='期課'?'堂數（期課，開卡時自動預約每一堂）':'堂數';if(p){$('c-q').value=p.q;$('c-a').value=p.amt;if(p.vfrom&&p.vfrom>expIn(0))$('c-f').value=p.vfrom}}
   if(p)$('c-e').value=planExp(p,val('c-f')||expIn(0))});
-document.addEventListener('input',e=>{if(['cx-q','sf-q','sa-q'].includes(e.target.id)){const id=e.target.id,v=e.target.value;if(id==='cx-q'){kx.q=v;kx.pg=1}else if(id==='sf-q'){kx.sf.q=v;kx.sf.pg=1}else{kx.add.q=v;kx.add.m=''}render();const t=$(id);if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length}return}if(e.target.id==='rp-pq'){rp.pq=e.target.value;const q=rp.pq.trim().toLowerCase();document.querySelectorAll('.rpq').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)});return}
+document.addEventListener('input',e=>{if(e.target.id==='ac-q'){acx.q=e.target.value;render();const t=$('ac-q');if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length}return}if(['cx-q','sf-q','sa-q'].includes(e.target.id)){const id=e.target.id,v=e.target.value;if(id==='cx-q'){kx.q=v;kx.pg=1}else if(id==='sf-q'){kx.sf.q=v;kx.sf.pg=1}else{kx.add.q=v;kx.add.m=''}render();const t=$(id);if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length}return}if(e.target.id==='rp-pq'){rp.pq=e.target.value;const q=rp.pq.trim().toLowerCase();document.querySelectorAll('.rpq').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)});return}
   if(e.target.id==='tq-q'){tq.q=e.target.value;const q=tq.q.trim().toLowerCase();document.querySelectorAll('.tcd').forEach(c=>{c.hidden=!!q&&!(tq.by==='nm'?c.dataset.tn.includes(q):c.dataset.tr.split('\n').some(x=>x.includes(q)))});return}
   if(e.target.id==='cc-n')return ccPv();if(e.target.id==='pl-q'){pl.q=e.target.value;const t=pl.q.trim().toLowerCase();let n=0;document.querySelectorAll('.plc').forEach(c=>{c.hidden=!!t&&!c.dataset.n.includes(t);if(!c.hidden)n++});const z=$('pl-none');if(z){z.hidden=!!n||!t;z.textContent=`沒有符合「${pl.q}」的方案。`}return}if(e.target.id==='cr-q'){cr.q=e.target.value;const t=cr.q.trim().toLowerCase();let n=0;document.querySelectorAll('.crc').forEach(c=>{c.hidden=!!t&&!(cr.by==='card'?c.dataset.c:c.dataset.n).includes(t);if(!c.hidden)n++});const k=$('cr-n');if(k)k.textContent=`共 ${n} 門${cr.st==='off'?'封存的':''}課`;return}if(e.target.dataset.bk==='q'){bk.q=e.target.value;bk.n=200;clearTimeout(window.__bkT);window.__bkT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=document.querySelector('[data-bk=q]');if(i){i.focus();i.setSelectionRange(pos,pos)}},350);return}if(e.target.id==='as-q'){const t=e.target.value.toLowerCase().trim();document.querySelectorAll('.mi').forEach(o=>{o.hidden=!!t&&!o.dataset.k.includes(t)});return}if(e.target.id==='q'){q=e.target.value.toLowerCase();mpg=1;const st=e.target.selectionStart;render();const e2=$('q');if(e2){e2.focus();try{e2.setSelectionRange(st,st)}catch(x){}}}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sb-it'){e.preventDefault();return stItAdd()}if(e.key==='Enter'&&e.target.id==='py-q'){e.preventDefault();py.q=e.target.value;py.pg=0;return render()}
