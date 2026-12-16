@@ -189,6 +189,30 @@
   }
   .toast.show { opacity: 1; }
   .hidden { display: none !important; }
+  .line-warn-banner {
+    max-width: 1300px; margin: 14px auto 0; padding: 12px 16px;
+    border-radius: 12px; background: rgba(242, 116, 116, 0.16);
+    border: 1px solid rgba(242, 116, 116, 0.55); color: #ffd9d9;
+    font-size: 13px; line-height: 1.6;
+  }
+  .save-modal {
+    position: fixed; inset: 0; background: rgba(12, 6, 9, 0.92);
+    z-index: 1000; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 18px; overflow-y: auto;
+  }
+  .save-modal-tip {
+    background: #2c1a24; border: 1px solid var(--gold); color: var(--gold-soft);
+    padding: 10px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    margin-bottom: 12px; text-align: center; max-width: 420px;
+  }
+  .save-modal img {
+    max-width: 100%; max-height: 74vh; border-radius: 14px;
+    border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .save-modal-close {
+    margin-top: 14px; padding: 10px 24px; border-radius: 999px; border: none;
+    background: var(--gold); color: #24131c; font-weight: 800; font-size: 14px; cursor: pointer;
+  }
   .prompt-box {
     background: #170e13; border: 1px solid var(--border); border-radius: 12px;
     padding: 16px; white-space: pre-wrap; font-size: 13.5px; line-height: 1.7;
@@ -208,6 +232,11 @@
   </div>
   <div class="privacy-pill">🔒 100% 本機合成・客人照片絕不上傳雲端</div>
 </header>
+
+<div id="lineInAppBanner" class="line-warn-banner hidden">
+  ⚠️ <strong>偵測到您正在用 LINE 內建瀏覽器開啟：</strong>LINE 會擋檔案下載，而且關掉後會忘記 API Key。<br>
+  👉 請點手機右下角（或右上角）<strong>「⋮ / 分享」→「使用預設瀏覽器開啟（Safari / Chrome）」</strong>，就能順暢存圖與自動存住設定！
+</div>
 
 <div class="tabs">
   <button class="tab-btn active" onclick="switchTab('maker', this)">🎨 步驟 2：印出 9:16 筆記卡＋老師把關微調</button>
@@ -423,8 +452,12 @@
       <canvas id="cardCanvas" width="1080" height="1920"></canvas>
 
       <div class="btn-group" style="width:100%;">
-        <button type="button" class="btn btn-gold" onclick="downloadCard()">⬇️ 一鍵下載筆記卡 PNG</button>
+        <button type="button" class="btn btn-gold" onclick="downloadCard()">⬇️ 下載 / 儲存筆記卡圖片</button>
         <button type="button" class="btn btn-line" onclick="copyLineText()">📋 一鍵複製 LINE 暖心文案</button>
+      </div>
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <small style="color:var(--muted);font-size:12px;">📱 手機若無法直接下載，會自動彈出圖片讓你「長按儲存」</small>
+        <button type="button" class="btn-ghost" onclick="copyTeacherShareUrl()">🔗 複製「傳給老師不卡 LINE」專用網址</button>
       </div>
 
       <div class="line-box">
@@ -486,6 +519,12 @@
 </div>
 
 <div class="toast" id="toast">已完成！</div>
+
+<div id="saveModal" class="save-modal hidden" onclick="if(event.target===this)closeSaveModal()">
+  <div class="save-modal-tip">📱 手機存圖：請「長按下方圖片」→ 選「儲存圖片 / 加入照片」（或直接分享到 LINE）</div>
+  <img id="saveModalImg" alt="個人姿勢觀察與練習筆記卡">
+  <button type="button" class="save-modal-close" onclick="closeSaveModal()">關閉預覽</button>
+</div>
 
 <script>
 let uploadedImg = null;
@@ -1285,25 +1324,104 @@ ${noteLine}
   document.getElementById('linePreview').value = lineText;
 }
 
+function closeSaveModal() {
+  document.getElementById('saveModal').classList.add('hidden');
+}
+
+function openLongPressModal(dataUrl) {
+  document.getElementById('saveModalImg').src = dataUrl;
+  document.getElementById('saveModal').classList.remove('hidden');
+  showToast('📱 請長按圖片選擇「儲存圖片」或直接分享！');
+}
+
 function downloadCard() {
   const canvas = document.getElementById('cardCanvas');
   const name = document.getElementById('clientName').value.trim() || '學員';
   const date = document.getElementById('assessDate').value || 'note';
-  const link = document.createElement('a');
-  link.download = `鑫彥瑜珈_姿勢觀察筆記_${name}_${date}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
-  showToast('✅ 筆記卡 PNG 已下載！可直接傳 LINE 給學員');
+  const filename = `鑫彥瑜珈_姿勢觀察筆記_${name}_${date}.png`;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isLineInApp = /\bLine\//i.test(navigator.userAgent);
+
+  if (isLineInApp) {
+    openLongPressModal(canvas.toDataURL('image/png'));
+    return;
+  }
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) {
+      openLongPressModal(canvas.toDataURL('image/png'));
+      return;
+    }
+
+    if (isMobile && navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
+          showToast('✅ 已開啟手機分享／存圖選單！');
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    if (isMobile) {
+      openLongPressModal(canvas.toDataURL('image/png'));
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = url;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast('✅ 筆記卡 PNG 已下載！可直接傳 LINE 給學員');
+  }, 'image/png');
+}
+
+function copyTextFallback(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(okMsg);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(okMsg);
+  }
 }
 
 function copyLineText() {
   const txt = document.getElementById('linePreview').value;
-  navigator.clipboard.writeText(txt).then(() => showToast('✅ LINE 暖心解讀文案已複製！'));
+  copyTextFallback(txt, '✅ LINE 暖心解讀文案已複製！');
+}
+
+function copyTeacherShareUrl() {
+  const shareUrl = 'https://sinyanyoga.com.tw/admin-posture-card.html?openExternalBrowser=1';
+  copyTextFallback(shareUrl, '✅ 已複製「不卡 LINE 專用網址」！貼給老師點開會自動跳 Safari / Chrome');
 }
 
 function copyPrompt() {
   const txt = document.getElementById('aiPromptText').textContent;
-  navigator.clipboard.writeText(txt).then(() => showToast('✅ ChatGPT / Gemini 讀圖專屬指令已複製！'));
+  copyTextFallback(txt, '✅ ChatGPT / Gemini 讀圖專屬指令已複製！');
+}
+
+if (/\bLine\//i.test(navigator.userAgent)) {
+  document.getElementById('lineInAppBanner').classList.remove('hidden');
 }
 
 updateApiStatusUi();
