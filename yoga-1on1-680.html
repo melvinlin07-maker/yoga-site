@@ -746,9 +746,11 @@ body.lp799 {
 }
 @media (max-width: 600px) {
   .lp-brand__loc { display: none; }
+  .lp-brand__name { font-size: 13.5px; }
+  .lp-topbar__cta { font-size: 12px; padding: 6px 11px; }
   .lp-hero { padding: 14px 0 22px; }
   .lp-sec { padding: 28px 0; }
-  .lp-btn-primary { width: 100%; font-size: 14.5px; padding: 13px 12px; }
+  .lp-btn-primary { width: 100%; font-size: 14.5px; padding: 13px 12px; white-space: normal; text-align: center; line-height: 1.35; }
   .lp-offer-bar__price { text-align: left; width: 100%; border-top: 1px dashed rgba(224, 178, 75, .28); padding-top: 8px; }
   .lp-offer-bar__price strong { font-size: 27px; }
 }
@@ -766,6 +768,13 @@ body.lp799 {
 }
 
 /* 直式 9:16 實拍短片在右側卡片內的俐落比例 */
+html, body {
+  overflow-x: hidden;
+}
+.lp-hero__grid > *,
+.lp-steps-wrap > * {
+  min-width: 0;
+}
 .lp-video-card--portrait .lp-video-stage {
   position: relative;
   background: #14090e;
@@ -808,7 +817,7 @@ body.lp799 {
        data-line-purpose="reservation"
        data-cta-location="1on1_680_topbar_direct"
        data-offer="yoga_1on1_680"
-       data-offer-value="680">看一對一 $680 空檔 →</a>
+       data-offer-value="680">看 $680 空檔 →</a>
   </div>
 </header>
 
