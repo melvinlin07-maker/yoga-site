@@ -843,12 +843,17 @@ document.addEventListener("DOMContentLoaded", function () {
   initInstantSearch();
   initShareButtons();
   initArticleConversionWidget();
-  // In-App Browser (FB / IG) 跳轉 LINE 失敗時的救援彈窗
+  function isInAppBrowserUA() {
+    var ua = navigator.userAgent || "";
+    return /FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads|Line\/|MicroMessenger|;\s*wv\)/i.test(ua);
+  }
+
+  // In-App Browser (FB / IG / Threads / WebView) 跳轉 LINE 失敗時的救援彈窗
   function showLineFallbackModal(oaId, lineMessage, openUrl) {
     var existing = document.getElementById("lineFallbackModal");
     if (existing) existing.remove();
 
-    var isInApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent || "");
+    var isInApp = isInAppBrowserUA();
     clarityEvent("line_fallback_shown");
     if (typeof gtag === "function") {
       gtag("event", "line_inapp_fallback_shown", {
@@ -1271,7 +1276,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : LINE_URL;
 
       if (isMobile) {
-        var isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent || "");
+        var isInAppBrowser = isInAppBrowserUA();
         if (lineMessage) {
           var copyMessage = "✓ 已複製預約文字，進入 LINE 若未自動帶入可直接貼上送出！";
           function copyWithFallback() {
@@ -1289,13 +1294,9 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         }
         if (isInAppBrowser) {
-          // FB / IG 內建瀏覽器中，直接用 window.location.href 跳 https://line.me 會立刻洗掉原頁面，
-          // 導致 1.3 秒救援彈窗來不及出現、且常卡在 LINE 網頁登入畫面。
-          // 改為保留原頁並立即顯示雙軌救援卡片（含原地留手機寫入試算表），同時開新分頁嘗試喚醒 LINE App。
+          // FB / IG / Threads / WebView 內建瀏覽器中，直接跳轉或自動 window.open 都會洗掉或蓋住原頁面，
+          // 常卡在 LINE 網頁登入畫面。改為穩穩留在原頁顯示雙軌救援卡片（留手機＋手動開啟 LINE 鈕）。
           showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl);
-          try {
-            window.open(openUrl, "_blank", "noopener");
-          } catch (e) {}
         } else {
           // 一般外部瀏覽器（Safari / Chrome / Threads）：維持同步跳轉以保留 User Gesture＋1.3 秒保底救援
           window.scheduleLineFallback(LINE_OA_ID, lineMessage, openUrl);
@@ -1329,12 +1330,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (msg && navigator.clipboard && navigator.clipboard.writeText) {
       try { navigator.clipboard.writeText(msg); } catch (e) {}
     }
-    var isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent || "");
+    var isInAppBrowser = isInAppBrowserUA();
     if (isInAppBrowser) {
       showLineFallbackModal(LINE_OA_ID, msg, targetUrl);
-      try {
-        window.open(targetUrl, "_blank", "noopener");
-      } catch (e) {}
     } else {
       window.scheduleLineFallback(LINE_OA_ID, msg, targetUrl);
       window.location.href = targetUrl;
