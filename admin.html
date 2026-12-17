@@ -145,6 +145,16 @@ body.xmas #title::after{content:' 🎄'}.snow{position:fixed;inset:0;pointer-eve
 .adup{display:block;position:relative;width:min(100%,320px);aspect-ratio:4/5;margin:6px auto;border:2px dashed #c9ccd6;border-radius:10px;background:#f1f2f8;overflow:hidden;cursor:pointer}.adup span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#555}.adup img{width:100%;height:100%;object-fit:cover}.adup input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .adth{width:56px;height:70px;border-radius:6px;background:#f1f2f8;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#888}.adth img{width:100%;height:100%;object-fit:cover}.adord{display:flex;flex-direction:column;gap:4px}.adord .b{margin:0;min-height:32px;padding:2px 10px}.prgift{display:inline-block;margin-top:4px;background:#fff1e6;color:#b4541b;border-radius:6px;padding:2px 8px;font-size:13px}
 .adpop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}.adbox{position:relative;width:min(92vw,420px)}.adx{position:absolute;top:-14px;right:-6px;z-index:2;background:#fff;border-radius:50%;width:38px;height:38px}.adtrk{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:14px;scrollbar-width:none}.adsl{flex:0 0 100%;scroll-snap-align:center}.adsl>a,.adsl>img{display:block}.adsl img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}.adcard{background:#fff;border-radius:14px;padding:0 0 16px;overflow:hidden}.adcard img{border-radius:0;aspect-ratio:16/10}.adcard h3,.adcard p{margin:12px 16px 0}.adcard p{white-space:pre-line;color:#555}.adcard .b{margin:14px 16px 0;display:inline-flex}.adhint{color:#fff;text-align:center;font-size:13px;margin:8px 0 0}
+body.stu header{display:none}body.stu main{padding-bottom:160px}body.stu #msg{bottom:calc(62px + env(safe-area-inset-bottom));z-index:39}
+.fbbot{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06)}.fbbot button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;font-size:12px;color:#777;min-height:62px}.fbbot button[aria-current=page]{color:var(--plum);font-weight:700}
+.fbme{width:50px;height:50px;border-radius:50%;border:3px solid #fff;background:var(--plum);color:#fff;font:700 20px "Noto Sans TC",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;flex:none}.fbhero .fbme{position:absolute;top:12px;right:12px;z-index:2}.fbme.fbbig{width:100px;height:100px;font-size:40px;margin:0 auto}
+.fbtop{display:flex;justify-content:space-between;align-items:center}.fbback{border:0;background:none;font-size:16px;color:#333;display:flex;align-items:center;gap:8px;min-height:44px;padding:0}.fbpt{font-size:26px;margin:8px 0 10px}.fbtabs.fbst2{position:static;background:transparent;margin:0 -16px 14px}
+.fbemp{text-align:center;padding:30px 0 20px;font-size:17px}.fbemp .ci{width:136px;height:136px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.fbdbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60}.fbdrw{position:fixed;top:0;bottom:0;left:0;width:min(74vw,340px);background:#fff;z-index:61;overflow-y:auto;padding:30px 22px;animation:fbin .2s ease-out}@keyframes fbin{from{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){.fbdrw{animation:none}}.fbdx{position:fixed;top:16px;right:14px;z-index:62;border:0;background:none;color:#fff;font-size:22px;display:flex;flex-direction:column;align-items:center;min-height:56px}.fbdx span{font-size:14px;font-weight:700}
+.fbdn{text-align:center;font:700 22px "Noto Sans TC",sans-serif;margin:12px 0 10px}.fbded{display:block;width:100%;border:1px solid var(--line);background:#fff;border-radius:22px;min-height:42px;font-size:16px}.fbdm{margin-top:18px}.fbdm button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;font-size:18px;font-weight:700;padding:13px 4px;color:#222;text-align:left;min-height:52px}.fbdm svg{color:#d2453b;flex:none}.fbdm hr{border:0;border-top:1px solid #aaa;margin:8px 0}
+.fbbk .fbn{margin-top:4px}.fbchip{font-size:13px;font-weight:700;border-radius:8px;padding:2px 10px;background:#eee;color:#555}.fbchip.ok{background:#e5f4ea;color:var(--ok)}.fbchip.wait{background:#fff4dd;color:#b7791f}.fbchip.bad{background:#fdecec;color:var(--bad)}
+.fbcd{position:relative;padding-top:46px}.fbbd{position:absolute;left:0;top:0;background:#e9e9e9;border-radius:14px 0 14px 0;padding:5px 16px;font-size:14px;font-weight:700}.fbbd.wait{background:#fff4dd;color:#9a6512}.fbbd.bad{background:#fdecec;color:var(--bad)}.fbcn{font-size:19px}.fbcr{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.fbhis{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:18px;min-height:40px;padding:0 14px;font-size:15px}.fbleft{font-size:15px;color:#555}.fbleft b{font-size:24px;color:#222;margin:0 2px}.fbq{font-size:17px;margin:4px 0}.fbper{display:flex;align-items:center;gap:6px;color:#555}.fbper svg{color:#d2453b}
+.fbym{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:6px}.fb2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fbbtn{display:block;width:100%;min-height:52px;border-radius:26px;border:0;background:var(--plum);color:#fff;font-size:18px;font-weight:700;margin-top:18px}.fbpf .fbme{margin-bottom:14px}.b.fbadd{min-height:52px;padding:0 34px;font-size:18px}
 .fbhero{position:relative;margin:-16px -16px 0}.fbbn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2;max-height:440px;background:var(--soft)}.fbbn::-webkit-scrollbar{display:none}.fbbn>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}.fbbn0{flex:0 0 100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--soft),#e6d3cf)}.fbbn0 img{width:44%;max-width:240px;border-radius:50%}.fbbn0 span{font:700 30px "Noto Serif TC",serif;color:var(--plum)}.fbbc{position:absolute;right:12px;bottom:28px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:6px}.fbtree{position:absolute;left:14px;bottom:16px;font-size:32px}
 .fbhd{position:relative;background:var(--card);margin:-16px -16px 0;border-radius:20px 20px 0 0;padding:18px 16px 8px}.fbhd h2{font-size:22px}.fbrate{border:0;background:none;padding:8px 0 0;font-size:14px;color:#555;display:flex;align-items:center;gap:8px}.fbrate b{background:#fdecec;color:#d2453b;padding:2px 8px;border-radius:8px}
 .fbtabs{position:sticky;top:0;z-index:20;display:flex;background:var(--card);margin:0 -16px 14px;border-bottom:1px solid var(--line)}.fbtabs:first-child{margin-top:-16px}.fbtabs button{flex:1;border:0;background:none;padding:12px 2px;font-size:16px;color:#666;position:relative;min-height:50px}.fbtabs button[aria-selected=true]{color:var(--ink);font-weight:700}.fbtabs button[aria-selected=true]::after{content:'';position:absolute;left:6%;right:6%;bottom:0;height:4px;border-radius:2px;background:var(--plum)}body.xmas .fbtabs button[aria-selected=true]::after{background:repeating-linear-gradient(-55deg,#c8343a 0 7px,#fff 7px 12px)}
@@ -246,13 +256,14 @@ function got0(res,action){
         dl([['老師',r=>r.te],['開課堂數',r=>r.n],['上課人次',r=>r.came],['薪資合計',r=>r.pay]],L,`老師薪資總表_${x.y}-${x.m}`)}
       if(!P.length)say(`${x.y} 年 ${+x.m} 月沒有開成的課，下載的檔案是空的。`);return render()}
     if(res.rpt){rp.data=res.rpt;say('報表已更新。');return render()}
+    if(res.carduse){cuse=res.carduse;say('');return render()}
     if(res.adimgs){adImgs=res.adimgs;if(MODE!=='admin')say('');return render()}
     if(res.sigtext){kx.view=res.sigtext;say('');return render()}
     if(res.ntlog){st.lgRows=res.ntlog;say('');return render()}
     if(res.bimg){bimg=res.bimg;bimgReq=0;if(MODE!=='admin')try{store.set('sy-bimg',JSON.stringify({k:bimgK,b:bimg}))}catch(e){}return render()}
     if(res.cphotos){cph=res.cphotos;try{store.set('sy-cph',JSON.stringify({v:cphv,p:cph}))}catch(e){}return render()}
     if(res.photos){tph=res.photos;store.set('sy-tph',JSON.stringify({v:tphv,p:tph}));say('');return render()}
-    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';stBn=null;bimg=null;bimgReq=0}if(action==='todo'&&/^已新增/.test(res.msg||''))hm.add=null;if(action==='promosave'&&/^已(新增|儲存)/.test(res.msg||''))pmx.ed=null;if(action==='adsave'&&/^已(新增|儲存)/.test(res.msg||'')){adx.ed=null;adImgs=null;adReq=0}if(action==='addel'){adImgs=null;adReq=0}if(action==='msgmembers'&&/^已傳給/.test(res.msg||''))hm.msg=null;if(action==='carehide'&&rp.kind==='home')rptLoad();if(/^acct(save|pw)$/.test(action)&&/^已/.test(res.msg||''))acx.ed=null;if(action==='ctrsave'&&/^已(發布|儲存)/.test(res.msg||''))kx.ed=null;if(action==='sigadd'&&/^已新增/.test(res.msg||''))kx.add=null;if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
+    if(action==='teacher'||action==='teaimg')timg={};if(action==='brandset'){st.b=null;stLogo='';stBn=null;bimg=null;bimgReq=0}if(action==='todo'&&/^已新增/.test(res.msg||''))hm.add=null;if(action==='addkin'&&/^已新增/.test(res.msg||''))kinf=0;if(action==='promosave'&&/^已(新增|儲存)/.test(res.msg||''))pmx.ed=null;if(action==='adsave'&&/^已(新增|儲存)/.test(res.msg||'')){adx.ed=null;adImgs=null;adReq=0}if(action==='addel'){adImgs=null;adReq=0}if(action==='msgmembers'&&/^已傳給/.test(res.msg||''))hm.msg=null;if(action==='carehide'&&rp.kind==='home')rptLoad();if(/^acct(save|pw)$/.test(action)&&/^已/.test(res.msg||''))acx.ed=null;if(action==='ctrsave'&&/^已(發布|儲存)/.test(res.msg||''))kx.ed=null;if(action==='sigadd'&&/^已新增/.test(res.msg||''))kx.add=null;if(action==='payset'){st.sh='';st.pf=null;stQr='';bimg=null;bimgReq=0}if(action==='ntset'&&res.msg==='已儲存。')st.ntk='';
     if(action==='newslot'&&/^已新增/.test(res.msg||'')){ssh='';nf=null}
     if(action==='course'&&/^已/.test(res.msg||'')){crsh='';ce=null}
     if((action==='catsave'||action==='coursesort')&&/^已/.test(res.msg||''))crsh='';
@@ -507,16 +518,21 @@ function ptsHtml(){const P=data.pts,c=P.cfg,earn=[[c.PT_BIND,'第一次用 LINE 
   <div class="card"><h3>得點與扣點紀錄</h3>${P.rows.map(r=>`<div class="li"><span>${esc(r.why)}<br><span class="sub">${esc(r.d)}${r.exp&&r.pts>0?'・'+esc(r.exp)+' 到期':''}</span></span><b style="color:${r.pts>0?'var(--ok,#2f7a52)':'var(--bad)'}">${r.pts>0?'+':''}${r.pts}</b></div>`).join('')||'<p class="sub">還沒有紀錄。</p>'}</div>
   <details class="card"><summary><b>點數規則</b>（第 ${esc(P.ver)} 版）</summary><div class="sub" style="white-space:pre-wrap;margin-top:8px">${esc(P.rules)}</div></details>`}
 function profileHtml(){
-  const me=data.me;
-  return`<div class="card"><h3>我的資料</h3><div class="form"><label>姓名<input value="${esc(me.n)}" disabled></label><label>手機<input value="${esc(me.phone)}" disabled></label>
-    <label>生日${(data.opt||{}).rq&&data.opt.rq.birth?' <b class="rd">（必填）</b>':''}<input id="pf-bd" type="date" value="${esc(me.birth)}"></label><label>Email${(data.opt||{}).rq&&data.opt.rq.email?' <b class="rd">（必填）</b>':''}<input id="pf-em" type="email" inputmode="email" autocomplete="email" value="${esc(me.email)}" placeholder="name@example.com"></label>
-    <label>身分證字號（簽契約用，選填）<input id="pf-idn" value="${esc(me.idn||'')}" autocomplete="off"></label><label>地址（簽契約用，選填）<input id="pf-addr" value="${esc(me.addr||'')}" autocomplete="street-address"></label><label>緊急聯絡人（姓名、電話）${(data.opt||{}).rq&&data.opt.rq.sos?' <b class="rd">（必填）</b>':''}<input id="pf-sos" value="${esc(me.sos)}"></label>${btn('profile','','儲存')}</div>
-    <p class="sub">${me.mail?'有填 Email 的話，預約成功、取消、候補補上、課卡快到期，都會寄信通知你（家人的預約也會寄給你）。':''}姓名和手機要改請跟老師說。</p></div>
-  <div class="card"><h3>家人共用</h3><p class="sub">跟你一起上課、但沒有自己帳號的家人，加在這裡，預約時就可以選「幫誰預約」，用你的課卡幫她約。上課名單會顯示她的名字。</p>
-    ${me.kin.map(k=>`<div class="li"><b>${esc(k.n)}</b>${k.own?btn('delkin',k.id,armed==='delkin'+k.id?'再按一次，確定移除':'移除','g'):'<span class="sub">有自己的帳號</span>'}</div>`).join('')}
-    <div class="row" style="margin-top:8px"><input id="kn" placeholder="家人的名字" style="flex:1">${btn('addkin','','新增家人')}</div></div>`;
+  const me=data.me,rq=(data.opt||{}).rq||{},must=t=>`<b class="rd">*</b>${t}`;
+  return`<div class="card fbpf"><div class="fbme fbbig" aria-hidden="true">${esc(String(me.n||'?').slice(0,1))}</div><div class="form one">
+    <div class="fb2"><label>${must('姓名')}<input value="${esc(me.n)}" disabled></label><label>性別<select id="pf-sx">${opts([['','不填'],['女','女性'],['男','男性']],me.sex||'')}</select></label></div>
+    <label>暱稱<input id="pf-nk" value="${esc(me.nick||'')}" maxlength="20" placeholder="請輸入暱稱"></label><p class="sub">開放看預約名單時，同學會看到你的暱稱（沒填就顯示 王○美 這樣的名字）。</p>
+    <label>Email${rq.email?' <b class="rd">（必填）</b>':''}<input id="pf-em" type="email" inputmode="email" autocomplete="email" value="${esc(me.email)}" placeholder="name@example.com"></label><p class="sub">${me.mail?'＊有填 Email，預約成功、取消、候補補上、課卡快到期都會寄信通知你。':''}</p>
+    <b class="fl">出生年月日${rq.birth?' <span class="rd">（必填）</span>':''}</b>${ymdBox('pf-b',me.birth)}
+    <label>${must('手機號碼')}<input value="${esc(me.phone)}" disabled></label><p class="sub">姓名和手機要改請跟老師說。</p>
+    <h3 style="margin-top:10px">緊急聯絡人資料</h3>
+    <label>姓名、電話${rq.sos?' <b class="rd">（必填）</b>':''}<input id="pf-sos" value="${esc(me.sos)}" placeholder="例如：王大明 0912-345-678"></label>
+    <h3 style="margin-top:10px">簽契約用（選填）</h3>
+    <label>身分證字號<input id="pf-idn" value="${esc(me.idn||'')}" autocomplete="off"></label><label>地址<input id="pf-addr" value="${esc(me.addr||'')}" autocomplete="street-address"></label>
+    <button class="fbbtn" data-a="profile" data-v="">儲存</button></div></div>${brandFoot()}`;
 }
-function student(){const main=[0,4,7,8].includes(stab),body=student0();return(main?fbHero():'')+fbTabs()+body}
+function student(){const main=[0,4,7,8].includes(stab),body=student0(),T={1:'我的預約',3:'我的課卡方案',9:'購買紀錄',5:'個人資料',10:'家庭成員',6:'我的點數',2:'我的課（老師）'};
+  return(main?fbHero()+fbTabs():`<div class="fbtop"><button class="fbback" data-a="stab" data-v="0">${MI.back} 回主場館</button>${fbMe()}</div><h2 class="fbpt">${T[stab]||''}</h2>`)+body+fbBot()+(drw?fbDrawer():'')}
 function student0(){
   const me=data.me,d=day(),kin=me.kin||[],nm=id=>id?(kin.find(k=>k.id===id)||{}).n||'':'你';
   if(fw&&!kin.some(k=>k.id===fw))fw='';
@@ -530,13 +546,14 @@ function student0(){
   if(stab===2&&data.teach)return teacherCards(data.teach)+btn('refresh','','重新整理','g');
   if(stab===7)return(store.get('sy-want')&&!me.balance?`<div class="card warn"><h3>你想約的課</h3><p>${esc(store.get('sy-want').split('~').join(' '))}</p><p class="sub">請在下面選方案按「購買」；老師確認收款、開卡後，回到「課程預約」就可以約了（名額沒有保留）。</p>${btn('wantx','','不用了','g')}</div>`:'')+plansHtml()+payInfo();
   if(stab===8)return aboutHtml();
-  if(stab===3)return btn('stab','7','＋ 購買課卡','')+'<div style="height:12px"></div>'+payInfo()+cardsHtml()+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的購買紀錄','g'));
+  if(stab===3)return myCards();
   if(stab===4)return teacherGrid();
-  if(stab===5)return profileHtml()+brandFoot();
+  if(stab===5)return profileHtml();
   if(stab===6&&data.pts)return ptsHtml();
   const tag=w=>w?` <span class="tag">${esc(w)}</span>`:'';
-  if(stab===1)return head+`<div class="card"><h3>接下來的課</h3>${data.up.map(u=>`<div class="li"><span>${esc(u.d)} ${esc(u.t)}　<b>${esc(u.nm)}</b>${tag(u.who)}<br><span class="sub">${u.te?esc(u.te)+'・':''}${u.cx?'取消期限：'+esc(u.by):'已過取消時限，要取消請傳 LINE'}</span>${calBtns(u.key)}</span>${u.cx?btn('cancel',pk(u.key,u.who?u.m:''),'取消','g'):''}</div>`).join('')||'<p class="sub">目前沒有預約。</p>'}</div>
-    <div class="card"><h3>最近上過的課</h3>${data.past.map(u=>`<div class="li"><span>${esc(u.d)} ${esc(u.t)}　${esc(u.nm)}${tag(u.who)}${u.te?` <span class="sub">${esc(u.te)}</span>`:''}</span><span class="sub">${SMARK[u.s]||''}</span></div>`).join('')||'<p class="sub">還沒有紀錄。</p>'}</div>`+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的完整紀錄','g'));
+  if(stab===1)return myBk();
+  if(stab===9)return myBuys();
+  if(stab===10)return myKin();
   const R=data.rules,W=R.W0||0,ds=data.days,md=s=>+s.slice(5,7)+'/'+ +s.slice(8);
   const pager=`<div class="row" style="margin-bottom:8px">${btn('wk',W-14,'◀ 前兩週','g',W<=0)}<span class="sub">${md(ds[0].date)}～${md(ds[ds.length-1].date)}</span>${btn('wk',W+14,'後兩週 ▶','g',W+14>=R.DAYS)}</div>`;
   const whoBar=kin.length?`<div class="card"><b>幫誰預約</b><div class="chips" style="margin:8px 0 0">${[['','自己']].concat(kin.map(k=>[k.id,k.n])).map(([id,n])=>btn('fw',id,esc(n),fw===id?'':'g')).join('')}</div></div>`:'';
@@ -1301,7 +1318,7 @@ const IC={clock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" str
   cal:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>'};
 const fbAv=(te,cls)=>`<div class="fbav ${cls||''}">${te&&tph&&tph[te]?`<img src="${esc(tph[te])}" alt="">`:IC.person}</div>`;
 function fbHero(){const b=data.brand||{},bn=(bimg&&bimg.bn)||[],X=(data.opt||{}).xmas,rv=data.reviews||{n:0};
-  return`<div class="fbhero"><div class="fbbn" id="fbbn">${bn.length?bn.map((u,i)=>`<img src="${esc(u)}" alt="${esc(b.name||'')} 橫幅 ${i+1}">`).join(''):`<div class="fbbn0">${bimg&&bimg.logo?`<img src="${esc(bimg.logo)}" alt="${esc(b.name||'')}">`:`<span>${esc(b.name||'鑫彥瑜珈')}</span>`}</div>`}</div>${bn.length>1?`<span class="fbbc" id="fbbc">1 / ${bn.length}</span>`:''}${X?'<span class="fbtree" aria-hidden="true">🎄🎁</span>':''}</div>
+  return`<div class="fbhero"><div class="fbbn" id="fbbn">${bn.length?bn.map((u,i)=>`<img src="${esc(u)}" alt="${esc(b.name||'')} 橫幅 ${i+1}">`).join(''):`<div class="fbbn0">${bimg&&bimg.logo?`<img src="${esc(bimg.logo)}" alt="${esc(b.name||'')}">`:`<span>${esc(b.name||'鑫彥瑜珈')}</span>`}</div>`}</div>${bn.length>1?`<span class="fbbc" id="fbbc">1 / ${bn.length}</span>`:''}${X?'<span class="fbtree" aria-hidden="true">🎄🎁</span>':''}${fbMe()}</div>
   <div class="fbhd"><h2>${esc(b.name||'鑫彥瑜珈')}</h2>${rv.n?`<button class="fbrate" data-a="stab" data-v="8"><b>${rv.avg} ★</b>${rv.n} 則評價</button>`:''}</div>`}
 const fbTabs=()=>`<div class="fbtabs" role="tablist">${[[0,'課程預約'],[4,'師資陣容'],[7,'課卡方案'],[8,'關於場館']].map(([v,t])=>`<button role="tab" data-a="stab" data-v="${v}" aria-selected="${stab===v}">${t}</button>`).join('')}</div>`;
 /* 週曆：一～日；超出已載入的兩週就重新讀 */
@@ -1339,6 +1356,65 @@ function shrinkBn(file){return new Promise((ok,no)=>{const r=new FileReader();r.
     for(let q=.85;q>.4;q-=.08){const u=c.toDataURL('image/jpeg',q);if(u.length<46000)return ok(u)}}
   no(new Error('圖片太大，請換一張'))};im.src=r.result};r.readAsDataURL(file)})}
 if(MODE!=='admin')setInterval(()=>{const g=$('fbbn');if(g&&g.children.length>1&&!document.hidden&&!document.querySelector('.sheet,.adpop')){const i=(Math.round(g.scrollLeft/g.clientWidth)+1)%g.children.length;g.scrollTo({left:i*g.clientWidth,behavior:'smooth'})}},5000);
+/* ---------- 會員中心（2026-12-17 照 FitBook 頭像選單）＋ 底部快速列 ---------- */
+let drw=0,rtab='u',ctab='on',btab='pay',cuse=null,kinf=0;
+const fsl=d=>String(d||'').replace(/-/g,'/');
+const MI={back:'<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3 2 9l6 6M2 9h15a7 7 0 0 1 7 7v1"/></svg>',
+  cal:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>',
+  card:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h6M6 14h4"/></svg>',
+  bag:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>',
+  user:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-6.5 8-6.5s7.4 2.1 8 6.5"/></svg>',
+  ppl:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>',
+  star:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  out:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h8M13 8l4 4-4 4"/></svg>',
+  hist:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>',
+  clip:'<svg width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="12" y="10" width="40" height="48" rx="3" stroke="#333" stroke-width="3"/><rect x="24" y="5" width="16" height="9" rx="2" fill="#4caf50" stroke="#333" stroke-width="3"/><path d="m18 25 3 3 5-5M18 35l3 3 5-5M18 45l3 3 5-5" stroke="#4caf50" stroke-width="3"/><path d="M31 26h14M31 36h14M31 46h14" stroke="#333" stroke-width="3"/></svg>',
+  tick:'<svg width="80" height="60" viewBox="0 0 80 60" fill="none" aria-hidden="true"><path d="M8 18h56a4 4 0 0 1 4 4v4a6 6 0 0 0 0 12v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" stroke="#333" stroke-width="3"/><path d="m18 26 2.5 5 5.5.8-4 3.9 1 5.4-5-2.6-5 2.6 1-5.4-4-3.9 5.5-.8z" fill="#4caf50"/><path d="M32 30h14M32 36h10M56 26v14" stroke="#333" stroke-width="3"/></svg>'};
+const fbMe=()=>`<button class="fbme" data-a="drw" data-v="1"${drw?' style="visibility:hidden"':''} aria-label="會員選單：${esc((data.me||{}).n||'')}">${esc(String((data.me||{}).n||'?').slice(0,1))}</button>`;
+const fbEmp=(ic,t)=>`<div class="fbemp"><div class="ci">${ic}</div><p>${t}</p></div>`;
+const subTabs=(k,cur,L)=>`<div class="fbtabs fbst2" role="tablist">${L.map(([v,t])=>`<button role="tab" data-a="${k}" data-v="${v}" aria-selected="${cur===v}">${t}</button>`).join('')}</div>`;
+function fbBot(){const on=v=>v==='m'?drw?'page':'false':(v===0?[0,4,7,8].includes(stab):stab===v)?'page':'false';
+  return`<nav class="fbbot" aria-label="快速選單">${[[0,MI.home,'課程預約'],[1,MI.cal,'我的預約'],[3,MI.card,'我的課卡'],[9,MI.bag,'購買紀錄']].map(([v,ic,t])=>`<button data-a="stab" data-v="${v}" aria-current="${on(v)}">${ic}<span>${t}</span></button>`).join('')}<button data-a="drw" data-v="1" aria-current="${on('m')}">${MI.user}<span>會員</span></button></nav>`}
+function fbDrawer(){const me=data.me,it=(v,ic,t)=>`<button data-a="stab" data-v="${v}">${ic}<span>${t}</span></button>`;
+  return`<div class="fbdbg" data-a="drw" data-v="0"></div><button class="fbdx" data-a="drw" data-v="0" aria-label="關閉選單">✕<span>關閉</span></button><div class="fbdrw" role="dialog" aria-label="會員選單"><div class="fbme fbbig" aria-hidden="true">${esc(String(me.n||'?').slice(0,1))}</div><div class="fbdn">${esc(me.n)}</div><button class="fbded" data-a="stab" data-v="5">編輯個人資料</button>
+  <div class="fbdm">${it(1,MI.cal,'我的預約')}${it(3,MI.card,'我的課卡方案')}${it(9,MI.bag,'購買紀錄')}<hr>${data.pts?it(6,MI.star,'我的點數'):''}${data.teach?it(2,MI.cal,'我的課（老師）'):''}${it(10,MI.ppl,'家庭成員')}<button data-a="logout">${MI.out}<span>登出</span></button></div></div>`}
+/* 我的預約：即將到來（預約＋候補）／歷史紀錄 */
+function myBk(){const me=data.me,kin=me.kin||[],kn=id=>(kin.find(k=>k.id===id)||{}).n||'',wd=d=>'日一二三四五六'[new Date(d+'T12:00:00').getDay()];
+  const W=[];(data.days||[]).forEach(d=>d.classes.forEach(c=>{if(c.mywait)W.push({d:d.date,c,pos:c.mywait,m:''});(c.wt||[]).forEach(([id,p])=>{if(id!==''&&kin.some(k=>k.id===id))W.push({d:d.date,c,pos:p,m:id})})}));
+  const who=n=>n?` <span class="tag">${esc(n)}</span>`:'';
+  if(rtab==='h')return subTabs('rtab',rtab,[['u','即將到來'],['h','歷史紀錄']])+(data.past.length?data.past.map(u=>`<div class="card fbbk"><div class="row"><b>${esc(u.d)} ${esc(u.t)}</b><span class="fbchip ${u.s==='n'?'bad':''}">${SMARK[u.s]||''}</span></div><div class="fbn"><b>${esc(u.nm)}</b>${who(u.who)}</div>${u.te?`<div class="sub">${esc(u.te)}</div>`:''}</div>`).join('')+'<p class="sub" style="text-align:center">只顯示最近 10 堂。</p>':fbEmp(MI.clip,'尚無預約歷史紀錄'))+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的完整紀錄','g'));
+  const L=data.up.map(u=>`<div class="card fbbk"><div class="row"><b>${esc(u.d)} ${esc(u.t)}</b><span class="fbchip ok">已預約</span></div><div class="fbn"><b>${esc(u.nm)}</b>${who(u.who)}</div><div class="sub">${u.te?esc(u.te)+'・':''}${u.cx?'取消期限：'+esc(u.by):'已過取消時限，要取消請傳 LINE'}</div><div class="acts">${u.cx?btn('cancel',pk(u.key,u.who?u.m:''),'取消預約','g'):''}</div>${calBtns(u.key)}</div>`)
+   .concat(W.map(w=>`<div class="card fbbk"><div class="row"><b>${+w.d.slice(5,7)}/${+w.d.slice(8)}（${wd(w.d)}） ${esc(w.c.t)}</b><span class="fbchip wait">候補第 ${w.pos} 位</span></div><div class="fbn"><b>${esc(w.c.nm)}</b>${who(kn(w.m))}</div>${w.c.te?`<div class="sub">${esc(w.c.te)}</div>`:''}<div class="acts">${btn('unwait',pk(w.c.key,w.m),'退出候補','g')}</div></div>`));
+  return subTabs('rtab',rtab,[['u','即將到來'],['h','歷史紀錄']])+(rateHtml(data.rate))+(L.length?L.join('')+(W.length?'':''):fbEmp(MI.clip,'尚無預約和候補記錄'))+'<p class="sub" style="text-align:center">候補只列出未來兩週內的課。</p>'}
+/* 我的課卡方案：未開通／使用中／已用完、過期 */
+function myCards(){const L=data.cards||[],G={wait:L.filter(c=>c.st==='未開始'),on:L.filter(c=>c.st==='使用中'),end:L.filter(c=>c.st==='已用完'||c.st==='已過期')},V=G[ctab]||[];
+  const ty=u=>u==='無限'?'無限方案':u==='期課'?'期課方案':u==='點'?'點數方案':'堂數方案';
+  const left=c=>c.u==='無限'?'<b>不限</b>':c.u==='期課'?`可補課 <b>${c.left}</b>堂`:`剩餘 <b>${c.left}</b>${c.u||'堂'}`;
+  let sh='';if(cuse){sh=`<div class="shbg" data-a="cusex" data-v=""></div><div class="sheet" role="dialog" aria-label="使用紀錄"><div class="row"><h3>${esc(cuse.name)} 使用紀錄</h3><button class="x" data-a="cusex" data-v="" aria-label="關閉">✕</button></div>${cuse.list.map(r=>`<div class="li"><span>${fsl(r.d)} ${esc(r.t)}　<b>${esc(r.nm)}</b>${r.who?` <span class="tag">${esc(r.who)}</span>`:''}${r.te?`<br><span class="sub">${esc(r.te)}</span>`:''}</span><span class="fbchip ${r.s==='n'?'bad':r.s==='a'?'':'ok'}">${SMARK[r.s]||''}</span></div>`).join('')||'<p class="sub">這張課卡在本系統還沒有使用紀錄。</p>'}<p class="sub">FitBook 時期的扣堂紀錄，請到「購買紀錄」看 FitBook 紀錄。</p></div>`}
+  return subTabs('ctab',ctab,[['wait','未開通課卡'],['on','使用中課卡'],['end','已用完 / 過期']])
+  +(V.length?V.map(c=>{const dl=c.exp&&c.st==='使用中'?toDay(c.exp):null;return`<div class="card fbcd"><span class="fbbd">${ty(c.u)}</span><b class="fbcn">${esc(c.name)}</b>${c.who?` <span class="tag">家人 ${esc(c.who)} 的卡</span>`:''}<div class="sub">${fsl(c.from)||'—'} ~ ${fsl(c.exp)||'無期限'}${dl!=null&&dl<=30?` <span style="color:var(--bad)">（還有 ${dl} 天到期）</span>`:''}</div>${c.bk?`<div class="sub">已預約 ${c.bk} 堂（還沒上）</div>`:''}<div class="fbcr"><button class="fbhis" data-a="cuse" data-v="${esc(c.id)}">${MI.hist} 使用紀錄</button><span class="fbleft">${left(c)}</span></div></div>`}).join(''):fbEmp(MI.tick,'尚無購買方案'))
+  +`<div style="text-align:center;margin-top:8px">${btn('stab','7','＋ 購買課卡','g')}</div>`+sh}
+/* 購買紀錄：等待付款／購買紀錄 */
+function myBuys(){const B=data.buys||[],A=((data.renew||{}).asked)||[],un=b=>b.u==='無限'?'不限堂數':`儲值 ${b.q}${b.u==='點'?'點':'堂'}`;
+  const card=(bd,cls,t,sub,b)=>`<div class="card fbcd"><span class="fbbd ${cls}">${bd}</span><b class="fbcn">${esc(t)}</b>${b&&b.who?` <span class="tag">${esc(b.who)}</span>`:''}${sub}</div>`;
+  const per=b=>`<div class="fbper">${IC.clock} 使用期限：從 ${fsl(b.from||b.at)} 到 ${fsl(b.exp)||'無期限'}</div>`;
+  if(btab==='done'){const L=B.filter(b=>b.st==='已開卡');return subTabs('btab',btab,[['pay','等待付款'],['done','購買紀錄']])+(L.length?L.map(b=>card('完成付款','',b.name,`<div class="fbq">${un(b)} / NT$${Number(b.amt||0).toLocaleString()}</div>${per(b)}<div class="sub">${esc(b.at)} 購買${b.way?'・'+esc(b.way):''}</div>`,b)).join(''):fbEmp(MI.bag.replace('width="24" height="24"','width="64" height="64"'),'尚無購買紀錄'))+(hist?histHtml(hist.hist):btn('history','','看 FitBook 時期的購買紀錄','g'))}
+  const P=A.map(a=>card('已送出需求','wait',a.text,`<div class="sub">${esc(a.at)} 送出・老師會跟你聯絡收款，收款後才開卡</div>`))
+   .concat(B.filter(b=>b.st==='待確認').map(b=>card('等待確認','wait',b.name,`<div class="fbq">${un(b)} / NT$${Number(b.amt||0).toLocaleString()}</div><div class="sub">${esc(b.at)}・${esc(b.way||'')}・老師確認收款後開卡</div>`,b)))
+   .concat(B.filter(b=>b.st==='未收款').map(b=>card('待付款','bad',b.name,`<div class="fbq">${un(b)} / NT$${Number(b.amt||0).toLocaleString()}</div>${per(b)}<div class="sub">課卡已經可以用，請記得付款。</div>`,b)));
+  return subTabs('btab',btab,[['pay','等待付款'],['done','購買紀錄']])+(P.length?P.join(''):fbEmp(MI.bag.replace('width="24" height="24"','width="64" height="64"'),'沒有等待付款的項目'))+payInfo()}
+/* 家庭成員 */
+const KREL=['女兒','兒子','配偶','姐妹','兄弟','父母'];
+function myKin(){const K=(data.me||{}).kin||[];
+  const sh=kinf?`<div class="shbg" data-a="kinx" data-v=""></div><div class="sheet" role="dialog" aria-label="新增家庭成員"><div class="row"><span></span><button class="x" data-a="kinx" data-v="" aria-label="關閉">✕</button></div><div class="fbav l" style="margin:0 auto 10px">${IC.person}</div><div class="form one"><label><b class="rd">*</b>姓名<input id="kn" placeholder="請輸入姓名" maxlength="20"></label><label><b class="rd">*</b>成員關係<select id="kr">${opts(KREL.map(r=>[r,r]),'女兒')}</select></label><b class="fl">出生年月日</b>${ymdBox('kb','')}<button class="fbbtn" data-a="addkin" data-v="">確定新增</button></div></div>`:'';
+  return`<p class="sub">跟你一起上課、但沒有自己帳號的家人加在這裡，預約時選「幫誰預約」，就會用你的課卡幫她約。</p>`
+  +(K.length?K.map(k=>`<div class="card fbbk"><div class="row"><span><b class="fbcn">${esc(k.n)}</b>${k.rel?` <span class="tag">${esc(k.rel)}</span>`:''}${k.birth?`<br><span class="sub">生日 ${fsl(k.birth)}</span>`:''}</span>${k.own?btn('delkin',k.id,armed==='delkin'+k.id?'再按一次，確定移除':'移除','g'):'<span class="sub">有自己的帳號</span>'}</div></div>`).join(''):fbEmp(MI.clip,'尚無任何家庭成員'))
+  +`<div style="text-align:center;margin-top:14px">${K.length>=5?'<p class="sub">家人最多 5 位，要再加請聯絡老師。</p>':`<button class="b fbadd" data-a="kinnew" data-v="">＋ 新增成員</button>`}</div>`+sh}
+/* 年／月／日 三個下拉 */
+const ymdBox=(p,cur)=>{const[y,m,d]=String(cur||'').split('-'),Y=new Date().getFullYear();return`<div class="fbym"><select id="${p}y" aria-label="年">${opts([['','年']].concat(Array.from({length:Y-1924},(_,i)=>[String(Y-i),String(Y-i)])),y||'')}</select><select id="${p}m" aria-label="月">${opts([['','月']].concat(Array.from({length:12},(_,i)=>[pd2(i+1),String(i+1)])),m||'')}</select><select id="${p}d" aria-label="日">${opts([['','日']].concat(Array.from({length:31},(_,i)=>[pd2(i+1),String(i+1)])),d||'')}</select></div>`};
+const ymdSel=p=>{const y=val(p+'y'),m=val(p+'m'),d=val(p+'d');return y&&m&&d?y+'-'+m+'-'+d:''};
+const ymdPart=p=>{if(!$(p+'y'))return false;const n=[val(p+'y'),val(p+'m'),val(p+'d')].filter(Boolean).length;return n>0&&n<3};
 /* ---------- 行銷活動（2026-12-17 照 FitBook）：購卡回饋活動、首頁彈窗廣告 ---------- */
 const MKSUB=[['promo','購卡回饋活動'],['ads','首頁彈窗廣告']];
 let mktOpen=false,pmx={f:'all',ed:null},adx={st:'',q:'',q0:'',st0:'',ed:null},adImgs=null,adReq=0,adShut=0;
@@ -1404,7 +1480,7 @@ const HM_CT=[['new','新進會員','新註冊的會員超過 3 天尚未購買�
   ['renew','續約預警','會員最後上課日已超過 3 天且已無可使用的課卡，請聯繫他們了解狀況並促成續約。','目前沒有待續約的會員','好一陣子沒見到你了，你的課卡已經用完囉。想繼續上課的話，回覆這則訊息我們幫你安排續卡。'],
   ['wake','喚醒會員','會員最後一次上課已超過 30 天且未預約任何課程，請聯繫他們了解狀況並促成喚醒。','目前沒有需要喚醒的會員','好久不見！你的課卡還有堂數可以用，最近要不要回來上課？課表在預約頁面就看得到。'],
   ['owe','欠款名單','開了課卡但還沒收款的會員（FitBook 沒有這一類，我們多的）。','目前沒有欠款','提醒你，還有一筆款項尚未完成付款，方便的時候再麻煩處理，謝謝！']];
-const HM_LOG=[['2026.12.17',[['優','學員預約頁改版：首頁橫幅、課程預約週曆、師資陣容、課卡方案、關於場館與評價'],['新','行銷活動：購卡回饋活動（付款完成自動送課卡）、首頁彈窗廣告'],['新','營運總覽改版：未達開班人數課程可設定、待聯繫名單、今日壽星、待辦事項'],['新','權限管理：管理員／操作人員、停權、重設密碼'],['新','契約管理：契約範本管理、會員簽署紀錄（動態標籤）'],['新','系統設定：通知設定、管理員通知、LINE 發送紀錄、其他設定、聖誕節模式'],['新','系統設定：品牌資訊、預約設定、收款設定'],['優','分析報表：銷售分析、會員分析、銷售明細、開課狀態、課卡使用'],['優','付款審核、師資團隊、會員主頁改版']]],
+const HM_LOG=[['2026.12.17',[['優','學員會員中心改版：右上角頭像選單、底部快速列、我的預約／課卡方案（使用紀錄）／購買紀錄／個人資料／家庭成員'],['優','學員預約頁改版：首頁橫幅、課程預約週曆、師資陣容、課卡方案、關於場館與評價'],['新','行銷活動：購卡回饋活動（付款完成自動送課卡）、首頁彈窗廣告'],['新','營運總覽改版：未達開班人數課程可設定、待聯繫名單、今日壽星、待辦事項'],['新','權限管理：管理員／操作人員、停權、重設密碼'],['新','契約管理：契約範本管理、會員簽署紀錄（動態標籤）'],['新','系統設定：通知設定、管理員通知、LINE 發送紀錄、其他設定、聖誕節模式'],['新','系統設定：品牌資訊、預約設定、收款設定'],['優','分析報表：銷售分析、會員分析、銷售明細、開課狀態、課卡使用'],['優','付款審核、師資團隊、會員主頁改版']]],
   ['2026.12.16',[['優','會員管理改版：搜尋、篩選、標籤、新增／編輯會員'],['新','期課、無限、點數方案'],['優','課卡方案、課程管理改版'],['新','課表行事曆：新增團體／1 對 1 課程、每堂課選單、批次處理']]]];
 const hmIcon={cal:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   gear:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -1754,6 +1830,7 @@ function render(){
   else{const b=(data&&data.brand)||{};if(data&&!data.preview)needBimg();$('title').innerHTML=(bimg&&bimg.logo?`<img class="blogo" src="${esc(bimg.logo)}" alt="">`:'')+esc((b.name||'鑫彥瑜珈')+'預約');
     if(b.color)document.documentElement.style.setProperty('--plum',deep(b.color));else document.documentElement.style.removeProperty('--plum')}
   if(data&&data.preview){admOff();$('hint').textContent='老師畫面預覽';$('nav').innerHTML='<button data-a="refresh">回到管理後台</button>';$('app').innerHTML=teacherCards(data);return}
+  document.body.classList.toggle('stu',!!data&&MODE!=='admin'&&!data.preview);
   $('app').innerHTML=!data?login():MODE==='admin'?admin():student()+adPop();
   document.querySelectorAll('.scroll.end').forEach(e=>e.scrollLeft=e.scrollWidth);
   if(data&&$('bt-n'))btCount();
@@ -1773,7 +1850,7 @@ const payload={
   ptsset:()=>({on:val('ps-on')==='1',bind:val('ps-bind'),trial:val('ps-trial'),buy:val('ps-buy'),ten:val('ps-ten'),early:val('ps-early'),bday:val('ps-bday'),days:val('ps-days')}),
   ptsrules:()=>({text:$('pt-rules').value}),
   ptitem:v=>({id:v==='new'?'':v,name:val('pi-n-'+v),pts:val('pi-p-'+v),kind:val('pi-k-'+v),plan:val('pi-l-'+v),q:val('pi-q-'+v),days:val('pi-d-'+v),on:$('pi-o-'+v).checked}),ptitemdel:v=>({id:v}),
-  book:v=>kk(v),cancel:v=>kk(v),wait:v=>kk(v),unwait:v=>kk(v),profile:()=>({birth:val('pf-bd'),email:val('pf-em'),sos:val('pf-sos'),idn:val('pf-idn'),addr:val('pf-addr')}),addkin:()=>({n:val('kn')}),delkin:v=>({id:v}),
+  book:v=>kk(v),cancel:v=>kk(v),wait:v=>kk(v),unwait:v=>kk(v),profile:()=>({birth:ymdSel('pf-b'),email:val('pf-em'),sos:val('pf-sos'),idn:val('pf-idn'),addr:val('pf-addr'),sex:val('pf-sx'),nick:val('pf-nk')}),addkin:()=>({n:val('kn'),rel:val('kr'),birth:ymdSel('kb')}),delkin:v=>({id:v}),
   teacher:v=>({te:data.teachers[v].te,intro:$('ti-'+v).value,img:timg[v]||''}),teaimg:v=>({te:data.teachers[v].te,intro:$('ti-'+v).value,img:'x'}),mailon:v=>({on:!!v}),
   att:v=>kv(v),ns:v=>kv(v),rm:v=>kv(v),rmk:v=>kv(v),add:v=>({key:v,m:val('add-'+v)}),addweeks:v=>({key:v,m:val('add-'+v),n:val('wk-'+v)}),off:v=>({key:v}),on:v=>({key:v}),
   newclass:()=>Object.assign(cf('f'),{w:val('f-w'),d:val('f-d')}),editclass:v=>Object.assign(cf('x'),{id:v}),delclass:v=>({id:v}),
@@ -1868,10 +1945,19 @@ document.addEventListener('click',e=>{
     if(pg==='rpt'||pg==='home'){const kind=pg==='home'?'home':k;if(pg==='rpt')rptOpen=true;
       if(rp.kind!==kind||(!rp.data&&kind!=='sum')){rp.kind=kind;rp.st=rp.te=rp.nm=rp.way=rp.q=rp.wd=rp.rd=rp.kd='';rp.sort=-1;rp.from=rp.to='';return kind==='sum'?render():rptLoad()}}
     return render()}
-  if(a==='stab'){stab=+v;sel=w0;tsel='';tvw='';window.scrollTo(0,0);return render()}
+  if(a==='stab'){stab=+v;sel=w0;tsel='';tvw='';drw=0;cuse=null;kinf=0;window.scrollTo(0,0);return render()}
   if(a==='wk'){w0=Math.max(0,+v);sel=w0;return call('view')}
   if(a==='fw'){fw=v;return render()}
   if(a==='tea'){stab=4;tvw=v;return render()}
+  if(a==='drw'){drw=+v;return render()}
+  if(a==='rtab'){rtab=v;return render()}
+  if(a==='ctab'){ctab=v;return render()}
+  if(a==='btab'){btab=v;return render()}
+  if(a==='cuse')return call('carduse',{id:v});
+  if(a==='cusex'){cuse=null;return render()}
+  if(a==='kinnew'){kinf=1;return render()}
+  if(a==='kinx'){kinf=0;return render()}
+  if((a==='profile'&&ymdPart('pf-b'))||(a==='addkin'&&ymdPart('kb'))){say('出生年月日請選完整（年、月、日都要選）。');return}
   if(a==='teax'){tvw='';return render()}
   if(a==='plf'){plF=v;return render()}
   if(a==='rvmore'){rvN+=10;return render()}
