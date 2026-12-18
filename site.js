@@ -950,6 +950,7 @@ document.addEventListener("DOMContentLoaded", function () {
           action: "update_phone",
           code: bookingCode,
           phone: digits,
+          request_id: genRequestId(),
           page_url: window.location.origin + window.location.pathname
         });
         if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
@@ -1056,11 +1057,15 @@ document.addEventListener("DOMContentLoaded", function () {
     ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT) : "";
   var bookingFbc = "";
   var bookingUtmContent = "";
+  var bookingUtm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" };
   var bookingCode = "";
+  function genRequestId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  }
   (function initAttributionStorage() {
     var params = new URLSearchParams(window.location.search);
     var clickId = params.get("fbclid");
-    var utmContent = params.get("utm_content");
     var nowMs = Date.now();
     var maxAgeMs = 90 * 86400000;
     try {
@@ -1069,7 +1074,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (savedFbc && (!savedAt || (nowMs - savedAt) < maxAgeMs)) {
         bookingFbc = savedFbc;
       }
-      bookingUtmContent = localStorage.getItem("sinyan_utm_content") || sessionStorage.getItem("sinyan_utm_content") || "";
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+        var v = localStorage.getItem("sinyan_" + k) || sessionStorage.getItem("sinyan_" + k) || "";
+        var ts = Number(localStorage.getItem("sinyan_" + k + "_ts") || 0);
+        if (v && (!ts || (nowMs - ts) < maxAgeMs)) bookingUtm[k] = v;
+      });
     } catch (e) {}
     if (clickId && /^[A-Za-z0-9_-]{8,512}$/.test(clickId) &&
         !bookingFbc.endsWith("." + clickId)) {
@@ -1080,14 +1089,20 @@ document.addEventListener("DOMContentLoaded", function () {
         sessionStorage.setItem("sinyan_fbc", bookingFbc);
       } catch (e) {}
     }
-    if (utmContent && /^[A-Za-z0-9._-]{1,80}$/.test(utmContent)) {
-      bookingUtmContent = utmContent;
-      try {
-        localStorage.setItem("sinyan_utm_content", bookingUtmContent);
-        sessionStorage.setItem("sinyan_utm_content", bookingUtmContent);
-      } catch (e) {}
-    }
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+      var incoming = String(params.get(k) || "").trim().slice(0, 200);
+      if (incoming) {
+        bookingUtm[k] = incoming;
+        try {
+          localStorage.setItem("sinyan_" + k, incoming);
+          localStorage.setItem("sinyan_" + k + "_ts", String(nowMs));
+          sessionStorage.setItem("sinyan_" + k, incoming);
+        } catch (e) {}
+      }
+    });
+    bookingUtmContent = bookingUtm.utm_content || "";
     if (bookingUtmContent) clarityTag("utm_content", bookingUtmContent);
+    if (bookingUtm.utm_source) clarityTag("utm_source", bookingUtm.utm_source);
   })();
 
   function appendBookingCode(message, anchorEl) {
@@ -1110,10 +1125,14 @@ document.addEventListener("DOMContentLoaded", function () {
       ) || 799;
       var payload = JSON.stringify({
         code: code,
+        request_id: genRequestId(),
         fbc: bookingFbc,
         fbp: fbp ? fbp[1] : "",
         offer: offerSlug,
         value: offerValue,
+        utm_source: bookingUtm.utm_source || "",
+        utm_medium: bookingUtm.utm_medium || "",
+        utm_campaign: bookingUtm.utm_campaign || "",
         utm_content: bookingUtmContent,
         page_url: window.location.origin + window.location.pathname,
         user_agent: navigator.userAgent,
