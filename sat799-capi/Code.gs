@@ -84,28 +84,31 @@ function migrateYogaLeadsToUnifiedV3() {
     const book = SpreadsheetApp.openById(LEADS_BOOK);
     const sheet = book.getSheetByName('Leads');
     if (!sheet) throw new Error('找不到 Leads 分頁');
-    if (isUnifiedLayout_(sheet)) {
+    let backup = book.getSheetByName('Leads_舊版備份');
+    if (isUnifiedLayout_(sheet) && sheet.getLastRow() > 2 && (!backup || sheet.getLastRow() >= backup.getLastRow())) {
       SpreadsheetApp.getUi().alert('這張試算表已經是最新「統一精簡排版」了！');
       return;
     }
-    if (!book.getSheetByName('Leads_舊版備份')) {
-      const backup = sheet.copyTo(book);
+    if (!backup) {
+      backup = sheet.copyTo(book);
       backup.setName('Leads_舊版備份');
     }
-    const lastRow = sheet.getLastRow();
-    const lastCol = Math.max(sheet.getLastColumn(), 21);
-    const oldRows = lastRow >= 2 ? sheet.getRange(2, 1, lastRow - 1, lastCol).getValues() : [];
+    const sourceSheet = backup;
+    const lastRow = sourceSheet.getLastRow();
+    const lastCol = Math.max(sourceSheet.getLastColumn(), 23);
+    const oldRows = lastRow >= 2 ? sourceSheet.getRange(2, 1, lastRow - 1, lastCol).getValues() : [];
     const newRows = oldRows.map(r => {
       const phone = String(r[5] || '').trim();
       const phoneText = phone ? "'" + phone.replace(/^'/, '') : '';
       const reqId = String(r[20] || '').trim();
+      const noteCombined = [r[14], r[22]].map(v => String(v || '').trim()).filter(Boolean).join('｜');
       return [
         r[1] || '',                           // A: 時間戳記
         r[0] || '',                           // B: 預約碼
         r[2] || '',                           // C: 方案代碼
-        '',                                   // D: 姓名
+        r[21] || '',                          // D: 姓名 (原 V 欄)
         phoneText,                            // E: 手機
-        r[14] || '',                          // F: 備註 (原 O 欄)
+        noteCombined,                         // F: 備註 (原 O 欄 + W 欄合併一格)
         r[3] || '',                           // G: 金額
         r[4] || '',                           // H: 狀態
         r[6] || '',                           // I: fbc
@@ -125,6 +128,7 @@ function migrateYogaLeadsToUnifiedV3() {
       ];
     });
 
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).clearDataValidations();
     sheet.clear();
     sheet.getRange(1, 1, 1, UNIFIED_HEADERS.length).setValues([UNIFIED_HEADERS]);
     sheet.getRange(1, 1, 1, UNIFIED_HEADERS.length).setFontWeight('bold');
