@@ -24,7 +24,14 @@
     "name": "黃淑美（阿美老師）",
     "url": "https://sinyanyoga.com.tw/about.html#amei"
   },
-  "lastModified": "2026-12-12",
+  "wallRopeClass": {
+    "name": "壁繩深層伸展調整",
+    "schedule": "週五 19:30–20:30",
+    "url": "https://sinyanyoga.com.tw/about-wall-rope.html",
+    "timetable": "https://sinyanyoga.com.tw/classes.html#wall-rope-friday",
+    "booking": "當期體驗費及空位請向教室確認"
+  },
+  "lastModified": "2026-12-19",
   "classVideoGuides": [
     {
       "name": "第一次上新手瑜珈，團課會怎麼帶？",

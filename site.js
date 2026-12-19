@@ -114,7 +114,7 @@ function fallbackCopy(text, successMsg, duration) {
   document.body.appendChild(input);
   input.select();
   try {
-    document.execCommand("copy");
+    if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
     showToast(successMsg, duration);
   } catch (err) {
     showToast("請手動複製連結：" + text);
@@ -214,7 +214,8 @@ function initTheme() {
     });
   }
 
-  var saved = localStorage.getItem("sinyan_theme");
+  var saved;
+  try { saved = localStorage.getItem("sinyan_theme"); } catch (e) {}
   var currentTheme = "light";
   if (saved) {
     currentTheme = saved;
@@ -233,7 +234,7 @@ function initTheme() {
       e.preventDefault();
       var now = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       var next = now === "dark" ? "light" : "dark";
-      localStorage.setItem("sinyan_theme", next);
+      try { localStorage.setItem("sinyan_theme", next); } catch (e) {}
       applyTheme(next);
       if (window.showToast) {
         window.showToast(next === "dark" ? "🌙 已切換至溫潤護眼模式" : "☀️ 已切換至明亮日間模式", 2000);
@@ -816,7 +817,7 @@ function initArticleConversionWidget() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  var articleSlugPattern = /^(?:blog|pose)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var articleSlugPattern = /^(?:about-wall-rope|(?:blog|pose)-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
   var pageSlug = window.location.pathname.split("/").pop().replace(/\.html$/, "");
   var isReservationPage = /^(assessment|classes|neck-release)$/.test(pageSlug);
   var entryArticle = "";
@@ -1053,12 +1054,14 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   var DEFAULT_BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec";
-  var bookingEndpoint = document.body.getAttribute("data-booking-track") === "true"
+  var trackPage = document.body.getAttribute("data-booking-track") === "true";
+  var bookingEndpoint = trackPage || document.querySelector('a.js-line[data-booking-track="true"]')
     ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT) : "";
   var bookingFbc = "";
   var bookingUtmContent = "";
   var bookingUtm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" };
   var bookingCode = "";
+  var codesByOffer = new Map();
   function genRequestId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
     return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
@@ -1106,7 +1109,12 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 
   function appendBookingCode(message, anchorEl) {
-    if (bookingCode) return message + "（預約碼：" + bookingCode + "）";
+    var key = anchorEl.dataset.offer || document.body.dataset.offer || pageSlug;
+    bookingCode = codesByOffer.get(key) || "";
+    if (bookingCode) {
+      clarityTag("booking_code", bookingCode);
+      return message + "（預約碼：" + bookingCode + "）";
+    }
     try {
       var alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
       var random = window.crypto.getRandomValues(new Uint32Array(5));
@@ -1134,13 +1142,15 @@ document.addEventListener("DOMContentLoaded", function () {
         utm_medium: bookingUtm.utm_medium || "",
         utm_campaign: bookingUtm.utm_campaign || "",
         utm_content: bookingUtmContent,
-        page_url: window.location.origin + window.location.pathname,
+        page_url: window.location.origin + window.location.pathname +
+          (entryArticle && entryArticle !== pageSlug ? "?entry_article=" + encodeURIComponent(entryArticle) : ""),
         user_agent: navigator.userAgent,
         created_at: new Date().toISOString()
       });
       if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, payload)) {
         fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(function () {});
       }
+      codesByOffer.set(key, code);
       bookingCode = code;
       clarityTag("booking_code", bookingCode);
       clarityEvent("booking_code_created");
@@ -1170,6 +1180,13 @@ document.addEventListener("DOMContentLoaded", function () {
       // 按鈕層級用途分類（同一訊號也驅動下方 Meta 的 LineClick / ReservationIntent）。
       var linePurpose = a.getAttribute("data-line-purpose") || "";
       var offer = a.getAttribute("data-offer") || "";
+      var ropeFlow = pageSlug === "about-wall-rope" || !!a.closest("#wall-rope-friday");
+      if (ropeFlow) {
+        leadValue = Number(a.dataset.offerValue) || 0;
+        leadName = offer;
+        leadCategory = "Yoga class inquiry";
+        clarityTag("offer", offer);
+      }
       var ctaLocation = a.getAttribute("data-cta-location") || "";
       if (!ctaLocation) {
         if (a.classList.contains("line-float")) {
@@ -1199,6 +1216,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cta_location: ctaLocation
       };
       if (offer) gaParams.offer = offer;
+      if (entryArticle) gaParams.entry_article = entryArticle;
       if (linePurpose !== "contact") {
         gaParams.value = leadValue;
         gaParams.currency = "TWD";
@@ -1280,38 +1298,26 @@ document.addEventListener("DOMContentLoaded", function () {
       // 桌機端開啟 LINE 加好友/QR 頁面（避免桌面瀏覽器 line.me/R 302 轉跳行銷首頁），用戶可直接貼上預填文字。
       // 未設定時維持原行為（開啟 LINE_URL），不影響其他既有頁面。
       var lineMessage = a.getAttribute("data-line-message") || body.getAttribute("data-line-message");
-      if (lineMessage && linePurpose === "reservation" && isReservationPage && entryArticle) {
+      if (lineMessage && entryArticle && entryArticle !== pageSlug &&
+          (ropeFlow || (linePurpose === "reservation" && isReservationPage))) {
         lineMessage += "（初次閱讀：#" + entryArticle + "）";
       }
-      if (bookingEndpoint && lineMessage && linePurpose === "reservation") {
+      bookingCode = "";
+      if (bookingEndpoint && (trackPage || a.dataset.bookingTrack === "true") &&
+          lineMessage && linePurpose === "reservation") {
         lineMessage = appendBookingCode(lineMessage, a);
       }
-      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (lineMessage && navigator.clipboard && navigator.clipboard.writeText) {
-        try { navigator.clipboard.writeText(lineMessage); } catch (e) {}
+      if (lineMessage) {
+        try { copyToClipboard(lineMessage, "已複製詢問文字，進入 LINE 後可貼上送出。"); }
+        catch (e) { fallbackCopy(lineMessage, "已複製詢問文字", 3200); }
       }
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       var openUrl = lineMessage
         ? (isMobile ? "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(lineMessage) : LINE_URL)
         : LINE_URL;
 
       if (isMobile) {
         var isInAppBrowser = isInAppBrowserUA();
-        if (lineMessage) {
-          var copyMessage = "✓ 已複製預約文字，進入 LINE 若未自動帶入可直接貼上送出！";
-          function copyWithFallback() {
-            fallbackCopy(lineMessage, copyMessage, 3500);
-          }
-          window.showToast(copyMessage, 3500);
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            try {
-              navigator.clipboard.writeText(lineMessage).catch(copyWithFallback);
-            } catch (e) {
-              copyWithFallback();
-            }
-          } else {
-            copyWithFallback();
-          }
-        }
         if (isInAppBrowser) {
           // FB / IG / Threads / WebView 內建瀏覽器中，直接跳轉或自動 window.open 都會洗掉或蓋住原頁面，
           // 常卡在 LINE 網頁登入畫面。改為穩穩留在原頁顯示雙軌救援卡片（留手機＋手動開啟 LINE 鈕）。
@@ -1322,12 +1328,7 @@ document.addEventListener("DOMContentLoaded", function () {
           window.location.href = openUrl;
         }
       } else {
-        if (lineMessage && window.showToast) {
-          window.showToast("✓ 已複製預約詢問文字，加入 LINE 後可直接貼上送出！", 3200);
-        }
-        window.setTimeout(function () {
-          window.open(openUrl, "_blank", "noopener");
-        }, 220);
+        window.open(openUrl, "_blank", "noopener");
       }
     });
   });
