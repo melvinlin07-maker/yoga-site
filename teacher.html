@@ -611,8 +611,7 @@ function tMe(t){const me=data.me||{},S=t.stat;
   <div class="tcard"><h3>LINE 綁定與通知</h3><div class="tln"><div class="tkb"><b>${t.ln?'已綁定 LINE':'尚未綁定'}</b><div class="sub">${esc(t.ln||'')}</div></div></div>
   <div class="tln"><div class="tkb sub">不再擔任老師，或換了 LINE 帳號時，可以解除綁定。</div>${btn('tun','',TS.un?'再按一次確認':'解除綁定','g')}</div></div>
   <div class="tcard"><h3>學員評價　${S.n?`<span class="tstar">★ ${S.avg}</span>・${S.n} 則`:''}</h3>${t.reviews.map(r=>`<div class="trs"><div class="tkb"><span class="tstar">${'★'.repeat(r.star)}${'☆'.repeat(Math.max(0,5-r.star))}</span> <span class="sub">${esc(r.d)}・${esc(r.nm)}・${esc(r.n)}</span>${r.text?`<div>${esc(r.text)}</div>`:''}</div></div>`).join('')||'<p class="sub">還沒有學員評價。</p>'}</div>
-    <div class="tcard"><h3>看看介面（暫時）</h3><p class="sub">還沒有真實課程時，可以先建立示範課程和測試學員來體驗，看完按清除。</p>${btn('teademo',t.name,'建立示範課程與學員','g wide')}<div style="height:8px"></div>${btn('teademoclr',t.name,'清除示範資料','g wide')}</div>
-  <div style="margin:16px 0">${btn('logout','','登出','g wide')}</div><p class="sub" style="text-align:center">鑫彥瑜珈 老師助理</p></div>`}
+    <div style="margin:16px 0">${btn('logout','','登出','g wide')}</div><p class="sub" style="text-align:center">鑫彥瑜珈 老師助理</p></div>`}
 function tLogin(){return`<div class="tlg"><img src="${DLOGO}" alt=""><h1>老師助理</h1><p>鑫彥瑜珈・老師專用的課程小幫手<br>看課表、點名、記學員筆記、查薪資</p>${BOOT.lerr?`<div class="card warn"><b>${esc(BOOT.lerr)}</b></div>`:''}${BOOT.auth?`<a class="b line wide" href="${esc(BOOT.auth)}" target="_top">用 LINE 登入</a>`:'<p>登入方式還沒開放，請聯絡管理者。</p>'}<p class="sub">第一次使用，請先向管理者索取「老師專屬網址」，用 LINE 開啟並登入，就會自動綁定。之後直接打開這個頁面就能進來。</p></div>`}
 function tNone(){const me=data.me||{};return`<div class="tlg"><img src="${DLOGO}" alt=""><h1>${esc(me.n||'')}，你好</h1><p>這個 LINE 帳號還不是老師帳號。</p><p class="sub">請向管理者要一個「老師專屬網址」，用這支手機的 LINE 開啟一次，就能綁定。<br>如果你是學員，要預約課程請到預約頁。</p><a class="b wide" href="booking.html">前往學員預約頁</a>${btn('logout','','換一個 LINE 帳號','g wide')}</div>`}
 function tBar(){return`<nav class="tbar" aria-label="老師助理">${[['home','首頁'],['stu','我的學員'],['pay','薪資'],['me','我的']].map(([k,l])=>`<button data-a="ttb" data-v="${k}" aria-pressed="${TS.tab===k}">${TIC[k==='me'?'me':k]}${l}</button>`).join('')}</nav>`}
@@ -2253,7 +2252,6 @@ if(MODE==='teacher'&&data&&data.teach){
   if(a==='tun'){if(!TS.un){TS.un=1;return render()}TS.un=0;return call('tunbind')}
   if(a==='tmarkall'){return call('tmarkall',{key:v})}
 }
-if(a==='teademo'||a==='teademoclr')return call('teademo',{te:v,undo:a==='teademoclr'});
 if(a==='tmark'){const[k,m,s]=v.split('~');return call('tmark',{key:k,m,s})}
 if(a==='sttab'){stbRead();st.tab=v;st.sh='';st.lg=0;st.ntp=st.ntk='';st.admsh=0;return render()}
 if(a==='ntsw'){const[k,ch]=v.split(':'),c=data.sets.nt[k];c[ch]=!c[ch];render();return call('ntset',{k,ch,on:c[ch]})}
