@@ -790,6 +790,56 @@ html, body {
   margin: 0 auto;
   cursor: pointer;
 }
+
+.lp-hero-quote {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .07);
+  border-left: 3px solid #f6d58b;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f4e6eb;
+}
+.lp-hero-quote strong { color: #f6d58b; }
+.lp-compare-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.lp-compare-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #dfd0d6;
+}
+.lp-compare-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  color: #f4e6eb;
+}
+.lp-compare-item--hi {
+  background: linear-gradient(135deg, rgba(224, 178, 75, .16), rgba(224, 178, 75, .06));
+  border-color: rgba(224, 178, 75, .6);
+  color: #fff6e0;
+}
+.lp-compare-item--hi strong { color: #f6d58b; }
+@media (max-width: 720px) {
+  .lp-compare-strip { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  #lpHeroTitle { font-size: clamp(22px, 6.2vw, 27px); line-height: 1.32; }
+}
+.lp-btn-primary { white-space: nowrap; }
+@media (max-width: 360px) {
+  .lp-btn-primary { font-size: 14px; padding: 13px 16px; }
+}
 </style>
 </head>
 <body class="lp799"
@@ -826,7 +876,7 @@ html, body {
       <div class="lp-hero__grid">
         <div>
           <span class="lp-pill" id="lpHeroPill">高雄左營獨立一對一・筋骨硬與零基礎友善</span>
-          <h1 id="lpHeroTitle">怕大班跟不上、越拉筋越緊？<br>60 分鐘<em>一對一帶妳慢慢調回來</em></h1>
+          <h1 id="lpHeroTitle">按摩完隔天又緊回來？<br>先用 <em>AI 看見失衡</em><br>再一對一精準調回來</h1>
 
           <div class="lp-hero-mobile-photo">
             <img src="assets/yoga-1on1-hero-wallrope.webp?v=2" alt="鑫彥瑜珈一對一壁繩溫和微調實景，老師在旁細心引導" width="960" height="540" fetchpriority="high">
@@ -835,7 +885,7 @@ html, body {
 
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
-              ・一對一動覺微調 60 分鐘（原價 NT$1,500）<br>・免費加贈 <b>AI 姿勢觀察＋筆記卡（價值 NT$880）</b><br>總價值 <s style="opacity:.7">NT$2,380</s>｜<b>首次現省 NT$1,700</b>
+              ・一對一動覺微調 60 分鐘（原價 <span style="white-space:nowrap">NT$1,500</span>）<br>・免費加贈 <b>AI 姿勢觀察＋筆記卡（價值 <span style="white-space:nowrap">NT$880</span>）</b><br>總價值 <s style="opacity:.7;white-space:nowrap">NT$2,380</s>｜<b>首次現省 <span style="white-space:nowrap">NT$1,700</span></b>
             </div>
             <div class="lp-offer-bar__price">
               <small>限首次新客・不到 3 折</small>
@@ -859,9 +909,10 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="1on1_680_hero_direct"
              data-offer="yoga_1on1_680"
-             data-offer-value="680">💬 免打字・先看本週一對一老師空檔 →</a>
+             data-offer-value="680">💬 先看本週一對一空檔 →</a>
           <p class="lp-hero__meta">Google 4.9 星｜<span style="display:inline-block">不綁約、不強迫推銷</span>｜<span style="display:inline-block">高雄左營新庄仔路（近巨蛋站）</span></p>
           <p class="lp-hero__alt">先體驗完這 60 分鐘再慢慢決定，3 日內報名一對一正式套課，NT$680 全額折抵。</p>
+          <p class="lp-hero-quote"><strong>★★★★★ Google 4.9★（91 則好評）</strong> 專人一對一・不強迫推銷</p>
         </div>
 
         <aside class="lp-visual-card" aria-label="鑫彥瑜珈一對一實景與體驗亮點">
@@ -886,8 +937,8 @@ html, body {
   <section class="lp-sec lp-sec--tint">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>這 60 分鐘一對一，現場都在做什麼？</h2>
-        <p>不拚流汗、不硬拉筋。結合 AI 姿勢觀察找出代償源頭，把時間花在真正有感的微調上。</p>
+        <h2>為什麼按摩、拉筋隔天又緊回去？</h2>
+        <p>因為沒先看見「是哪裡在替妳硬撐」。先用 AI 看懂失衡，再把發力順序調回來。</p>
       </div>
 
       <div class="lp-steps-wrap" data-qualified-price="true">
@@ -895,23 +946,23 @@ html, body {
           <details class="lp-step" open>
             <summary>
               <span class="lp-step__tag">01｜加贈 AI 姿勢觀察（價值 NT$880）</span>
-              <span class="lp-step__title">不憑感覺猜，用數據看懂哪裡在硬撐</span>
+              <span class="lp-step__title">不憑感覺猜，親眼看見左右不對稱</span>
             </summary>
             <p>先拍正／側面站姿，由 AI 量化頭前傾、圓肩、高低肩與骨盆傾斜角度，一眼看懂為什麼自己越拉越緊。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">02｜一對一溫和動覺微調</span>
-              <span class="lp-step__title">依當天狀態，專人為妳溫和調回來</span>
+              <span class="lp-step__tag">02｜一對一壁繩與輔具減壓微調</span>
+              <span class="lp-step__title">不用硬撐，站起來感受兩邊輕重差</span>
             </summary>
-            <p>老師依妳當天的身體狀況選用適合的方式與輔具，先調一側對比體感，再把另一側補平。</p>
+            <p>依當天狀態搭配壁繩或輔具卸掉多餘代償，不拚流汗、先調一側站起來感受左右輕重與角度差，再補平另一側。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">03｜帶走專屬 LINE 筆記卡與練習方向</span>
-              <span class="lp-step__title">帶走居家作業，回家慢慢想</span>
+              <span class="lp-step__tag">03｜帶走專屬 LINE 筆記卡（含居家方向）</span>
+              <span class="lp-step__title">記下妳的觀察重點，回家也能照著練</span>
             </summary>
-            <p>把 AI 觀察重點與居家練習方向整理成專屬卡片傳到妳的 LINE，沒報課也能帶走；3 日內報課 NT$680 全額折抵。</p>
+            <p>把 AI 觀察重點與居家 3 分鐘練習方向整理成專屬卡片傳到妳的 LINE，沒報課也能帶走；3 日內報課 NT$680 全額折抵。</p>
             <img src="assets/ai-399-note-card-sample.webp" alt="鑫彥瑜珈課後專屬 LINE 個人姿勢觀察與練習筆記卡範例" loading="lazy" width="540" height="960" style="display:block;width:100%;max-width:230px;height:auto;margin:10px auto 2px;border-radius:12px;border:1px solid rgba(224,178,75,.55);box-shadow:0 8px 20px rgba(0,0,0,.18);">
           </details>
         </div>
@@ -931,6 +982,21 @@ html, body {
             </button>
           </div>
           <p class="lp-video-card__cap">看看老師怎麼在旁用手與輔具溫和引導。</p>
+        </div>
+      </div>
+
+      <div class="lp-compare-strip" aria-label="三種方式差異對照">
+        <div class="lp-compare-item">
+          <strong>大班團課</strong>
+          統一動作，沒人盯妳哪裡在歪與硬撐。
+        </div>
+        <div class="lp-compare-item">
+          <strong>單純按摩</strong>
+          當下放鬆，隔天日常習慣沒變又緊回去。
+        </div>
+        <div class="lp-compare-item lp-compare-item--hi">
+          <strong>★ 鑫彥一對一（AI＋微調）</strong>
+          AI 找源頭 → 專人壁繩／輔具微調<br>→ 課後帶走專屬 LINE 練習卡
         </div>
       </div>
 
@@ -995,7 +1061,7 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="1on1_680_post_faq_cta"
              data-offer="yoga_1on1_680"
-             data-offer-value="680">💬 免打字・先看本週一對一老師空檔 →</a>
+             data-offer-value="680">💬 先看本週一對一空檔 →</a>
         </div>
         <p class="post-faq-cta__alt">原價 NT$1,500，首次禮遇 NT$680（60 分鐘＋免費加贈價值 NT$880 AI 姿勢觀察筆記卡）｜不綁約、不強迫推銷</p>
       </div>
