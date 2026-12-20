@@ -939,7 +939,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var phoneMsg = document.createElement("div");
       phoneMsg.style.cssText = "font-size:12px;color:#b42318;margin-top:6px;display:none;";
 
-      phoneBtn.addEventListener("click", function () {
+      phoneBtn.addEventListener("click", async function () {
         var digits = (phoneInput.value || "").replace(/[^0-9]/g, "");
         if (!/^09\d{8}$/.test(digits)) {
           phoneMsg.textContent = "請輸入 09 開頭的 10 碼手機號碼";
@@ -954,8 +954,21 @@ document.addEventListener("DOMContentLoaded", function () {
           request_id: genRequestId(),
           page_url: window.location.origin + window.location.pathname
         });
-        if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
-          fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" }).catch(function () {});
+        phoneBtn.disabled = true;
+        try {
+          if (paidBookingPage) {
+            if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
+              await fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" });
+            }
+          } else {
+            var result = await fetch(bookingEndpoint, { method: "POST", body: pPayload, headers: { "Content-Type": "text/plain;charset=UTF-8" } });
+            if (!result.ok) throw new Error("phone update failed");
+          }
+        } catch (error) {
+          phoneBtn.disabled = false;
+          phoneMsg.textContent = "送出沒有成功，請再試一次或使用下方 LINE 按鈕。";
+          phoneMsg.style.display = "block";
+          return;
         }
         if (typeof gtag === "function") {
           gtag("event", "line_fallback_phone_submitted", { page_path: window.location.pathname });
@@ -1055,8 +1068,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var DEFAULT_BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec";
   var trackPage = document.body.getAttribute("data-booking-track") === "true";
+  var paidBookingPage = /^(sat-yoga-799|yoga-1on1-680|ai-observe-399)$/.test(pageSlug);
   var bookingEndpoint = trackPage || document.querySelector('a.js-line[data-booking-track="true"]')
-    ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT) : "";
+    ? (paidBookingPage
+      ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT)
+      : "https://studio-line-webhooks.melvinlin07.workers.dev/inquiry/yoga") : "";
   var bookingFbc = "";
   var bookingUtmContent = "";
   var bookingUtm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" };
@@ -1137,7 +1153,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fbc: bookingFbc,
         fbp: fbp ? fbp[1] : "",
         offer: offerSlug,
-        value: offerValue,
+        value: paidBookingPage ? offerValue : undefined,
         utm_source: bookingUtm.utm_source || "",
         utm_medium: bookingUtm.utm_medium || "",
         utm_campaign: bookingUtm.utm_campaign || "",
