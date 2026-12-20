@@ -612,12 +612,10 @@ function tPay(t){if(!t.pay)return`<div class="tw"><div class="tem"><b>🔒</b>�
 function tMe(t){const me=data.me||{},S=t.stat;
   return`<div class="thero">${tPh(t.name,60)}<div><div class="thi">${esc(t.name)} 老師</div><div class="thd">${esc(t.ph||me.phone||'')}</div></div></div><div class="tw">
   <div class="tstat"><div><b>${S.held}</b><span>累積授課（堂）</span></div><div><b>${S.stu}</b><span>學員總數</span></div><div><b>${S.n?S.avg:'—'}</b><span>學員滿意度</span></div></div>
-  <div class="tcard"><h3>LINE 綁定與通知</h3><div class="tln"><div class="tkb"><b>${t.ln?'已綁定 LINE':'尚未綁定'}</b><div class="sub">${esc(t.ln||'')}${t.ln?'・':''}${t.nt?'有人預約或取消你的課，會用 LINE 通知你':'預約通知已關閉'}</div></div></div>
-  <div class="tln"><div class="tkb">預約／取消通知</div><button class="tsw" data-a="tnt" data-v="${t.nt?0:1}" aria-pressed="${t.nt}" aria-label="預約通知"></button></div>
+  <div class="tcard"><h3>LINE 綁定與通知</h3><div class="tln"><div class="tkb"><b>${t.ln?'已綁定 LINE':'尚未綁定'}</b><div class="sub">${esc(t.ln||'')}</div></div></div>
   <div class="tln"><div class="tkb sub">不再擔任老師，或換了 LINE 帳號時，可以解除綁定。</div>${btn('tun','',TS.un?'再按一次確認':'解除綁定','g')}</div></div>
   <div class="tcard"><h3>學員評價　${S.n?`<span class="tstar">★ ${S.avg}</span>・${S.n} 則`:''}</h3>${t.reviews.map(r=>`<div class="trs"><div class="tkb"><span class="tstar">${'★'.repeat(r.star)}${'☆'.repeat(Math.max(0,5-r.star))}</span> <span class="sub">${esc(r.d)}・${esc(r.nm)}・${esc(r.n)}</span>${r.text?`<div>${esc(r.text)}</div>`:''}</div></div>`).join('')||'<p class="sub">還沒有學員評價。</p>'}</div>
-  <div class="tcard"><div class="tln"><div class="tkb"><b>我也要上課</b><div class="sub">到學員預約頁，用同一個 LINE 帳號預約自己的課。</div></div><a class="b g" href="booking.html">前往</a></div></div>
-  <div style="margin:16px 0">${btn('logout','','登出','g wide')}</div><p class="sub" style="text-align:center">鑫彥瑜珈 老師助理</p></div>`}
+    <div style="margin:16px 0">${btn('logout','','登出','g wide')}</div><p class="sub" style="text-align:center">鑫彥瑜珈 老師助理</p></div>`}
 function tLogin(){return`<div class="tlg"><img src="${DLOGO}" alt=""><h1>老師助理</h1><p>鑫彥瑜珈・老師專用的課程小幫手<br>看課表、點名、記學員筆記、查薪資</p>${BOOT.lerr?`<div class="card warn"><b>${esc(BOOT.lerr)}</b></div>`:''}${BOOT.auth?`<a class="b line wide" href="${esc(BOOT.auth)}" target="_top">用 LINE 登入</a>`:'<p>登入方式還沒開放，請聯絡管理者。</p>'}<p class="sub">第一次使用，請先向管理者索取「老師專屬網址」，用 LINE 開啟並登入，就會自動綁定。之後直接打開這個頁面就能進來。</p></div>`}
 function tNone(){const me=data.me||{};return`<div class="tlg"><img src="${DLOGO}" alt=""><h1>${esc(me.n||'')}，你好</h1><p>這個 LINE 帳號還不是老師帳號。</p><p class="sub">請向管理者要一個「老師專屬網址」，用這支手機的 LINE 開啟一次，就能綁定。<br>如果你是學員，要預約課程請到預約頁。</p><a class="b wide" href="booking.html">前往學員預約頁</a>${btn('logout','','換一個 LINE 帳號','g wide')}</div>`}
 function tBar(){return`<nav class="tbar" aria-label="老師助理">${[['home','首頁'],['stu','我的學員'],['pay','薪資'],['me','我的']].map(([k,l])=>`<button data-a="ttb" data-v="${k}" aria-pressed="${TS.tab===k}">${TIC[k==='me'?'me':k]}${l}</button>`).join('')}</nav>`}
@@ -634,7 +632,7 @@ function student0(){
   $('hint').textContent=me.n+'，你好';
   { const X=!!(data.opt||{}).xmas;document.body.classList.toggle('xmas',X);let sn=$('snow');if(X&&!sn){sn=document.createElement('div');sn.id='snow';sn.className='snow';sn.setAttribute('aria-hidden','true');sn.innerHTML=Array.from({length:24},(_,i)=>`<i style="left:${(i*41)%100}%;font-size:${10+(i*7)%12}px;animation-duration:${7+(i*13)%9}s;animation-delay:${-((i*17)%11)}s">❄</i>`).join('');document.body.appendChild(sn)}if(!X&&sn)sn.remove() }
   const tb=(v,t)=>`<button data-a="stab" data-v="${v}" aria-pressed="${stab===v}">${t}</button>`;
-  $('nav').innerHTML=tb(1,`我的預約（${data.up.length}）`)+tb(3,'我的課卡')+(data.pts?tb(6,'我的點數'):'')+tb(5,'我的資料')+(data.teach?tb(2,'我的課（老師）'):'')+'<button data-a="logout">登出</button>';
+  $('nav').innerHTML=tb(1,`我的預約（${data.up.length}）`)+tb(3,'我的課卡')+(data.pts?tb(6,'我的點數'):'')+tb(5,'我的資料')+'<button data-a="logout">登出</button>';
   const OP=data.opt||{},need=OP.need||[],T0=data.terms,forceT=OP.force&&T0&&!T0.signed&&T0.ready;
   const head=((data.opt||{}).xmas?'<div class="xlights" aria-hidden="true"></div>':'')+(need.length?`<div class="card warn"><h3>請先填寫你的資料</h3><p>${esc(need.join('、'))} 是必填，填好才能預約。</p>${btn('stab','5','去填寫')}</div>`:'')+(forceT?`<div class="shbg"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="會員契約"><h3>請先簽署${esc(T0.title||'會員契約')}</h3><p class="sub">簽好才能預約課程。</p><div class="trm">${esc(T0.text)}</div><div class="form"><label>讀完後，輸入你的姓名簽名<input id="sig" autocomplete="name"></label>${btn('sign',T0.id||T0.ver,'簽名確認')}</div></div>`:'')+(me.pend?`<div class="card warn"><h3>已收到你的註冊</h3><p>老師確認後就可以預約，開通時會用 LINE 通知你。現在可以先看課表。</p></div>`:'');
   if(stab===2&&data.teach)return teacherCards(data.teach)+btn('refresh','','重新整理','g');
@@ -1272,7 +1270,6 @@ set:()=>{const S=data.sets;needBimg();
     <p>狀態：${!data.mail?'':data.mail.left<0?'<b style="color:var(--bad)">還沒授權寄信</b>（要在 Apps Script 編輯器執行一次「授權」才寄得出去）':data.mail.on?`✓ 開啟中・今天還能寄 ${data.mail.left} 封`:'已關閉'}</p>${data.mail?btn('mailon',data.mail.on?'':'1',data.mail.on?'關閉 Email 通知':'開啟 Email 通知','g'):''}</div>
   <div class="card"><h3>後台提醒（只標示給管理者看）</h3><p class="sub">系統只會在後台標出來，不會自動停課、不會通知學員、不會處罰任何人，要怎麼處理由你決定。</p>
   <div class="form"><label>幾次未到就標示<input id="rs-n" type="number" min="1" max="20" value="${data.rem.nsN}"></label><label>算最近幾天<input id="rs-d" type="number" min="1" max="365" value="${data.rem.nsD}"></label><label>開卡後幾天沒收款就標紅<input id="rs-o" type="number" min="1" max="365" value="${data.rem.oweD}"></label>${btn('remset','','儲存')}</div>
-  <div class="li"><span>學員自己取消時，傳 LINE 通知那堂課的老師：${data.rem.teaNote?'開啟中':'關閉'}<br><span class="sub">老師要在「會員管理 → 詳細 → 老師身分」設定好、而且綁了 LINE 才收得到。每則算官方帳號一則訊息。老師代取消、管理者取消、停課不會再通知老師本人。</span></span>${btn('teanote',data.rem.teaNote?'':'1',data.rem.teaNote?'關閉通知':'開啟通知','g')}</div>
   <p class="sub">人數不足的提醒：從最晚取消時間起（系統設定 → 預約設定可以改），預約人數少於「開班人數」就標紅。開班人數在「課表行事曆」每堂課可以改。</p></div>`);
   if(st.tab==='a')return tabs+stAdm(S);
   if(st.tab==='m')return tabs+stMenu();
@@ -1478,7 +1475,7 @@ function fbBot(){const on=v=>v==='m'?drw?'page':'false':(v===0?[0,4,7,8].include
   return`<nav class="fbbot" aria-label="快速選單">${[[0,MI.home,'課程預約'],[1,MI.cal,'我的預約'],[3,MI.card,'我的課卡'],[9,MI.bag,'購買紀錄']].map(([v,ic,t])=>`<button data-a="stab" data-v="${v}" aria-current="${on(v)}">${ic}<span>${t}</span></button>`).join('')}<button data-a="drw" data-v="1" aria-current="${on('m')}">${MI.user}<span>會員</span></button></nav>`}
 function fbDrawer(){const me=data.me,it=(v,ic,t)=>`<button data-a="stab" data-v="${v}">${ic}<span>${t}</span></button>`;
   return`<div class="fbdbg" data-a="drw" data-v="0"></div><button class="fbdx" data-a="drw" data-v="0" aria-label="關閉選單">✕<span>關閉</span></button><div class="fbdrw" role="dialog" aria-label="會員選單"><div class="fbme fbbig" aria-hidden="true">${esc(String(me.n||'?').slice(0,1))}</div><div class="fbdn">${esc(me.n)}</div><button class="fbded" data-a="stab" data-v="5">編輯個人資料</button>
-  <div class="fbdm">${it(1,MI.cal,'我的預約')}${it(3,MI.card,'我的課卡方案')}${it(9,MI.bag,'購買紀錄')}<hr>${data.pts?it(6,MI.star,'我的點數'):''}${data.teach?it(2,MI.cal,'我的課（老師）'):''}${it(10,MI.ppl,'家庭成員')}${data.terms?it(11,MI.doc,'會員契約'+(data.terms.signed?'':' <b class="rd">（未簽名）</b>')):''}${it(12,MI.doc,'上課須知')}<button data-a="logout">${MI.out}<span>登出</span></button></div></div>`}
+  <div class="fbdm">${it(1,MI.cal,'我的預約')}${it(3,MI.card,'我的課卡方案')}${it(9,MI.bag,'購買紀錄')}<hr>${data.pts?it(6,MI.star,'我的點數'):''}${it(10,MI.ppl,'家庭成員')}${data.terms?it(11,MI.doc,'會員契約'+(data.terms.signed?'':' <b class="rd">（未簽名）</b>')):''}${it(12,MI.doc,'上課須知')}<button data-a="logout">${MI.out}<span>登出</span></button></div></div>`}
 /* 我的預約：即將到來（預約＋候補）／歷史紀錄 */
 function myBk(){const me=data.me,kin=me.kin||[],kn=id=>(kin.find(k=>k.id===id)||{}).n||'',wd=d=>'日一二三四五六'[new Date(d+'T12:00:00').getDay()];
   const W=[];(data.days||[]).forEach(d=>d.classes.forEach(c=>{if(c.mywait)W.push({d:d.date,c,pos:c.mywait,m:''});(c.wt||[]).forEach(([id,p])=>{if(id!==''&&kin.some(k=>k.id===id))W.push({d:d.date,c,pos:p,m:id})})}));
