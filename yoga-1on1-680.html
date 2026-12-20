@@ -1061,7 +1061,7 @@ var lpSourceTag = lpRawUtm ? "#FB680-" + lpRawUtm : "#FB680-1on1";
 
 var lpSelectedSlot = "肩頸上背緊繃";
 function syncLinePrefill() {
-  var msg = "老師您好，我看到【一對一動覺微調 60 分鐘首次 NT$680】（來源：" + lpSourceTag + "），平常最在意「" + lpSelectedSlot + "」，想詢問這週一對一有哪些空檔？";
+  var msg = "老師您好，我從 FB 看到【一對一動覺微調 60 分＋首次加贈 20 分（共 80 分鐘）NT$680】，平常最在意「" + lpSelectedSlot + "」，想詢問這週一對一有哪些空檔？";
   document.body.setAttribute("data-line-message", msg);
   document.querySelectorAll("a.js-line").forEach(function (btn) {
     btn.setAttribute("data-line-message", msg);
