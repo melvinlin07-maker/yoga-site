@@ -754,6 +754,7 @@ function teaSheets(){const L=data.teachers||[],sh=(t,b,x)=>`<div class="shbg" da
     <p>複製以下專屬網址，傳給老師。老師用手機的 LINE 打開、登入一次，就完成綁定，不需要先當學員。</p>
     ${u?`<div class="ig cpu"><input id="bd-u" value="${esc(u)}" readonly aria-label="綁定網址"><button class="b g" data-a="bdcp" data-v="">複製</button></div>`:'<p class="sub">產生網址中…</p>'}
     <p class="sub"># 老師用手機打開網址、用 LINE 登入（第一次要輸入手機號碼）就完成綁定。之後從 <b>sinyanyoga.com.tw/teacher.html</b>（老師助理）用 LINE 登入，就看得到 ${esc(t.te)} 的課、學員和薪資。網址用過一次就失效。</p>
+    <div class="acts">${btn('teademo',t.te,'建立示範課程與學員（測試用）','g wide')}${btn('teademoclr',t.te,'清除示範資料','g wide')}</div>
     <div class="acts">${btn('tsh','','關閉','g wide')}</div>`)}
   return''}
 function psRead(){const f=tps&&tps.f;if(!f||!$('pf-nm'))return;f.nm=$('pf-nm').value.trim();f.b=val('pf-b');if($('pf-p')){f.p=val('pf-p');f.o=val('pf-o')}}
@@ -2259,6 +2260,7 @@ if(MODE==='teacher'&&data&&data.teach){
   if(a==='tun'){if(!TS.un){TS.un=1;return render()}TS.un=0;return call('tunbind')}
   if(a==='tmarkall'){return call('tmarkall',{key:v})}
 }
+if(a==='teademo'||a==='teademoclr')return call('teademo',{te:v,undo:a==='teademoclr'});
 if(a==='tmark'){const[k,m,s]=v.split('~');return call('tmark',{key:k,m,s})}
 if(a==='sttab'){stbRead();st.tab=v;st.sh='';st.lg=0;st.ntp=st.ntk='';st.admsh=0;return render()}
 if(a==='ntsw'){const[k,ch]=v.split(':'),c=data.sets.nt[k];c[ch]=!c[ch];render();return call('ntset',{k,ch,on:c[ch]})}
