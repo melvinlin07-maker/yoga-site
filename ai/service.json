@@ -2,12 +2,12 @@
   "provider": "鑫彥瑜珈運動館",
   "url": "https://sinyanyoga.com.tw/",
   "areaServed": "高雄市左營區（近捷運巨蛋站）",
-  "lastModified": "2026-11-13",
+  "lastModified": "2026-12-22",
   "services": [
     {
-      "name": "首次 NT$299 AI 體態檢測",
+      "name": "首次 NT$399 AI 體態檢測",
       "serviceType": "AI 體態檢測與姿勢分析",
-      "price": "299",
+      "price": "399",
       "priceCurrency": "TWD",
       "url": "https://sinyanyoga.com.tw/assessment.html",
       "description": "現場拍攝與角度分析，看見肩線、頭部前傾、脊椎與骨盆角度，再由資深老師親自解讀。"

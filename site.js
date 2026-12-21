@@ -273,10 +273,10 @@ function initExitIntentModal() {
       '<div class="exit-modal__dialog">',
       '  <button type="button" class="exit-modal__close" id="exitModalClose" aria-label="關閉視窗">✕</button>',
       '  <div class="exit-modal__badge">🌸 離開前專屬建議</div>',
-      '  <h3 class="exit-modal__title" id="exitModalTitle">先別盲目拉筋！帶走圖解手冊，或預約 20 分鐘 AI 體態檢測</h3>',
-      '  <p class="exit-modal__desc">不確定自己肩頸、腰背緊繃從哪來？可免費看居家 3 步驟圖解，或預約左營現場首次 NT$299 AI 姿勢分析由老師當面解讀。</p>',
+      '  <h3 class="exit-modal__title" id="exitModalTitle">先別盲目拉筋！帶走圖解手冊，或預約 30 分鐘 AI 體態檢測</h3>',
+      '  <p class="exit-modal__desc">不確定自己肩頸、腰背緊繃從哪來？可免費看居家 3 步驟圖解，或預約左營現場首次 NT$399 AI 姿勢分析由老師當面解讀。</p>',
       '  <div class="exit-modal__actions">',
-      '    <a href="assessment.html" class="btn exit-modal__btn-primary">🎯 了解首次 NT$299 AI 體態檢測</a>',
+      '    <a href="assessment.html" class="btn exit-modal__btn-primary">🎯 了解首次 NT$399 AI 體態檢測</a>',
       '    <a href="beginner-yoga-guide.html" class="btn exit-modal__btn-secondary">📖 免費看 3 步驟居家圖解</a>',
       '  </div>',
       '  <button type="button" class="exit-modal__dismiss" id="exitModalDismiss">謝謝，我先逛逛（不再提示）</button>',
@@ -715,25 +715,25 @@ function initArticleConversionWidget() {
       gapTitle: "🔍 10 秒鏡前單側自測（為什麼自己拉完很快又緊回來？）",
       gapDesc: "居家伸展多半只鬆到表淺張力；如果左右肩線一高一低、轉頭兩邊緊繃差明顯，或按完隔天又緊回去，代表胸椎活動度與深層肩胛代償還沒對位。",
       pains: ["肩頸反覆緊／按摩隔天又緊", "圓肩駝背／胸口打不開", "高低肩／左右轉頭緊繃差", "想先用 AI 看懂肩頸角度"],
-      offerName: "首次 NT$299 AI 體態檢測（原價 NT$699）",
+      offerName: "首次 NT$399 AI 體態檢測（原價 NT$880）",
       offerCode: "ai_assessment",
-      offerValue: "299"
+      offerValue: "399"
     },
     lower: {
       gapTitle: "🔍 10 秒坐姿／站姿單側自測（找出骨盆與下肢代償起點）",
       gapDesc: "盤腿一側膝蓋特別高、久站腰痠或下樓梯單側膝蓋卡卡，往往不是「筋太硬」，而是骨盆前後傾與深層髂腰肌／臀中肌張力失衡。",
       pains: ["盤腿坐不住／容易腳麻", "骨盆前傾／小腹凸或久站腰痠", "開髖卡卡／左右腳跨步不對稱", "想先用 AI 看懂骨盆與下肢力線"],
-      offerName: "首次 NT$299 AI 體態檢測（原價 NT$699）",
+      offerName: "首次 NT$399 AI 體態檢測（原價 NT$880）",
       offerCode: "ai_assessment",
-      offerValue: "299"
+      offerValue: "399"
     },
     wallrope: {
       gapTitle: "🔍 10 秒新手避坑檢查（不用筋軟也能安全開始）",
       gapDesc: "多數新手不是不適合練瑜伽，而是少了支點、一用力就變成聳肩折腰代償。先看懂自己目前的活動度起點，再決定從壁繩或小班切入最安心。",
-      pains: ["筋骨很硬／零基礎怕跟不上", "想體驗壁繩瑜伽支撐減壓", "不確定該選團課還是一對一", "想先做 NT$299 AI 體態檢測再決定"],
-      offerName: "首次 NT$299 AI 體態檢測（或詢問零基礎入門班）",
+      pains: ["筋骨很硬／零基礎怕跟不上", "想體驗壁繩瑜伽支撐減壓", "不確定該選團課還是一對一", "想先做 NT$399 AI 體態檢測再決定"],
+      offerName: "首次 NT$399 AI 體態檢測（或詢問零基礎入門班）",
       offerCode: "ai_assessment",
-      offerValue: "299"
+      offerValue: "399"
     }
   };
 
@@ -776,7 +776,7 @@ function initArticleConversionWidget() {
     '</div>',
     '<div class="sinyan-conv-preview"><small>💬 點擊下方按鈕將自動帶入以下詢問文字（免打字、零壓力）：</small><span class="sinyan-preview-text"></span></div>',
     '<div class="sinyan-conv-actions">',
-    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '">💬 一鍵開啟 LINE 預填詢問（首次 NT$299 AI 檢測）→</a>',
+    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '">💬 用 LINE 詢問首次 NT$399 AI 體態檢測 →</a>',
     '  <span class="sinyan-conv-sub">高雄左營新庄仔路 726 號 3 樓（近巨蛋捷運站）· 檢測後不強迫購課</span>',
     '</div>'
   ].join("");
@@ -1205,9 +1205,9 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
 
       // 每頁可用 <body data-lead-value / data-lead-name / data-lead-category> 覆寫；
-      // 未設定時沿用預設（AI 體態檢測、299），確保其他既有頁面行為不變。
+      // 未設定時沿用預設（AI 體態檢測、399），確保其他既有頁面行為不變。
       var body = document.body;
-      var leadValue = Number(body.getAttribute("data-lead-value")) || 299;
+      var leadValue = Number(body.getAttribute("data-lead-value")) || 399;
       var leadName = body.getAttribute("data-lead-name") || "LINE AI posture assessment reservation";
       var leadCategory = body.getAttribute("data-lead-category") || "AI posture assessment";
       // 修正 Meta 演算法餵毒：未經表單或後端確認的純 LINE 連結點擊預設送 Contact，
