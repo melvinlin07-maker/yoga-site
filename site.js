@@ -850,7 +850,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // In-App Browser (FB / IG / Threads / WebView) 跳轉 LINE 失敗時的救援彈窗
-  function showLineFallbackModal(oaId, lineMessage, openUrl) {
+  function showLineFallbackModal(oaId, lineMessage, openUrl, onLeadConfirm) {
     var existing = document.getElementById("lineFallbackModal");
     if (existing) existing.remove();
 
@@ -881,12 +881,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var title = document.createElement("h3");
     title.id = "lineFallbackTitle";
-    title.textContent = isInApp ? "已為您保留預約碼，請選擇方式" : "沒有自動跳轉到 LINE 嗎？";
+    title.textContent = isInApp ? "最後一步，點綠色鈕直接開啟 LINE" : "沒有自動跳轉到 LINE 嗎？";
     title.style.cssText = "margin:0 28px 8px 0;font-size:18px;font-weight:700;color:#183a2c;";
 
     var desc = document.createElement("p");
     desc.textContent = isInApp
-      ? "Facebook / IG 內建瀏覽器有時會擋住跳轉 LINE。若剛剛沒跳過去，直接留手機由老師加您最快，或再點一次開啟 LINE："
+      ? "FB / IG 會暫時擋住自動跳轉。直接點綠色鈕開 LINE，或留手機由老師加您最快："
       : "如果 LINE 沒有自動開啟，您可以直接複製下方 ID 加入好友，或再試一次：";
     desc.style.cssText = "margin:0 0 12px;font-size:14px;color:#4a524d;";
 
@@ -915,7 +915,14 @@ document.addEventListener("DOMContentLoaded", function () {
     retryLink.target = "_blank";
     retryLink.rel = "noopener";
     retryLink.textContent = "開啟 LINE App 預約 →";
-    retryLink.style.cssText = "display:block;text-align:center;padding:12px 14px;border-radius:10px;background:#06c755;color:#fff;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:10px;";
+    retryLink.style.cssText = "display:block;text-align:center;padding:13px 14px;border-radius:10px;background:#06c755;color:#fff;font-size:15.5px;font-weight:700;text-decoration:none;margin-bottom:10px;box-shadow:0 6px 16px rgba(6,199,85,0.28);";
+    retryLink.addEventListener("click", function () {
+      clarityEvent("line_fallback_open_line_click");
+      if (typeof gtag === "function") {
+        gtag("event", "line_fallback_open_line_click", { page_path: window.location.pathname });
+      }
+      if (typeof onLeadConfirm === "function") onLeadConfirm("modal_open_line");
+    });
     card.appendChild(retryLink);
 
     if (bookingEndpoint && bookingCode) {
@@ -974,6 +981,7 @@ document.addEventListener("DOMContentLoaded", function () {
           gtag("event", "line_fallback_phone_submitted", { page_path: window.location.pathname });
         }
         clarityEvent("line_fallback_phone_submitted");
+        if (typeof onLeadConfirm === "function") onLeadConfirm("modal_phone_submit");
         phoneBox.setAttribute("data-submitted", "1");
         phoneRow.style.display = "none";
         phoneMsg.textContent = "✓ 已收到！老師會盡快加您的 LINE 與您確認名額（預約碼 " + bookingCode + "）。";
@@ -990,11 +998,20 @@ document.addEventListener("DOMContentLoaded", function () {
       card.appendChild(phoneBox);
     }
 
-    card.appendChild(idBox);
+    var moreDetails = document.createElement("details");
+    moreDetails.style.cssText = "margin-top:8px;border:1px solid #e6dfd5;border-radius:10px;background:#faf8f5;padding:8px 12px;";
+    var moreSummary = document.createElement("summary");
+    moreSummary.textContent = "打不開 LINE？其他方式（複製 ID / 預填文字 / 粉專私訊）";
+    moreSummary.style.cssText = "cursor:pointer;font-size:13px;font-weight:600;color:#4a524d;list-style:none;outline:none;padding:2px 0;";
+    moreDetails.appendChild(moreSummary);
+
+    var moreBody = document.createElement("div");
+    moreBody.style.cssText = "margin-top:10px;";
+    moreBody.appendChild(idBox);
 
     if (lineMessage) {
       var msgBox = document.createElement("div");
-      msgBox.style.cssText = "background:#faf8f5;border:1px solid #e6dfd5;border-radius:10px;padding:10px 12px;margin-bottom:10px;";
+      msgBox.style.cssText = "background:#fff;border:1px solid #e6dfd5;border-radius:10px;padding:10px 12px;margin-bottom:10px;";
       var msgLabel = document.createElement("div");
       msgLabel.textContent = "預約詢問文字（加入後貼上即可）：";
       msgLabel.style.cssText = "font-size:12px;color:#6b6359;margin-bottom:4px;";
@@ -1011,7 +1028,7 @@ document.addEventListener("DOMContentLoaded", function () {
       msgBox.appendChild(msgLabel);
       msgBox.appendChild(msgPreview);
       msgBox.appendChild(copyMsgBtn);
-      card.appendChild(msgBox);
+      moreBody.appendChild(msgBox);
     }
 
     var messengerLink = document.createElement("a");
@@ -1025,14 +1042,17 @@ document.addEventListener("DOMContentLoaded", function () {
         gtag("event", "line_fallback_messenger_click", { page_path: window.location.pathname });
       }
       clarityEvent("line_fallback_messenger_click");
+      if (typeof onLeadConfirm === "function") onLeadConfirm("modal_messenger_click");
     });
 
     var tip = document.createElement("p");
     tip.innerHTML = "💡 小提示：若仍無法開啟，請點畫面右上角 <strong>⋯</strong> → 選擇「<strong>在瀏覽器中開啟</strong>」後再點按鈕。";
     tip.style.cssText = "margin:0;font-size:12px;color:#626b65;";
 
-    card.appendChild(messengerLink);
-    card.appendChild(tip);
+    moreBody.appendChild(messengerLink);
+    moreBody.appendChild(tip);
+    moreDetails.appendChild(moreBody);
+    card.appendChild(moreDetails);
     overlay.appendChild(card);
     document.body.appendChild(overlay);
 
@@ -1068,7 +1088,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var DEFAULT_BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec";
   var trackPage = document.body.getAttribute("data-booking-track") === "true";
-  var paidBookingPage = /^(sat-yoga-799|yoga-1on1-680|ai-observe-399)$/.test(pageSlug);
+  var paidBookingPage = /^(sat-yoga-799|yoga-group-799|yoga-1on1-680|ai-observe-399)$/.test(pageSlug);
   var bookingEndpoint = trackPage || document.querySelector('a.js-line[data-booking-track="true"]')
     ? (paidBookingPage
       ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT)
@@ -1246,16 +1266,25 @@ document.addEventListener("DOMContentLoaded", function () {
           link_text: gaParams.link_text
         });
       }
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      var isInAppBrowser = isMobile && isInAppBrowserUA();
       var leadOnce = lineEventName === "Lead" && body.getAttribute("data-lead-once") === "true";
       var pageRoot = document.documentElement;
-      if (!leadOnce || pageRoot.getAttribute("data-lead-sent") !== "sent") {
-        fbq("track", lineEventName, {
-          content_name: leadName,
-          content_category: leadCategory,
-          value: leadValue,
-          currency: "TWD"
-        });
-        if (leadOnce) pageRoot.setAttribute("data-lead-sent", "sent");
+      function fireLeadOnce(triggerSource) {
+        if (!leadOnce || pageRoot.getAttribute("data-lead-sent") !== "sent") {
+          fbq("track", lineEventName, {
+            content_name: leadName,
+            content_category: leadCategory,
+            value: leadValue,
+            currency: "TWD",
+            trigger_source: triggerSource || "direct_click"
+          });
+          if (leadOnce) pageRoot.setAttribute("data-lead-sent", "sent");
+        }
+      }
+      // 內建瀏覽器（FB/IG/Threads/WebView）先跳出精簡彈窗，等使用者真正點「開啟 LINE App」、「送出手機」或「粉專私訊」才送 Lead，避免關閉彈窗也餵假名單給 Meta。
+      if (!(lineEventName === "Lead" && isInAppBrowser)) {
+        fireLeadOnce("direct_click");
       }
 
       // ── Phase 1 shadow events (migration, does not replace legacy Lead/Contact above) ──
@@ -1327,19 +1356,17 @@ document.addEventListener("DOMContentLoaded", function () {
         try { copyToClipboard(lineMessage, "已複製詢問文字，進入 LINE 後可貼上送出。"); }
         catch (e) { fallbackCopy(lineMessage, "已複製詢問文字", 3200); }
       }
-      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       var openUrl = lineMessage
         ? (isMobile ? "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(lineMessage) : LINE_URL)
         : LINE_URL;
 
       if (isMobile) {
-        var isInAppBrowser = isInAppBrowserUA();
         if (isInAppBrowser) {
           // FB / IG / Threads / WebView 內建瀏覽器中，直接跳轉或自動 window.open 都會洗掉或蓋住原頁面，
-          // 常卡在 LINE 網頁登入畫面。改為穩穩留在原頁顯示雙軌救援卡片（留手機＋手動開啟 LINE 鈕）。
-          showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl);
+          // 改為穩穩留在原頁顯示精簡雙軌卡片（開啟 LINE App / 留手機由老師加），並於實際動作時才觸發 Lead。
+          showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl, fireLeadOnce);
         } else {
-          // 一般外部瀏覽器（Safari / Chrome / Threads）：維持同步跳轉以保留 User Gesture＋1.3 秒保底救援
+          // 一般外部瀏覽器（Safari / Chrome）：維持同步跳轉以保留 User Gesture＋1.3 秒保底救援
           window.scheduleLineFallback(LINE_OA_ID, lineMessage, openUrl);
           window.location.href = openUrl;
         }
