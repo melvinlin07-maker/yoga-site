@@ -170,6 +170,84 @@
 .price-note strong {
   color: var(--ink);
 }
+.avail-wrap {
+  max-width: 820px;
+  margin: 26px auto 0;
+  text-align: left;
+}
+.avail-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 6px;
+  text-align: center;
+}
+.avail-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  text-align: center;
+}
+.avail-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-lt);
+  font-size: 13.5px;
+  box-shadow: 0 2px 10px rgba(38,25,31,.04);
+}
+.avail-table th, .avail-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line-lt);
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+.avail-table thead th {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.avail-table tbody th {
+  background: var(--cream-lt);
+  color: var(--ink);
+  font-weight: 700;
+  width: 13%;
+  white-space: nowrap;
+  text-align: center;
+}
+.avail-table tr:last-child th, .avail-table tr:last-child td {
+  border-bottom: none;
+}
+.slot-hot {
+  display: inline-block;
+  background: rgba(217,143,163,.16);
+  color: #8b2f4b;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.slot-open {
+  color: #1f5c3a;
+  font-weight: 700;
+}
+.slot-busy {
+  display: block;
+  font-size: 11.5px;
+  color: #7d6b71;
+  margin-top: 2px;
+}
+@media (max-width: 600px) {
+  .avail-table { font-size: 12.5px; }
+  .avail-table th, .avail-table td { padding: 9px 8px; }
+  .slot-hot { font-size: 11.5px; padding: 2px 6px; }
+}
 .rule-list {
   max-width: 760px;
   margin: 18px auto 0;
@@ -254,13 +332,56 @@
       <li><strong>想先試教 1 小時？</strong>沒問題！首次試教按單次原價（大 $850／小 $600）計費；<strong>14 天內升級 12 小時季卡，該次差額（大 $250／小 $200）全額折抵卡費！</strong></li>
     </ul>
   </div>
-  <div class="rule-list" style="margin-top:24px;text-align:left">
-    <b>📅 熱門可租借空檔參考（凡館內課表以外皆可預約）</b>
-    <ul>
-      <li><strong>✨ 星期三全天、星期日全天（09:00–20:30）</strong>：最搶手！適合全日／半日工作坊、講座與商業拍攝</li>
-      <li><strong>✨ 星期六 12:00 以後</strong>：週末午後與晚間黃金時段</li>
-      <li><strong>✨ 星期一、二、四、五 11:00–18:30</strong>（週四 09:30 起）：平日白天採光最美，適合拍攝、一對一教學與小班課程</li>
-    </ul>
+  <div class="avail-wrap">
+    <div class="avail-title">📅 大／小教室每週可租空檔對照表（開放時段 09:00–20:30）</div>
+    <p class="avail-sub">兩間獨立錯開，一眼看懂哪間有空！<strong>粉色標記</strong>為最搶手的整日／週末黃金檔期。</p>
+    <table class="avail-table" aria-label="大教室與小教室每週可租空檔對照表">
+      <thead>
+        <tr>
+          <th style="text-align:center">星期</th>
+          <th>大教室（20 人+）</th>
+          <th>小教室（最多 8 人）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>週一</th>
+          <td><span class="slot-open">11:00–18:30</span><span class="slot-busy">已約：08:00–10:30、19:00–20:00</span></td>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週二</th>
+          <td><span class="slot-open">11:30–19:00</span><span class="slot-busy">已約：08:30–11:00、19:30–20:30</span></td>
+          <td><span class="slot-open">09:00–19:00</span><span class="slot-busy">已約：19:30–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週三</th>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週四</th>
+          <td><span class="slot-open">09:30–18:30</span><span class="slot-busy">已約：08:00–09:00、19:00–20:00</span></td>
+          <td><span class="slot-open">09:00–19:00</span><span class="slot-busy">已約：19:30–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週五</th>
+          <td><span class="slot-open">11:00–19:00</span><span class="slot-busy">已約：09:30–10:30、19:30–20:30</span></td>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週六</th>
+          <td><span class="slot-hot">✨ 12:00–20:30</span><span class="slot-busy">已約：09:00–11:40</span></td>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+        </tr>
+        <tr>
+          <th>週日</th>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+          <td><span class="slot-hot">✨ 全天 09:00–20:30</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin:8px 2px 0;font-size:12.5px;color:var(--muted)">＊以上為每週固定時段參考；實際空檔以當週預約狀況為準，部分平日午後有預約制私人教學，歡迎加 LINE 立即查詢。</p>
   </div>
   <p style="max-width:680px;margin:18px auto 0;color:var(--muted);font-size:14.5px">＊4 小時以上半日包段、多日活動或長期配合老師，歡迎直接加 LINE 詢問專屬優惠。</p>
   <div style="margin-top:24px"><a href="#" class="btn js-line">加 LINE 索取最新空檔表 →</a></div>
