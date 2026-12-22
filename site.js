@@ -886,7 +886,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var desc = document.createElement("p");
     desc.textContent = isInApp
-      ? "FB / IG 會暫時擋住自動跳轉。直接點綠色鈕開 LINE，或留手機由老師加您最快："
+      ? (bookingEndpoint && bookingCode
+        ? "FB / IG 會暫時擋住自動跳轉。直接點綠色鈕開 LINE，或留手機由老師加您最快："
+        : "FB / IG 會暫時擋住自動跳轉，請直接點下方綠色鈕開啟 LINE。")
       : "如果 LINE 沒有自動開啟，您可以直接複製下方 ID 加入好友，或再試一次：";
     desc.style.cssText = "margin:0 0 12px;font-size:14px;color:#4a524d;";
 
