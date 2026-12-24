@@ -850,7 +850,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // In-App Browser (FB / IG / Threads / WebView) 跳轉 LINE 失敗時的救援彈窗
-  function showLineFallbackModal(oaId, lineMessage, openUrl, onLeadConfirm) {
+  function showLineFallbackModal(oaId, lineMessage, openUrl, onLeadConfirm, onBookingSync) {
     var existing = document.getElementById("lineFallbackModal");
     if (existing) existing.remove();
 
@@ -903,6 +903,7 @@ document.addEventListener("DOMContentLoaded", function () {
     copyIdBtn.textContent = "複製 ID";
     copyIdBtn.style.cssText = "background:#06c755;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
     copyIdBtn.addEventListener("click", function () {
+      if (typeof onBookingSync === "function") onBookingSync(false);
       fallbackCopy(oaId, "✓ 已複製 LINE ID：" + oaId + "，請打開 LINE 搜尋加入！", 3500);
     });
     idBox.appendChild(idText);
@@ -965,6 +966,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         phoneBtn.disabled = true;
         try {
+          // 內建瀏覽器延後建列時，必須先等 Leads 建列完成再送 update_phone，避免後端找不到預約碼而漏掉手機與通知信
+          if (typeof onBookingSync === "function") {
+            await onBookingSync(true);
+          }
           if (paidBookingPage) {
             if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
               await fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" });
@@ -1025,6 +1030,7 @@ document.addEventListener("DOMContentLoaded", function () {
       copyMsgBtn.textContent = "複製預約文字";
       copyMsgBtn.style.cssText = "width:100%;background:#183a2c;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;";
       copyMsgBtn.addEventListener("click", function () {
+        if (typeof onBookingSync === "function") onBookingSync(false);
         fallbackCopy(lineMessage, "✓ 已複製預約文字，貼進 LINE 聊天室就完成了！", 3500);
       });
       msgBox.appendChild(msgLabel);
@@ -1100,6 +1106,30 @@ document.addEventListener("DOMContentLoaded", function () {
   var bookingUtm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" };
   var bookingCode = "";
   var codesByOffer = new Map();
+  var pendingBookingPayloads = new Map();
+  var sentBookingCodes = new Set();
+  function sendPendingBookingRecord(code, waitForNetwork) {
+    if (!code || !bookingEndpoint || sentBookingCodes.has(code)) {
+      return Promise.resolve(false);
+    }
+    var payload = pendingBookingPayloads.get(code);
+    if (!payload) return Promise.resolve(false);
+    sentBookingCodes.add(code);
+    pendingBookingPayloads.delete(code);
+    if (waitForNetwork) {
+      return fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" })
+        .then(function () { return true; })
+        .catch(function (err) {
+          sentBookingCodes.delete(code);
+          pendingBookingPayloads.set(code, payload);
+          throw err;
+        });
+    }
+    if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, payload)) {
+      fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(function () {});
+    }
+    return Promise.resolve(true);
+  }
   function genRequestId() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
     return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
@@ -1146,11 +1176,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (bookingUtm.utm_source) clarityTag("utm_source", bookingUtm.utm_source);
   })();
 
-  function appendBookingCode(message, anchorEl) {
+  function appendBookingCode(message, anchorEl, deferPost) {
     var key = anchorEl.dataset.offer || document.body.dataset.offer || pageSlug;
     bookingCode = codesByOffer.get(key) || "";
     if (bookingCode) {
       clarityTag("booking_code", bookingCode);
+      if (!deferPost) sendPendingBookingRecord(bookingCode, false);
       return message + "（預約碼：" + bookingCode + "）";
     }
     try {
@@ -1185,13 +1216,12 @@ document.addEventListener("DOMContentLoaded", function () {
         user_agent: navigator.userAgent,
         created_at: new Date().toISOString()
       });
-      if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, payload)) {
-        fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" }).catch(function () {});
-      }
+      pendingBookingPayloads.set(code, payload);
       codesByOffer.set(key, code);
       bookingCode = code;
       clarityTag("booking_code", bookingCode);
       clarityEvent("booking_code_created");
+      if (!deferPost) sendPendingBookingRecord(code, false);
       return message + "（預約碼：" + bookingCode + "）";
     } catch (e) {
       return message;
@@ -1317,8 +1347,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         fbq("trackCustom", "ReservationIntent", reservationParams);
 
-        // 黃金代理事件 QualifiedLead：同時滿足「(已滑過方案價格區 或 已觸發 WatchedDemo50) AND 點擊 LINE 預約按鈕」
+        // 黃金代理事件 QualifiedLead：移入與 Lead 相同的確認門檻（外部瀏覽器立即送、內建瀏覽器須於彈窗確認後才送）
+        // 條件：同時滿足「(已滑過方案價格區 或 Scroll75 或 WatchedDemo50) AND 點擊 LINE 預約按鈕」
         // 同一次瀏覽只送 1 次，參數僅帶中性商業資訊（offer / value / currency），保留原本 Lead 不動
+      }
+
+      function fireQualifiedLeadOnce() {
+        if (linePurpose !== "reservation") return;
         var hasQualifiedEngagement =
           pageRoot.getAttribute("data-qualified-price-seen") === "sent" ||
           pageRoot.getAttribute("data-scroll75") === "sent" ||
@@ -1340,6 +1375,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
+      if (!isInAppBrowser) {
+        fireQualifiedLeadOnce();
+      }
+
       // 若按鈕或 <body> 設定 data-line-message，同步複製到剪貼簿，
       // 手機端以 LINE oaMessage 協議直接喚起 LINE App 並填入訊息；
       // 桌機端開啟 LINE 加好友/QR 頁面（避免桌面瀏覽器 line.me/R 302 轉跳行銷首頁），用戶可直接貼上預填文字。
@@ -1352,7 +1391,16 @@ document.addEventListener("DOMContentLoaded", function () {
       bookingCode = "";
       if (bookingEndpoint && (trackPage || a.dataset.bookingTrack === "true") &&
           lineMessage && linePurpose === "reservation") {
-        lineMessage = appendBookingCode(lineMessage, a);
+        lineMessage = appendBookingCode(lineMessage, a, isInAppBrowser);
+      }
+      var activeBookingCode = bookingCode;
+      function syncBookingRecord(waitForNetwork) {
+        return sendPendingBookingRecord(activeBookingCode, waitForNetwork);
+      }
+      function confirmModalReservation(triggerSource) {
+        fireLeadOnce(triggerSource);
+        fireQualifiedLeadOnce();
+        syncBookingRecord(false);
       }
       if (lineMessage) {
         try { copyToClipboard(lineMessage, "已複製詢問文字，進入 LINE 後可貼上送出。"); }
@@ -1365,8 +1413,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (isMobile) {
         if (isInAppBrowser) {
           // FB / IG / Threads / WebView 內建瀏覽器中，直接跳轉或自動 window.open 都會洗掉或蓋住原頁面，
-          // 改為穩穩留在原頁顯示精簡雙軌卡片（開啟 LINE App / 留手機由老師加），並於實際動作時才觸發 Lead。
-          showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl, fireLeadOnce);
+          // 改為穩穩留在原頁顯示精簡雙軌卡片（開啟 LINE App / 留手機由老師加），並於實際動作時才觸發 Lead、QualifiedLead 與寫入 Leads 表。
+          showLineFallbackModal(LINE_OA_ID, lineMessage, openUrl, confirmModalReservation, syncBookingRecord);
         } else {
           // 一般外部瀏覽器（Safari / Chrome）：維持同步跳轉以保留 User Gesture＋1.3 秒保底救援
           window.scheduleLineFallback(LINE_OA_ID, lineMessage, openUrl);
