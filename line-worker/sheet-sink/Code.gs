@@ -80,9 +80,20 @@ function doPost(e) {
       return null;
     };
     const matchByCode = code ? find('預約碼', code) : null;
-    const matchRow = matchByCode ? matchByCode.getRow() : (!click && userId ? findLatest('LINE使用者ID', userId) : null);
+    const matchRow = matchByCode ? matchByCode.getRow() : (!click && !code && userId ? findLatest('LINE使用者ID', userId) : null);
     const match = matchRow !== null;
     if (click && data.action === 'update_phone' && !match) return result_(false);
+    // 僅記錄「首次詢問」：
+    // 1) 同客人／同預約碼若已記錄過首次 LINE 訊息，後續跟進閒聊一律略過（不改時間、不堆疊事件 ID）。
+    // 2) 全新無碼訊息須命中新客詢問關鍵字才建列，過濾舊客回 Ok／好／謝謝等日常訊息。
+    if (!click) {
+      if (match) {
+        const existingMsg = String(sheet.getRange(matchRow, col('LINE 訊息')).getValue() || '').trim();
+        if (existingMsg) return result_(true);
+      } else if (!code && !isFirstInquiryMessage_(event.site, event.message)) {
+        return result_(true);
+      }
+    }
     const target = match ? matchRow : last + 1;
     const range = sheet.getRange(target, 1, 1, cols.length);
     const values = range.getValues()[0];
@@ -197,6 +208,13 @@ function backfillLeadStatus() {
     });
     console.log(site + ' 補登 ' + markMessaged_(book, site, codes) + ' 筆');
   });
+}
+
+function isFirstInquiryMessage_(site, message) {
+  const text = String(message || '').trim();
+  if (!text) return false;
+  if (inferOfferFromMessage_(site, text)) return true;
+  return /撥筋|眼周|臉部|頭部|體驗|預約|瑜珈|瑜伽|一對一|團課|課程|價格|價錢|費用|多少錢|收費|空檔|名額|時段|AI|評估|檢測|諮詢|詢問|報名|初學|零基礎/i.test(text);
 }
 
 function bookingCodeRegex_(site, propPattern) {
