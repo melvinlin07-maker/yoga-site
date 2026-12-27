@@ -941,13 +941,15 @@ document.addEventListener("DOMContentLoaded", function () {
       phoneInput.inputMode = "tel";
       phoneInput.maxLength = 15;
       phoneInput.placeholder = "09xx-xxx-xxx";
-      phoneInput.style.cssText = "flex:1;min-width:0;padding:8px 10px;border:1px solid #b9d7c5;border-radius:8px;font-size:14px;background:#fff;color:#111;";
+      phoneInput.setAttribute("aria-label", "手機號碼");
+      phoneInput.style.cssText = "flex:1;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #b9d7c5;border-radius:8px;font-size:16px;background:#fff;color:#111;";
       var phoneBtn = document.createElement("button");
       phoneBtn.type = "button";
       phoneBtn.textContent = "請老師加我";
-      phoneBtn.style.cssText = "background:#183a2c;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
+      phoneBtn.style.cssText = "background:#183a2c;color:#fff;border:none;border-radius:8px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
       var phoneMsg = document.createElement("div");
       phoneMsg.style.cssText = "font-size:12px;color:#b42318;margin-top:6px;display:none;";
+      phoneMsg.setAttribute("role", "status");
 
       phoneBtn.addEventListener("click", async function () {
         var digits = (phoneInput.value || "").replace(/[^0-9]/g, "");
@@ -965,22 +967,37 @@ document.addEventListener("DOMContentLoaded", function () {
           page_url: window.location.origin + window.location.pathname
         });
         phoneBtn.disabled = true;
+        if (verifyBookingReply) {
+          phoneBtn.textContent = "送出中…";
+          phoneMsg.style.display = "none";
+        }
         try {
-          // 內建瀏覽器延後建列時，必須先等 Leads 建列完成再送 update_phone，避免後端找不到預約碼而漏掉手機與通知信
-          if (typeof onBookingSync === "function") {
-            await onBookingSync(true);
-          }
-          if (paidBookingPage) {
-            if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
-              await fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" });
-            }
+          if (verifyBookingReply) {
+            // 後端明確回 ok:true 才算成功：先確認名單已建立，再確認手機已寫入
+            await sendBookingRecordVerified(bookingCode);
+            await postBookingVerified(pPayload);
           } else {
-            var result = await fetch(bookingEndpoint, { method: "POST", body: pPayload, headers: { "Content-Type": "text/plain;charset=UTF-8" } });
-            if (!result.ok) throw new Error("phone update failed");
+            // 內建瀏覽器延後建列時，必須先等 Leads 建列完成再送 update_phone，避免後端找不到預約碼而漏掉手機與通知信
+            if (typeof onBookingSync === "function") {
+              await onBookingSync(true);
+            }
+            if (paidBookingPage) {
+              if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
+                await fetch(bookingEndpoint, { method: "POST", body: pPayload, keepalive: true, mode: "no-cors" });
+              }
+            } else {
+              var result = await fetch(bookingEndpoint, { method: "POST", body: pPayload, headers: { "Content-Type": "text/plain;charset=UTF-8" } });
+              if (!result.ok) throw new Error("phone update failed");
+            }
           }
         } catch (error) {
           phoneBtn.disabled = false;
-          phoneMsg.textContent = "送出沒有成功，請再試一次或使用下方 LINE 按鈕。";
+          phoneBtn.textContent = "請老師加我";
+          phoneMsg.textContent = verifyBookingReply
+            ? "還沒有送出成功，請再按一次，或點上方綠色鈕開啟 LINE。"
+            : "送出沒有成功，請再試一次或使用下方 LINE 按鈕。";
+          phoneMsg.style.color = "#b42318";
+          if (verifyBookingReply) clarityEvent("line_fallback_phone_failed");
           phoneMsg.style.display = "block";
           return;
         }
@@ -1096,7 +1113,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var DEFAULT_BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec";
   var trackPage = document.body.getAttribute("data-booking-track") === "true";
-  var paidBookingPage = /^(sat-yoga-799|yoga-group-799|yoga-1on1-680|ai-observe-399)$/.test(pageSlug);
+  var paidBookingPage = /^(sat-yoga-799|yoga-group-799|yoga-1on1-680|ai-observe-399|yoga-pack-1350)$/.test(pageSlug);
+  // 逐頁啟用：<body data-booking-verify="true"> 的頁面，留手機必須讀到後端 ok:true 才顯示成功與送 Lead
+  var verifyBookingReply = paidBookingPage && document.body.getAttribute("data-booking-verify") === "true";
   var bookingEndpoint = trackPage || document.querySelector('a.js-line[data-booking-track="true"]')
     ? (paidBookingPage
       ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT)
@@ -1108,6 +1127,33 @@ document.addEventListener("DOMContentLoaded", function () {
   var codesByOffer = new Map();
   var pendingBookingPayloads = new Map();
   var sentBookingCodes = new Set();
+  var bookingPayloadsByCode = new Map();
+  // text/plain 不觸發 CORS preflight；12 秒內沒讀到 JSON 的 ok:true 一律視為失敗
+  async function postBookingVerified(payload) {
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, 12000);
+    try {
+      var response = await fetch(bookingEndpoint, {
+        method: "POST",
+        body: payload,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("booking http " + response.status);
+      var reply = JSON.parse(await response.text());
+      if (!reply || reply.ok !== true) throw new Error("booking not accepted");
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+  // 後端以預約碼去重，重送同一筆不會多一列；先前用 beacon 送過也要再確認一次
+  async function sendBookingRecordVerified(code) {
+    var payload = bookingPayloadsByCode.get(code);
+    if (!payload) throw new Error("booking payload missing");
+    await postBookingVerified(payload);
+    sentBookingCodes.add(code);
+    pendingBookingPayloads.delete(code);
+  }
   function sendPendingBookingRecord(code, waitForNetwork) {
     if (!code || !bookingEndpoint || sentBookingCodes.has(code)) {
       return Promise.resolve(false);
@@ -1217,6 +1263,7 @@ document.addEventListener("DOMContentLoaded", function () {
         created_at: new Date().toISOString()
       });
       pendingBookingPayloads.set(code, payload);
+      bookingPayloadsByCode.set(code, payload);
       codesByOffer.set(key, code);
       bookingCode = code;
       clarityTag("booking_code", bookingCode);
