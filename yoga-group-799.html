@@ -791,10 +791,33 @@ html, body {
   .lp-topbar__cta { font-size: 12px; padding: 6px 11px; }
   .lp-btn-primary { white-space: normal; text-align: center; line-height: 1.35; }
 }
+
+/* ═══ 大字手機防破版（做法同 yoga-pack-1350）：只在 <wbr> 與標點後換行，不拆詞、不留孤字 ═══ */
+.lp-hero, .lp-sec, .lp-footer, .lp-dock { word-break: keep-all; overflow-wrap: break-word; }
+.nw { white-space: nowrap; }
+.lp799 p, .lp799 .lp-faq summary, .lp799 .lp-step__title, .lp799 .lp-step__tag, .lp799 .lp-pill, .lp799 .lp-offer-bar__items { text-wrap: pretty; }
+.lp799 h1, .lp799 h2, .lp799 .lp-sec__head p, .lp799 .post-faq-cta p, .lp799 .lp-video-card__cap, .lp799 .lp-footer p, .lp799 .lp-btn-primary, .lp799 .lp-dock__info strong, .lp799 .lp-dock__info span { text-wrap: balance; }
+.lp-brand__mark { line-height: 1; overflow: hidden; }
+.lp-faq summary { line-height: 1.5; }
+.lp-step__title { line-height: 1.45; }
+.lp-footer__meta a { white-space: normal; }
+.lp-micro-pill, .lp-topbar__cta, .lp-dock__btn { min-height: 44px; }
+.lp-btn-primary { min-height: 48px; }
+.lp-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(36, 19, 28, .16); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lp-play__btn { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(36, 19, 28, .82); border: 2px solid #f6d58b; color: #f6d58b; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.lp-play__go { margin-left: 3px; }
+.lp-play__again, .lp-play.is-ended .lp-play__go { display: none; }
+.lp-play.is-ended .lp-play__again { display: block; }
+.lp799 .share-toast { width: max-content; max-width: calc(100vw - 32px); }
+@media (max-width: 600px) {
+  .lp-btn-primary { white-space: normal; line-height: 1.35; }
+  .lp-dock__info strong, .lp-dock__info span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+}
 </style>
 </head>
 <body class="lp799"
       data-booking-track="true"
+      data-booking-verify="true"
       data-booking-endpoint="https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec"
       data-lead-once="true"
       data-cta-mode="service-first"
@@ -828,26 +851,26 @@ html, body {
     <div class="wrap">
       <div class="lp-hero__grid">
         <div>
-          <span class="lp-pill" id="lpHeroPill">高雄左營平日／週末小班・筋骨硬與零基礎友善</span>
-          <h1 id="lpHeroTitle">筋骨很硬、沒練過瑜珈？<br><em>平日／週末小班</em>帶妳慢慢鬆開</h1>
+          <span class="lp-pill" id="lpHeroPill">高雄左營<wbr>平日／<wbr>週末小班・<wbr>筋骨硬<wbr>與零基礎友善</span>
+          <h1 id="lpHeroTitle">筋骨很硬、<wbr>沒練過瑜珈？<br><em class='nw'>平日／週末小班</em><wbr>帶妳慢慢鬆開</h1>
 
           <div class="lp-hero-mobile-photo">
             <img src="assets/sat-yoga-hero.webp" alt="鑫彥瑜珈運動館高雄左營明亮木地板小班實景" width="960" height="541" fetchpriority="high">
-            <span>左營明亮小班實景・零基礎友善</span>
+            <span>左營明亮<wbr>小班實景・<wbr>零基礎友善</span>
           </div>
 
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
-              小班團課任選 2 堂體驗（不限週六）<br><b>平日白天</b>・<b>平日晚上</b>・<b>週六早上</b><br>新客另享專屬好禮資格（價值 NT$689）
+              小班團<wbr>課任選 2 堂<wbr>體驗（不限週六）<br><b>平日白天</b>・<b>平日晚上</b>・<b>週六早上</b><br>新客另<wbr>享專屬<wbr>好禮資格（價值 NT$689）
             </div>
             <div class="lp-offer-bar__price">
-              <small>限首次新客・禮遇數量有限</small>
+              <small>限首次新客・<wbr>禮遇數量有限</small>
               <strong>NT$799</strong>
             </div>
           </div>
 
           <div class="lp-micro-yes" aria-label="先選偏好的上課時段">
-            <div class="lp-micro-yes__label">先點選您比較方便的時段：</div>
+            <div class="lp-micro-yes__label">先點選<wbr>您比較<wbr>方便的時段：</div>
             <div class="lp-micro-yes__pills">
               <button type="button" class="lp-micro-pill" data-slot="平日白天" aria-pressed="true">平日白天</button>
               <button type="button" class="lp-micro-pill" data-slot="平日晚上" aria-pressed="false">平日晚上</button>
@@ -862,23 +885,23 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="group799_hero_direct"
              data-offer="group_2class_799"
-             data-offer-value="799">💬 免打字・先看這週還有哪些空檔 →</a>
-          <p class="lp-hero__meta">Google 4.9 星｜<span style="display:inline-block">不綁約、不強迫推銷</span>｜<span style="display:inline-block">高雄左營新庄仔路（近巨蛋站）</span></p>
-          <p class="lp-hero__alt">先上完這 2 堂再決定要不要繼續；專屬好禮取得方式於到店或預約時說明。</p>
-          <p class="lp-hero-quote"><strong>★★★★★ Google 4.9★（91 則好評）</strong> 零基礎友善・氣氛輕鬆無壓力</p>
+             data-offer-value="799"><span><span class="nw">💬 免打字・</span><wbr><span class="nw">先看這週還有哪些空檔 →</span></span></a>
+          <p class="lp-hero__meta">Google 4.9 星｜<span style="display:inline-block">不綁約、<wbr>不強迫推銷</span>｜<span style="display:inline-block">高雄左營<wbr>新庄仔路（近巨蛋站）</span></p>
+          <p class="lp-hero__alt">先上完<wbr>這 2 堂<wbr>再決定<wbr>要不要繼續；<wbr>專屬好<wbr>禮取得<wbr>方式於到<wbr>店或預約時說明。</p>
+          <p class="lp-hero-quote"><strong>★★★★★ Google 4.9★（91 則好評）</strong> 零基礎友善・<wbr>氣氛輕鬆無壓力</p>
         </div>
 
         <aside class="lp-visual-card" aria-label="鑫彥瑜珈左營小班實景與新客禮遇">
           <div class="lp-visual-card__head">
-            <span>高雄左營小班實景・零基礎友善</span>
-            <small>2 堂＋新客禮遇</small>
+            <span>高雄左營<wbr>小班實景・<wbr>零基礎友善</span>
+            <small>2 堂＋<wbr>新客禮遇</small>
           </div>
           <div class="lp-visual-card__imgwrap">
             <img src="assets/sat-yoga-hero.webp" alt="鑫彥瑜珈運動館高雄左營明亮木地板小班實景，學員輕鬆跟著老師做伸展練習" width="960" height="541" fetchpriority="high">
           </div>
           <div class="lp-perk-4grid">
             <div class="lp-perk-4item"><b>深度放鬆時段</b><br>呼吸與輔具伸展</div>
-            <div class="lp-perk-4item"><b>動態塑身時段</b><br>循序練習核心出力</div>
+            <div class="lp-perk-4item"><b>動態塑身時段</b><br>循序練習<wbr>核心出力</div>
             <div class="lp-perk-4item"><b>瑜珈伸展環</b></div>
             <div class="lp-perk-4item"><b>瑜珈褲</b></div>
           </div>
@@ -891,50 +914,53 @@ html, body {
   <section class="lp-sec lp-sec--tint">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>第一次上瑜珈，從哪裡開始？</h2>
-        <p>深度放鬆與動態塑身各有時段。老師會依妳當天的狀況調整動作幅度。</p>
+        <h2>第一次上瑜珈，<wbr>從哪裡開始？</h2>
+        <p>深度放鬆<wbr>與動態<wbr>塑身各有時段。<wbr>老師會<wbr>依妳當天的<wbr>狀況調整<wbr>動作幅度。</p>
       </div>
 
       <div class="lp-steps-wrap" data-qualified-price="true">
         <div class="lp-steps">
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">A・深度放鬆｜平日／週末皆有時段</span>
-              <span class="lp-step__title">從呼吸和伸展慢慢開始</span>
+              <span class="lp-step__tag">A・<wbr>深度放鬆｜<wbr>平日／<wbr>週末皆有時段</span>
+              <span class="lp-step__title">從呼吸<wbr>和伸展<wbr>慢慢開始</span>
             </summary>
-            <p>從坐著呼吸開始，用輔具托住身體，再慢慢伸展肩膀和背部。動到哪裡舒服，就先停在哪裡。</p>
+            <p>從坐著<wbr>呼吸開始，<wbr>用輔具<wbr>托住身體，<wbr>再慢慢<wbr>伸展肩膀<wbr>和背部。<wbr>動到哪裡舒服，<wbr>就先停在哪裡。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">B・動態塑身｜平日／週末皆有時段</span>
-              <span class="lp-step__title">跟著老師練核心出力</span>
+              <span class="lp-step__tag">B・<wbr>動態塑身｜<wbr>平日／<wbr>週末皆有時段</span>
+              <span class="lp-step__title">跟著老師<wbr>練核心出力</span>
             </summary>
-            <p>老師會走到妳旁邊看動作。還抓不到出力的感覺，可以先把動作做小一點。</p>
+            <p>老師會<wbr>走到妳<wbr>旁邊看動作。<wbr>還抓不到<wbr>出力的感覺，<wbr>可以先把動作<wbr>做小一點。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">新客專屬・另享價值 $689 雙重禮遇</span>
-              <span class="lp-step__title">瑜珈伸展環＋瑜珈褲（詳細方式到店說明）</span>
+              <span class="lp-step__tag">新客專屬・<wbr>另享價值 $689 雙重禮遇</span>
+              <span class="lp-step__title">瑜珈伸展環＋<wbr>瑜珈褲（詳細方式到<wbr>店說明）</span>
             </summary>
-            <p>首次到店的新客，另可享專屬雙重好禮資格（瑜珈伸展環＋瑜珈褲，數量有限，兌換／加購方式於預約或到店時為您說明）。</p>
+            <p>首次到<wbr>店的新客，<wbr>另可享<wbr>專屬雙重<wbr>好禮資格（瑜珈伸展環＋<wbr>瑜珈褲，<wbr>數量有限，<wbr>兌換／<wbr>加購方式<wbr>於預約<wbr>或到店時<wbr>為您說明）。</p>
           </details>
         </div>
 
         <div class="lp-video-card" aria-label="11 秒鑫彥瑜珈真實團體課實拍短片">
           <div class="lp-video-card__head">
-            <span>先花 11 秒看教室真實上課氣氛</span>
-            <small>90% 人點開都看完</small>
+            <span>先花 11 秒<wbr>看教室<wbr>真實上課氣氛</span>
+            <small>90% 人<wbr>點開都看完</small>
           </div>
           <div style="position:relative">
             <video id="lp799DemoVideo" width="960" height="540" controls playsinline webkit-playsinline preload="auto" poster="assets/reels/sat-group-demo-cover.webp" style="display:block;width:100%;height:auto;cursor:pointer;">
               <source src="assets/reels/sat-group-demo.mp4" type="video/mp4">
               <a href="assets/reels/sat-group-demo.mp4">開啟鑫彥瑜珈團課實拍短片</a>
             </video>
-            <button type="button" id="lp799PlayOverlay" aria-label="播放 11 秒團課實拍" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(36,19,28,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
-              <span id="lp799PlayOverlayLabel" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點播放・11 秒看教室實拍氣氛</span>
+            <button type="button" id="lp799PlayOverlay" class="lp-play" aria-label="播放 11 秒團課實拍">
+              <span class="lp-play__btn" aria-hidden="true">
+                <svg class="lp-play__go" viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg class="lp-play__again" viewBox="0 0 24 24" width="28" height="28"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>
+              </span>
             </button>
           </div>
-          <p class="lp-video-card__cap">可以先看看老師怎麼帶，學員怎麼跟著做。</p>
+          <p class="lp-video-card__cap">可以先看看<wbr>老師怎麼帶，<wbr>學員怎麼<wbr>跟著做。</p>
         </div>
       </div>
 
@@ -944,23 +970,23 @@ html, body {
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>阿美老師很專業，引導我們用對肌肉部位，氣氛很活潑輕鬆，像是參加瑜伽派對。第一次上壁繩瑜伽，就遇到這麼棒的老師，很開心，很感謝。</p>
+              <p>阿美老師<wbr>很專業，<wbr>引導我們<wbr>用對肌肉部位，<wbr>氣氛很<wbr>活潑輕鬆，<wbr>像是參加<wbr>瑜伽派對。<wbr>第一次上<wbr>壁繩瑜伽，<wbr>就遇到<wbr>這麼棒的老師，<wbr>很開心，<wbr>很感謝。</p>
             </div>
-            <cite>— 李曉玲 · Google 在地嚮導評論</cite>
+            <cite>— 李<wbr>曉玲 · Google <wbr>在地嚮導評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>之前的我雖然有在運動，但完全不懂得放鬆，決定來上了瑜珈之後，到現在 1 個月左右，身體放鬆很多，慢慢來才是最難的，我喜歡上這種感覺了，而且老師人好好，第一堂試上就喜歡她了（偷告白），哈哈</p>
+              <p>之前的<wbr>我雖然<wbr>有在運動，<wbr>但完全<wbr>不懂得放鬆，<wbr>決定來上了<wbr>瑜珈之後，<wbr>到現在 1 個月左右，<wbr>身體放鬆很多，<wbr>慢慢來<wbr>才是最難的，<wbr>我喜歡上<wbr>這種感覺了，<wbr>而且老師人好好，<wbr>第一堂<wbr>試上就喜歡<wbr>她了（偷告白），<wbr>哈哈</p>
             </div>
-            <cite>— 安布可 · Google 在地嚮導評論</cite>
+            <cite>— 安<wbr>布可 · Google <wbr>在地嚮導評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>練瑜珈這段時間，感覺筋變得比較柔軟，肌耐力也變得比較好。收費合理。</p>
+              <p>練瑜珈<wbr>這段時間，<wbr>感覺筋<wbr>變得比較柔軟，<wbr>肌耐力<wbr>也變得<wbr>比較好。<wbr>收費合理。</p>
             </div>
-            <cite>— 侯秀靜 · Google 評論</cite>
+            <cite>— 侯<wbr>秀靜 · Google 評論</cite>
           </blockquote>
         </div>
       </div>
@@ -971,27 +997,27 @@ html, body {
   <section class="lp-sec" id="booking">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>報名前常見問題</h2>
+        <h2>報名前<wbr>常見問題</h2>
       </div>
 
       <div class="lp-faq">
         <details open>
-          <summary>完全沒練過瑜珈、筋骨很硬跟得上嗎？</summary>
-          <p>第一次練也可以來。老師會看妳做起來的感覺，依需要縮小動作幅度或加上輔具。</p>
+          <summary><span>完全沒<wbr>練過瑜珈、<wbr>筋骨很<wbr>硬跟得上嗎？</span></summary>
+          <p>第一次<wbr>練也可以來。<wbr>老師會看妳<wbr>做起來的感覺，<wbr>依需要<wbr>縮小動作<wbr>幅度或加上輔具。</p>
         </details>
         <details>
-          <summary>平日跟週六都可以選嗎？$689 雙重好禮怎麼取得？</summary>
-          <p>平日白天、晚上與週六早上皆有小班課，加 LINE 幫您挑最順的 2 個時段。價值 NT$689 雙重好禮（瑜珈伸展環＋瑜珈褲）為新客額外專屬禮遇，實際取得方式與條件將於預約或到店時說明。</p>
+          <summary><span>平日跟<wbr>週六都可以選嗎？<wbr>$689 雙重<wbr>好禮怎麼取得？</span></summary>
+          <p>平日白天、<wbr>晚上與週六<wbr>早上皆有<wbr>小班課，<wbr>加 LINE 幫<wbr>您挑最<wbr>順的 2 個時段。<wbr>價值 NT$689 雙重<wbr>好禮（瑜珈伸展環＋<wbr>瑜珈褲）<wbr>為新客<wbr>額外專屬禮遇，<wbr>實際取得<wbr>方式與條件<wbr>將於預約<wbr>或到店時說明。</p>
         </details>
         <details>
-          <summary>可以先上兩堂，再決定要不要繼續嗎？</summary>
-          <p>可以。先上完這兩堂，覺得課程和時間適合，再決定要不要繼續。</p>
+          <summary><span>可以先上兩堂，<wbr>再決定<wbr>要不要<wbr>繼續嗎？</span></summary>
+          <p>可以。<wbr>先上完<wbr>這兩堂，<wbr>覺得課程<wbr>和時間適合，<wbr>再決定<wbr>要不要繼續。</p>
         </details>
       </div>
 
       <div class="post-faq-cta" id="grp799BookingBox">
-        <p class="post-faq-cta__title">平日或週六，哪個時段方便？</p>
-        <p class="post-faq-cta__sub">手機開 LINE 會帶入詢問文字。桌機開啟 LINE 頁面後，可貼上已複製的訊息。</p>
+        <p class="post-faq-cta__title">平日或週六，<wbr>哪個時段方便？</p>
+        <p class="post-faq-cta__sub">手機開 LINE 會<wbr>帶入詢問文字。<wbr>桌機開啟 LINE 頁面後，<wbr>可貼上<wbr>已複製的訊息。</p>
         <div class="post-faq-cta__actions">
           <a href="#"
              id="grp799PostFaqBtn"
@@ -1000,9 +1026,9 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="group799_post_faq_cta"
              data-offer="group_2class_799"
-             data-offer-value="799">💬 免打字・先看這週還有哪些空檔 →</a>
+             data-offer-value="799"><span><span class="nw">💬 免打字・</span><wbr><span class="nw">先看這週還有哪些空檔 →</span></span></a>
         </div>
-        <p class="post-faq-cta__alt">時間不確定也沒關係，加 LINE 告訴我們您方便的時段即可。</p>
+        <p class="post-faq-cta__alt">時間不<wbr>確定也沒關係，<wbr>加 LINE 告訴<wbr>我們您<wbr>方便的時段即可。</p>
       </div>
     </div>
   </section>
@@ -1013,10 +1039,10 @@ html, body {
     <div class="lp-footer__meta">
       <strong>鑫彥瑜珈運動館</strong>
       <a href="tel:+88675567387" style="color:#f6d58b;text-decoration:underline;">07-556-7387</a>
-      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市左營區新庄仔路 726 號 3 樓（另開地圖）</a>
+      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市<wbr>左營區<wbr>新庄仔路 726 號 3 樓（另開地圖）</a>
     </div>
-    <p style="color:#e5d5db;margin:2px 0 6px;">📍 近漢神巨蛋・捷運巨蛋站步行約 7 分鐘・周邊好停車</p>
-    <p>※ 本體驗課程為一般運動伸展與日常肌力練習，非醫療行為；若有急性疼痛、受傷或特殊健康狀況，請優先諮詢醫療專業人員並於課前告知老師。</p>
+    <p style="color:#e5d5db;margin:2px 0 6px;">📍 近<wbr>漢神巨蛋・<wbr>捷運巨蛋<wbr>站步行<wbr>約 7 分鐘・<wbr>周邊好停車</p>
+    <p>※ 本<wbr>體驗課程<wbr>為一般<wbr>運動伸展<wbr>與日常<wbr>肌力練習，<wbr>非醫療行為；<wbr>若有急性疼痛、<wbr>受傷或特殊<wbr>健康狀況，<wbr>請優先諮詢<wbr>醫療專業人員<wbr>並於課前<wbr>告知老師。</p>
   </div>
 </footer>
 
@@ -1024,8 +1050,8 @@ html, body {
 <div class="lp-dock is-hidden" id="lpDock" inert>
   <div class="lp-dock__inner">
     <div class="lp-dock__info">
-      <strong>任選 2 堂團課 NT$799</strong>
-      <span>新客另享專屬禮遇・數量有限</span>
+      <strong>任選 2 堂<wbr>團課 NT$799</strong>
+      <span>新客另<wbr>享專屬禮遇・<wbr>數量有限</span>
     </div>
     <a href="#"
        id="grp799DockBtn"
@@ -1038,7 +1064,7 @@ html, body {
   </div>
 </div>
 
-<script src="site.js?v=20261221-modal-clean"></script>
+<script src="site.js?v=20261227-pack1350-v2"></script>
 <script>
 /* 1. 動態讀取網址 utm_content，區分 FB 廣告素材來源（預設 #FB799-group）＋ 動態首屏換字 (DTR) */
 var lpRawUtm = (function () {
@@ -1056,13 +1082,13 @@ var lpSourceTag = lpRawUtm ? "#FBGRP-" + lpRawUtm : "#FB799-group";
   var key = lpRawUtm.toLowerCase();
   var variant = "default";
   if (/relax|neck|shoulder|stiff/.test(key)) {
-    titleEl.innerHTML = "肩頸卡住、筋骨很硬？<br><em>平日／週末小班</em>輔具帶妳慢慢鬆開";
+    titleEl.innerHTML = "肩頸卡住、<wbr>筋骨很硬？<br><em class='nw'>平日／週末小班</em><wbr>輔具帶妳<wbr>慢慢鬆開";
     variant = "relax";
   } else if (/core|sculpt|belly/.test(key)) {
-    titleEl.innerHTML = "想動起來卻怕跟不上？<br><em>平日／週末小班</em>精準喚醒核心";
+    titleEl.innerHTML = "想動起來<wbr>卻怕跟不上？<br><em class='nw'>平日／週末小班</em><wbr>精準喚醒核心";
     variant = "core";
   } else if (/prop|assist/.test(key)) {
-    titleEl.innerHTML = "怕身體折疊會受傷？<br><em>平日／週末小班</em>專業輔具撐住身體";
+    titleEl.innerHTML = "怕身體<wbr>折疊會受傷？<br><em class='nw'>平日／週末小班</em><wbr>專業輔具<wbr>撐住身體";
     variant = "prop";
   }
   try {
@@ -1112,10 +1138,12 @@ syncLinePrefill();
 (function trackDemoVideo() {
   var video = document.getElementById("lp799DemoVideo");
   var overlay = document.getElementById("lp799PlayOverlay");
-  var overlayLabel = document.getElementById("lp799PlayOverlayLabel");
   if (!video) return;
+  // 播放前只留圓形播放鍵；按下後才出現影片控制列，兩者不重疊
+  if (overlay) video.controls = false;
   function safePlay() {
     if (overlay) overlay.style.display = "none";
+    video.controls = true;
     var playPromise = video.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(function () {
@@ -1123,7 +1151,7 @@ syncLinePrefill();
         var mutedPromise = video.play();
         if (mutedPromise && typeof mutedPromise.catch === "function") {
           mutedPromise.catch(function () {
-            if (overlay) overlay.style.display = "flex";
+            if (overlay) { video.controls = false; overlay.style.display = "flex"; }
           });
         }
       });
@@ -1138,7 +1166,7 @@ syncLinePrefill();
       overlay.style.display = "none";
     });
     video.addEventListener("ended", function () {
-      if (overlayLabel) overlayLabel.textContent = "↻ 再看一次 11 秒真實上課畫面";
+      video.controls = false; overlay.classList.add("is-ended"); overlay.setAttribute("aria-label", "再看一次 11 秒團課實拍");
       overlay.style.display = "flex";
     });
   }

@@ -791,10 +791,33 @@ html, body {
   margin: 0 auto;
   cursor: pointer;
 }
+
+/* ═══ 大字手機防破版（做法同 yoga-pack-1350）：只在 <wbr> 與標點後換行，不拆詞、不留孤字 ═══ */
+.lp-hero, .lp-sec, .lp-footer, .lp-dock { word-break: keep-all; overflow-wrap: break-word; }
+.nw { white-space: nowrap; }
+.lp799 p, .lp799 .lp-faq summary, .lp799 .lp-step__title, .lp799 .lp-step__tag, .lp799 .lp-pill, .lp799 .lp-offer-bar__items { text-wrap: pretty; }
+.lp799 h1, .lp799 h2, .lp799 .lp-sec__head p, .lp799 .post-faq-cta p, .lp799 .lp-video-card__cap, .lp799 .lp-footer p, .lp799 .lp-btn-primary, .lp799 .lp-dock__info strong, .lp799 .lp-dock__info span { text-wrap: balance; }
+.lp-brand__mark { line-height: 1; overflow: hidden; }
+.lp-faq summary { line-height: 1.5; }
+.lp-step__title { line-height: 1.45; }
+.lp-footer__meta a { white-space: normal; }
+.lp-micro-pill, .lp-topbar__cta, .lp-dock__btn { min-height: 44px; }
+.lp-btn-primary { min-height: 48px; }
+.lp-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(36, 19, 28, .16); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lp-play__btn { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(36, 19, 28, .82); border: 2px solid #f6d58b; color: #f6d58b; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.lp-play__go { margin-left: 3px; }
+.lp-play__again, .lp-play.is-ended .lp-play__go { display: none; }
+.lp-play.is-ended .lp-play__again { display: block; }
+.lp799 .share-toast { width: max-content; max-width: calc(100vw - 32px); }
+@media (max-width: 600px) {
+  .lp-btn-primary { white-space: normal; line-height: 1.35; }
+  .lp-dock__info strong, .lp-dock__info span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+}
 </style>
 </head>
 <body class="lp799"
       data-booking-track="true"
+      data-booking-verify="true"
       data-booking-endpoint="https://script.google.com/macros/s/AKfycbwswPxK-Z_xRvxLjOy23XVRffV_uKsI5hTJaxoYmoXYisUNDiVrif2QqY-YPvHuc9bY/exec"
       data-lead-once="true"
       data-cta-mode="service-first"
@@ -826,29 +849,29 @@ html, body {
     <div class="wrap">
       <div class="lp-hero__grid">
         <div>
-          <span class="lp-pill" id="lpHeroPill">高雄左營 30 分鐘體驗・不用先會瑜珈</span>
-          <h1 id="lpHeroTitle">不只是拍兩張照就回家！<br>AI 觀察<em>＋ 10 分鐘現場微調</em></h1>
+          <span class="lp-pill" id="lpHeroPill">高雄左營 30 分鐘體驗・<wbr>不用先會瑜珈</span>
+          <h1 id="lpHeroTitle">不只是<wbr>拍兩張<wbr>照就回家！<br>AI 觀察<em>＋<wbr> 10 分鐘<wbr>現場微調</em></h1>
 
           <div class="lp-hero-mobile-photo">
             <img src="assets/assessment-side-sample.webp" alt="鑫彥瑜珈 AI 姿勢影像觀察實景" width="800" height="600" fetchpriority="high">
-            <span>AI 白話解讀＋10 分鐘單邊有感微調</span>
+            <span>AI 白話解讀＋<wbr>10 分鐘<wbr>單邊有感微調</span>
           </div>
 
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
-              30 分鐘 AI 姿勢觀察體驗<br><b>20 分 AI 白話解讀</b>・<b>10 分現場微調</b><br>加贈專屬 LINE 練習筆記卡（原價 NT$880）
+              30 分鐘 AI 姿勢<wbr>觀察體驗<br><b>20 分 AI 白話解讀</b>・<b>10 分<wbr>現場微調</b><br>加贈專屬 LINE 練習<wbr>筆記卡（原價 NT$880）
             </div>
             <div class="lp-offer-bar__price">
-              <small>限首次新客・報課可折抵</small>
+              <small>限首次新客・<wbr>報課可折抵</small>
               <strong>NT$399</strong>
             </div>
           </div>
 
           <div class="lp-micro-yes" aria-label="先點選最想觀察的重點">
-            <div class="lp-micro-yes__label">先點選您最想了解的方向：</div>
+            <div class="lp-micro-yes__label">先點選<wbr>您最想了解的方向：</div>
             <div class="lp-micro-yes__pills">
-              <button type="button" class="lp-micro-pill" data-slot="頭前傾、肩頸僵硬" aria-pressed="true">頭前傾、肩頸硬</button>
-              <button type="button" class="lp-micro-pill" data-slot="高低肩或站姿歪斜" aria-pressed="false">高低肩、站姿歪</button>
+              <button type="button" class="lp-micro-pill" data-slot="頭前傾、肩頸僵硬" aria-pressed="true">頭前傾、<wbr>肩頸硬</button>
+              <button type="button" class="lp-micro-pill" data-slot="高低肩或站姿歪斜" aria-pressed="false">高低肩、<wbr>站姿歪</button>
               <button type="button" class="lp-micro-pill" data-slot="想先看體態再決定上課" aria-pressed="false">想先看再選課</button>
             </div>
           </div>
@@ -860,24 +883,24 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="ai399_hero_direct"
              data-offer="ai_observe_399"
-             data-offer-value="399">💬 免打字・先看本週 $399 預約時段 →</a>
-          <p class="lp-hero__meta">Google 4.9 星｜<span style="display:inline-block">不綁約、不強迫推銷</span>｜<span style="display:inline-block">高雄左營新庄仔路（近巨蛋站）</span></p>
-          <p class="lp-hero__alt">3 日內轉報 3+1 堂體驗折 $200，直報正式課 NT$399 全額折抵。</p>
+             data-offer-value="399"><span><span class="nw">💬 免打字・</span><wbr><span class="nw">先看本週 $399 預約時段 →</span></span></a>
+          <p class="lp-hero__meta">Google 4.9 星｜<span style="display:inline-block">不綁約、<wbr>不強迫推銷</span>｜<span style="display:inline-block">高雄左營<wbr>新庄仔路（近巨蛋站）</span></p>
+          <p class="lp-hero__alt">3 日<wbr>內轉報 3+1 堂<wbr>體驗折 $200，<wbr>直報正式<wbr>課 NT$399 全額折抵。</p>
         </div>
 
         <aside class="lp-visual-card" aria-label="鑫彥瑜珈 AI 姿勢觀察實景與交付內容">
           <div class="lp-visual-card__head">
-            <span>高雄左營現場拍攝・白話好懂</span>
-            <small>30 分鐘＋筆記卡</small>
+            <span>高雄左營<wbr>現場拍攝・<wbr>白話好懂</span>
+            <small>30 分鐘＋<wbr>筆記卡</small>
           </div>
           <div class="lp-visual-card__imgwrap">
             <img src="assets/assessment-side-sample.webp" alt="鑫彥瑜珈 AI 側面自然站姿觀察畫面" width="800" height="600" fetchpriority="high">
           </div>
           <div class="lp-perk-4grid">
-            <div class="lp-perk-4item"><b>20 分 AI 解讀</b><br>看清肩線與骨盆</div>
-            <div class="lp-perk-4item"><b>10 分現場微調</b><br>當場感受鬆開差</div>
+            <div class="lp-perk-4item"><b>20 分 AI 解讀</b><br>看清肩線與骨盆</div>
+            <div class="lp-perk-4item"><b>10 分<wbr>現場微調</b><br>當場感受鬆開差</div>
             <div class="lp-perk-4item"><b>專屬練習筆記卡</b></div>
-            <div class="lp-perk-4item"><b>3 日內報課折抵</b></div>
+            <div class="lp-perk-4item"><b>3 日內<wbr>報課折抵</b></div>
           </div>
         </aside>
       </div>
@@ -887,51 +910,54 @@ html, body {
   <section class="lp-sec lp-sec--tint">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>30 分鐘一次拿到什麼？</h2>
-        <p>不只給妳一張問題清單，老師當場帶妳鬆開最卡的一側，再把筆記卡傳給妳。</p>
+        <h2>30 分鐘<wbr>一次拿到什麼？</h2>
+        <p>不只給妳<wbr>一張問題清單，<wbr>老師當場<wbr>帶妳鬆開<wbr>最卡的一側，<wbr>再把筆記卡<wbr>傳給妳。</p>
       </div>
 
       <div class="lp-steps-wrap" data-qualified-price="true">
         <div class="lp-steps">
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">前 20 分鐘｜AI 拍攝與白話解讀</span>
-              <span class="lp-step__title">親眼看見左右失衡與代償點</span>
+              <span class="lp-step__tag">前 20 分鐘｜<wbr>AI 拍攝<wbr>與白話解讀</span>
+              <span class="lp-step__title">親眼看見<wbr>左右失<wbr>衡與代償點</span>
             </summary>
-            <p>穿平常合身衣服站好拍攝，老師在平板上用白話指出肩線與骨盆的日常出力習慣。</p>
+            <p>穿平常<wbr>合身衣服<wbr>站好拍攝，<wbr>老師在平板上<wbr>用白話<wbr>指出肩線<wbr>與骨盆的<wbr>日常出力習慣。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">後 10 分鐘｜現場單邊動覺微調</span>
-              <span class="lp-step__title">當場感受左右肩膀變輕的差別</span>
+              <span class="lp-step__tag">後 10 分鐘｜<wbr>現場單邊<wbr>動覺微調</span>
+              <span class="lp-step__title">當場感受<wbr>左右肩膀<wbr>變輕的差別</span>
             </summary>
-            <p>針對今天最緊的 1 個部位做溫和單邊微調，站起來對比體感，再補平另一側回家。</p>
+            <p>針對今天<wbr>最緊的 1 個<wbr>部位做<wbr>溫和單邊微調，<wbr>站起來<wbr>對比體感，<wbr>再補平<wbr>另一側回家。</p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">課後交付｜LINE 筆記卡與折抵禮遇</span>
-              <span class="lp-step__title">沒報課也能帶走專屬居家作業</span>
+              <span class="lp-step__tag">課後交付｜<wbr>LINE 筆記卡<wbr>與折抵禮遇</span>
+              <span class="lp-step__title">沒報課<wbr>也能帶走<wbr>專屬居家作業</span>
             </summary>
-            <p>24 小時內傳專屬筆記卡。3 日內轉報 3+1 堂折 $200，報正式課全額折 $399。</p>
+            <p>24 小時<wbr>內傳專屬<wbr>筆記卡。<wbr>3 日<wbr>內轉報 3+1 堂<wbr>折 $200，<wbr>報正式<wbr>課全額<wbr>折 $399。</p>
             <img src="assets/ai-399-note-card-sample.webp" alt="鑫彥瑜珈課後專屬 LINE 個人姿勢觀察與練習筆記卡範例" loading="lazy" width="540" height="960" style="display:block;width:100%;max-width:230px;height:auto;margin:10px auto 2px;border-radius:12px;border:1px solid rgba(224,178,75,.55);box-shadow:0 8px 20px rgba(0,0,0,.18);">
           </details>
         </div>
 
         <div class="lp-video-card lp-video-card--portrait" aria-label="11 秒鑫彥瑜珈 AI 姿勢觀察實拍短片">
           <div class="lp-video-card__head">
-            <span>先看 11 秒 AI 觀察實拍</span>
-            <small>升級版再加 10 分微調</small>
+            <span>先看 11 秒 AI 觀察實拍</span>
+            <small>升級版<wbr>再加 10 分微調</small>
           </div>
           <div class="lp-video-stage">
             <video id="lp399DemoVideo" width="720" height="1280" controls playsinline webkit-playsinline preload="metadata" poster="assets/ai-399-video-poster.webp">
               <source src="assets/reels/assessment-demo.mp4" type="video/mp4">
               <a href="assets/reels/assessment-demo.mp4">開啟鑫彥瑜珈 AI 姿勢觀察實拍短片</a>
             </video>
-            <button type="button" id="lp399PlayOverlay" aria-label="播放 11 秒 AI 觀察實拍" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(36,19,28,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;">
-              <span id="lp399PlayOverlayLabel" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(36,19,28,.88);border:1px solid rgba(224,178,75,.75);color:#f6d58b;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);">▶ 點看 11 秒現場觀察實拍</span>
+            <button type="button" id="lp399PlayOverlay" class="lp-play" aria-label="播放 11 秒 AI 觀察實拍">
+              <span class="lp-play__btn" aria-hidden="true">
+                <svg class="lp-play__go" viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg class="lp-play__again" viewBox="0 0 24 24" width="28" height="28"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>
+              </span>
             </button>
           </div>
-          <p class="lp-video-card__cap">看看現場怎麼拍、老師怎麼陪妳看懂。</p>
+          <p class="lp-video-card__cap">看看現場<wbr>怎麼拍、<wbr>老師怎麼<wbr>陪妳看懂。</p>
         </div>
       </div>
 
@@ -941,23 +967,23 @@ html, body {
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>阿美老師很專業，引導我們用對肌肉部位，氣氛很活潑輕鬆，像是參加瑜伽派對。第一次上壁繩瑜伽，就遇到這麼棒的老師，很開心，很感謝。</p>
+              <p>阿美老師<wbr>很專業，<wbr>引導我們<wbr>用對肌肉部位，<wbr>氣氛很<wbr>活潑輕鬆，<wbr>像是參加<wbr>瑜伽派對。<wbr>第一次上<wbr>壁繩瑜伽，<wbr>就遇到<wbr>這麼棒的老師，<wbr>很開心，<wbr>很感謝。</p>
             </div>
-            <cite>— 李曉玲 · Google 在地嚮導評論</cite>
+            <cite>— 李<wbr>曉玲 · Google <wbr>在地嚮導評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>之前的我雖然有在運動，但完全不懂得放鬆，決定來上了瑜珈之後，到現在 1 個月左右，身體放鬆很多，慢慢來才是最難的，我喜歡上這種感覺了，而且老師人好好，第一堂試上就喜歡她了（偷告白），哈哈</p>
+              <p>之前的<wbr>我雖然<wbr>有在運動，<wbr>但完全<wbr>不懂得放鬆，<wbr>決定來上了<wbr>瑜珈之後，<wbr>到現在 1 個月左右，<wbr>身體放鬆很多，<wbr>慢慢來<wbr>才是最難的，<wbr>我喜歡上<wbr>這種感覺了，<wbr>而且老師人好好，<wbr>第一堂<wbr>試上就喜歡<wbr>她了（偷告白），<wbr>哈哈</p>
             </div>
-            <cite>— 安布可 · Google 在地嚮導評論</cite>
+            <cite>— 安<wbr>布可 · Google <wbr>在地嚮導評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p>練瑜珈這段時間，感覺筋變得比較柔軟，肌耐力也變得比較好。收費合理。</p>
+              <p>練瑜珈<wbr>這段時間，<wbr>感覺筋<wbr>變得比較柔軟，<wbr>肌耐力<wbr>也變得<wbr>比較好。<wbr>收費合理。</p>
             </div>
-            <cite>— 侯秀靜 · Google 評論</cite>
+            <cite>— 侯<wbr>秀靜 · Google 評論</cite>
           </blockquote>
         </div>
       </div>
@@ -967,27 +993,27 @@ html, body {
   <section class="lp-sec" id="booking">
     <div class="wrap">
       <div class="lp-sec__head">
-        <h2>預約前常見問題</h2>
+        <h2>預約前<wbr>常見問題</h2>
       </div>
 
       <div class="lp-faq">
         <details open>
-          <summary>沒練過瑜珈、沒穿運動服也可以來嗎？</summary>
-          <p>可以。穿合身好活動的日常衣褲即可，10 分鐘現場微調非常溫和不會大汗淋漓。</p>
+          <summary><span>沒練過瑜珈、<wbr>沒穿運動<wbr>服也可以來嗎？</span></summary>
+          <p>可以。<wbr>穿合身<wbr>好活動的<wbr>日常衣褲即可，<wbr>10 分鐘<wbr>現場微調<wbr>非常溫和不會<wbr>大汗淋漓。</p>
         </details>
         <details>
-          <summary>NT$399 體驗完可以折抵後續課程嗎？</summary>
-          <p>可以。3 日內轉報 3+1 堂團課體驗（$1,350）現折 NT$200；直報正式課全額折抵 NT$399。</p>
+          <summary><span>NT$399 體驗完<wbr>可以折抵後續<wbr>課程嗎？</span></summary>
+          <p>可以。<wbr>3 日<wbr>內轉報 3+1 堂<wbr>團課體驗（$1,350）<wbr>現折 NT$200；<wbr>直報正式<wbr>課全額<wbr>折抵 NT$399。</p>
         </details>
         <details>
-          <summary>體驗完不報課，會被強迫推銷嗎？</summary>
-          <p>不會。一樣會把專屬 LINE 練習筆記卡傳給妳，回家慢慢想再決定就好。</p>
+          <summary><span>體驗完<wbr>不報課，<wbr>會被強迫<wbr>推銷嗎？</span></summary>
+          <p>不會。<wbr>一樣會<wbr>把專屬 LINE 練習<wbr>筆記卡<wbr>傳給妳，<wbr>回家慢慢<wbr>想再決定就好。</p>
         </details>
       </div>
 
       <div class="post-faq-cta" id="lp399BookingBox">
-        <p class="post-faq-cta__title">這週哪個時段方便來做 30 分鐘觀察？</p>
-        <p class="post-faq-cta__sub">手機開 LINE 會帶入詢問文字。桌機開啟 LINE 頁面後，可貼上已複製的訊息。</p>
+        <p class="post-faq-cta__title">這週哪個時段<wbr>方便來<wbr>做 30 分鐘觀察？</p>
+        <p class="post-faq-cta__sub">手機開 LINE 會<wbr>帶入詢問文字。<wbr>桌機開啟 LINE 頁面後，<wbr>可貼上<wbr>已複製的訊息。</p>
         <div class="post-faq-cta__actions">
           <a href="#"
              id="lp399PostFaqBtn"
@@ -996,9 +1022,9 @@ html, body {
              data-line-purpose="reservation"
              data-cta-location="ai399_post_faq_cta"
              data-offer="ai_observe_399"
-             data-offer-value="399">💬 免打字・先看本週 $399 預約時段 →</a>
+             data-offer-value="399"><span><span class="nw">💬 免打字・</span><wbr><span class="nw">先看本週 $399 預約時段 →</span></span></a>
         </div>
-        <p class="post-faq-cta__alt">原價 NT$880，首次禮遇 NT$399｜含 10 分鐘微調＋專屬筆記卡</p>
+        <p class="post-faq-cta__alt">原價 NT$880，<wbr>首次禮遇 NT$399｜<wbr>含 10 分鐘微調＋<wbr>專屬筆記卡</p>
       </div>
     </div>
   </section>
@@ -1009,18 +1035,18 @@ html, body {
     <div class="lp-footer__meta">
       <strong>鑫彥瑜珈運動館</strong>
       <a href="tel:+88675567387" style="color:#f6d58b;text-decoration:underline;">07-556-7387</a>
-      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市左營區新庄仔路 726 號 3 樓（另開地圖）</a>
+      <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;">高雄市<wbr>左營區<wbr>新庄仔路 726 號 3 樓（另開地圖）</a>
     </div>
-    <p style="color:#e5d5db;margin:2px 0 6px;">📍 近漢神巨蛋・捷運巨蛋站步行約 7 分鐘・周邊好停車</p>
-    <p>※ 本體驗服務為日常姿勢影像觀察與一般運動伸展微調，非醫療行為；若有急性不適、受傷或特殊健康狀況，請優先諮詢醫療專業人員並於課前告知老師。</p>
+    <p style="color:#e5d5db;margin:2px 0 6px;">📍 近<wbr>漢神巨蛋・<wbr>捷運巨蛋<wbr>站步行<wbr>約 7 分鐘・<wbr>周邊好停車</p>
+    <p>※ 本<wbr>體驗服務<wbr>為日常<wbr>姿勢影像<wbr>觀察與一般<wbr>運動伸展微調，<wbr>非醫療行為；<wbr>若有急性不適、<wbr>受傷或特殊<wbr>健康狀況，<wbr>請優先諮詢<wbr>醫療專業人員<wbr>並於課前<wbr>告知老師。</p>
   </div>
 </footer>
 
 <div class="lp-dock is-hidden" id="lpDock" inert>
   <div class="lp-dock__inner">
     <div class="lp-dock__info">
-      <strong>AI 姿勢觀察 × 10 分微調 NT$399</strong>
-      <span>原價 $880・贈專屬筆記卡・不推銷</span>
+      <strong>AI 姿勢<wbr>觀察 × 10 分<wbr>微調 NT$399</strong>
+      <span>原價 $880・<wbr>贈專屬<wbr>筆記卡・<wbr>不推銷</span>
     </div>
     <a href="#"
        id="lp399DockBtn"
@@ -1033,7 +1059,7 @@ html, body {
   </div>
 </div>
 
-<script src="site.js?v=20261218-v2-capi"></script>
+<script src="site.js?v=20261227-pack1350-v2"></script>
 <script>
 var lpRawUtm = (function () {
   try {
@@ -1048,13 +1074,13 @@ var lpSourceTag = lpRawUtm ? "#FB399-" + lpRawUtm : "#FB399-ai";
   var key = lpRawUtm.toLowerCase();
   var variant = "default";
   if (/posture|slant|uneven|pelvis/.test(key)) {
-    titleEl.innerHTML = "以為站很直，其實都在代償？<br>AI 觀察<em>＋ 10 分鐘現場微調</em>";
+    titleEl.innerHTML = "以為站很直，<wbr>其實都在代償？<br>AI 觀察<em>＋<wbr> 10 分鐘<wbr>現場微調</em>";
     variant = "posture";
   } else if (/neck|shoulder|sleep|stiff/.test(key)) {
-    titleEl.innerHTML = "肩頸硬到睡不好？先看清習慣<br>AI 解讀<em>＋ 10 分鐘單邊鬆開</em>";
+    titleEl.innerHTML = "肩頸硬到<wbr>睡不好？<wbr>先看清習慣<br>AI 解讀<em>＋<wbr> 10 分鐘<wbr>單邊鬆開</em>";
     variant = "neck";
   } else if (/first|try|beginner/.test(key)) {
-    titleEl.innerHTML = "想上課不知道從哪裡開始？<br>30 分鐘<em>AI 觀察＋專屬筆記</em>";
+    titleEl.innerHTML = "想上課<wbr>不知道<wbr>從哪裡開始？<br>30 分鐘<em>AI 觀察＋<wbr>專屬筆記</em>";
     variant = "first";
   }
   try { if (window.clarity) window.clarity("set", "dtr_variant", variant); } catch (e) {}
@@ -1090,23 +1116,25 @@ syncLinePrefill();
 (function trackDemoVideo() {
   var video = document.getElementById("lp399DemoVideo");
   var overlay = document.getElementById("lp399PlayOverlay");
-  var overlayLabel = document.getElementById("lp399PlayOverlayLabel");
   if (!video) return;
+  // 播放前只留圓形播放鍵；按下後才出現影片控制列，兩者不重疊
+  if (overlay) video.controls = false;
   function safePlay() {
     if (overlay) overlay.style.display = "none";
+    video.controls = true;
     var playPromise = video.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(function () {
         video.muted = true;
         var mp = video.play();
-        if (mp && typeof mp.catch === "function") mp.catch(function () { if (overlay) overlay.style.display = "flex"; });
+        if (mp && typeof mp.catch === "function") mp.catch(function () { if (overlay) { video.controls = false; overlay.style.display = "flex"; } });
       });
     }
   }
   if (overlay) {
     overlay.addEventListener("click", function () { if (video.ended) video.currentTime = 0; safePlay(); });
     video.addEventListener("play", function () { overlay.style.display = "none"; });
-    video.addEventListener("ended", function () { if (overlayLabel) overlayLabel.textContent = "↻ 再看一次 11 秒觀察實拍"; overlay.style.display = "flex"; });
+    video.addEventListener("ended", function () { video.controls = false; overlay.classList.add("is-ended"); overlay.setAttribute("aria-label", "再看一次 11 秒 AI 觀察實拍"); overlay.style.display = "flex"; });
   }
   video.addEventListener("click", function () { if (video.paused) safePlay(); });
   var started = false, completed = false;
