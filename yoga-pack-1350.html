@@ -831,6 +831,27 @@ html, body {
 .lp-play__go { margin-left: 3px; }
 .lp-play__again, .lp-play.is-ended .lp-play__go { display: none; }
 .lp-play.is-ended .lp-play__again { display: block; }
+.lp-ai-hi { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 8px; border-radius: 14px; border: 1.5px solid #e5b853; background: linear-gradient(120deg, rgba(229, 184, 83, .30), rgba(229, 184, 83, .10)); }
+.lp-ai-hi__pic { position: relative; flex: 0 0 auto; width: 104px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: none; cursor: zoom-in; font: inherit; }
+.lp-ai-hi__pic img { display: block; width: 104px; height: 126px; object-fit: cover; object-position: center top; }
+.lp-ai-hi__pic span { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 0; font-size: 11px; line-height: 1.4; font-weight: 700; text-align: center; color: #fff; background: rgba(28, 16, 22, .78); }
+.lp-ai-hi > div { flex: 1 1 7.6em; min-width: 0; font-size: 17px; }
+.lp-offer-bar .lp-ai-hi + .lp-offer-bar__price { text-align: left; }
+.lp-offer-bar .lp-was { white-space: normal; }
+.lp-ai-hi small { display: block; font-size: 12.5px; line-height: 1.4; font-weight: 800; color: #f6d58b; }
+.lp-ai-hi strong { display: block; margin: 2px 0 4px; font-size: 17px; line-height: 1.32; font-weight: 900; color: #fff; }
+.lp-ai-hi p { margin: 0; font-size: 13px; line-height: 1.5; color: #f5e9ec; }
+.lp-ai-hi p b { color: #f6d58b; }
+@media (max-width: 600px) {
+  .lp-hero .lp-hero-mobile-photo img { height: 112px; }
+  .lp-hero .lp-offer-bar { padding: 10px 14px; gap: 9px; margin-bottom: 12px; }
+}
+.lp-ai-fig { display: block; width: 100%; max-width: 250px; margin: 12px auto 4px; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
+.lp-ai-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(224, 178, 75, .55); }
+.lp-ai-fig span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; text-align: center; color: #6f5230; }
+[data-theme="dark"] .lp-ai-fig span { color: #dfd0d5; }
+.lp-ai-zoom { position: fixed; inset: 0; z-index: 99998; width: 100%; padding: 16px; border: 0; background: rgba(18, 16, 14, .86); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+.lp-ai-zoom img { max-width: 92vw; max-height: 88vh; width: auto; height: auto; border-radius: 12px; }
 /* 複製提示：加寬成一到兩行，不再擠成一坨 */
 .lp1350 .share-toast { width: max-content; max-width: calc(100vw - 32px); }
 @media (max-width: 860px) { .lp-desk { display: none; } }
@@ -890,9 +911,18 @@ html, body {
             <div class="lp-offer-bar__items">
               <span class="lp-line">小班團課<b>買 3 堂送 1 堂</b></span>
               <span class="lp-line"><b>平日白天・晚上・週六早上</b></span>
-              <span class="lp-line">4 堂在 <b>3 週內</b>用完</span>
-              <span class="lp-line lp-line--note">3 週從第一次上課當天開始算</span>
-              <span class="lp-line"><span class="nw">第 1 堂和第 4 堂，</span><span class="nw">各拍一次 <b>AI 姿勢觀察</b></span></span>
+              <span class="lp-line"><span class="nw">4 堂在 <b>3 週內</b>用完</span><span class="nw lp-line--note">（從第一次上課算）</span></span>
+            </div>
+            <div class="lp-ai-hi">
+              <button type="button" class="lp-ai-hi__pic" data-ai-zoom="true" data-full="assets/ai-group-posture-demo.webp" aria-label="放大看 AI 姿勢觀察示意圖">
+                <img src="assets/ai-group-posture-thumb.webp" alt="AI 姿勢觀察示意圖，側面站姿的骨頭透視，紅線和綠色參考線有偏差" width="330" height="469">
+                <span>示意圖・點開</span>
+              </button>
+              <div>
+                <small><span class="nw">AI 姿勢觀察・</span><span class="nw">不另外收費</span></small>
+                <strong><span class="nw">先看懂</span><span class="nw">自己的身體，</span><br><span class="nw">再開始運動</span></strong>
+                <p><span class="nw"><b>第 1 堂</b>拍，</span><span class="nw">附 LINE 筆記卡</span><br><span class="nw"><b>第 4 堂</b>再拍，</span><span class="nw">前後一起看</span></p>
+              </div>
             </div>
             <div class="lp-offer-bar__price">
               <small>第一次來的朋友・共 4 堂</small>
@@ -935,7 +965,7 @@ html, body {
           <div class="lp-perk-4grid">
             <div class="lp-perk-4item"><b>共 4 堂小班課</b><br>買 3 堂送 1 堂</div>
             <div class="lp-perk-4item"><b>平日與週六</b><br>白天、晚上都有課</div>
-            <div class="lp-perk-4item"><b>AI 姿勢觀察</b><br>第 1、4 堂各拍一次</div>
+            <div class="lp-perk-4item"><b>AI 姿勢觀察</b><br>先看懂身體，再開始練</div>
             <div class="lp-perk-4item"><b>第一次也可以</b><br>動作可以做小一點</div>
           </div>
         </aside>
@@ -958,7 +988,11 @@ html, body {
               <span class="lp-step__tag">第 1 堂</span>
               <span class="lp-step__title">先認識妳，再開始練</span>
             </summary>
-            <p><span class="nw">請提早 15 分鐘到。</span><span class="nw">老師先聽妳說說狀況，</span><span class="nw">再拍一張 AI 姿勢觀察，</span><span class="nw">看看妳平常</span><span class="nw">習慣怎麼站。</span><span class="nw">上課做起來太吃力，</span><span class="nw">就把動作做小一點。</span></p>
+            <p><span class="nw">請提早 15 分鐘到。</span><span class="nw">老師先聽妳說說狀況，</span><span class="nw">再拍一張 AI 姿勢觀察，</span><span class="nw">看看妳平常</span><span class="nw">習慣怎麼站。</span><span class="nw">觀察重點會做成筆記卡，</span><span class="nw">用 LINE 傳給妳。</span><span class="nw">上課做起來太吃力，</span><span class="nw">就把動作做小一點。</span></p>
+            <button type="button" class="lp-ai-fig" data-ai-zoom="true" aria-label="放大看 LINE 筆記卡範例">
+              <img src="assets/ai-group-note-card-sample.webp" alt="AI 姿勢觀察 LINE 筆記卡範例，有側面站姿照片、觀察重點和兩個居家練習" loading="lazy" width="810" height="1440">
+              <span>第 1 堂筆記卡範例・點圖放大</span>
+            </button>
           </details>
           <details class="lp-step" open>
             <summary>
@@ -1055,6 +1089,10 @@ html, body {
         <details open>
           <summary><span><span class="nw">沒練過、筋骨硬，</span><span class="nw">跟得上嗎？</span></span></summary>
           <p><span class="nw">第一次練也可以來。</span><span class="nw">老師會看妳做起來的感覺，</span><span class="nw">依需要縮小動作幅度，</span><span class="nw">或加上輔具。</span></p>
+        </details>
+        <details>
+          <summary><span><span class="nw">AI 姿勢觀察</span><span class="nw">要另外付錢嗎？</span></span></summary>
+          <p><span class="nw">不用，課程已包含。</span><span class="nw">平常單獨預約是</span><span class="nw">30 分鐘完整版，</span><span class="nw">首次 399 元，</span><span class="nw">含 10 分鐘微調。</span><span class="nw">這 4 堂課包含的是</span><span class="nw">課前簡單版，</span><span class="nw">第 1 堂和第 4 堂</span><span class="nw">各拍一次，</span><span class="nw">老師陪妳看，</span><span class="nw">第 1 堂附 LINE 筆記卡。</span></p>
         </details>
         <details>
           <summary><span><span class="nw">可以選不同時段嗎？</span><span class="nw">多久用完？</span></span></summary>
@@ -1251,6 +1289,28 @@ syncLinePrefill();
         });
       }
     } catch (e) {}
+  });
+})();
+
+/* AI 示意圖點擊放大；點一下或按 Esc 關閉 */
+(function zoomAiFigure() {
+  document.querySelectorAll('[data-ai-zoom="true"]').forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var src = btn.querySelector("img");
+    var layer = document.createElement("button");
+    layer.type = "button";
+    layer.className = "lp-ai-zoom";
+    layer.setAttribute("aria-label", "關閉放大圖");
+    var big = document.createElement("img");
+    big.src = btn.dataset.full || src.currentSrc || src.src;
+    big.alt = src.alt;
+    layer.appendChild(big);
+    function close() { layer.remove(); btn.focus(); }
+    layer.addEventListener("click", close);
+    layer.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.body.appendChild(layer);
+    layer.focus();
+  });
   });
 })();
 
