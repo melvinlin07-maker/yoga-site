@@ -71,6 +71,14 @@ function gtag() { window.dataLayer.push(arguments); }
 })();
 
 
+// 防孤字：把一句話切成不可拆的詞組，字體放大時只在詞組之間換行（文字內容不變）
+function noBreakPhrases(text) {
+  // 外層再包一個 span：父層若是 flex，詞組才不會被當成多個欄位排成一列
+  return "<span>" + text.split("|").map(function (part) {
+    return '<span style="white-space:nowrap">' + part + "</span>";
+  }).join("") + "</span>";
+}
+
 // Web Share API + 剪貼簿 fallback & Toast 提示
 function showToast(message, duration) {
   duration = duration || 2600;
@@ -881,14 +889,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var title = document.createElement("h3");
     title.id = "lineFallbackTitle";
-    title.textContent = isInApp ? "最後一步，點綠色鈕直接開啟 LINE" : "沒有自動跳轉到 LINE 嗎？";
+    title.innerHTML = noBreakPhrases(isInApp ? "最後一步，|點綠色鈕直接開啟 LINE" : "沒有自動跳轉|到 LINE 嗎？");
     title.style.cssText = "margin:0 28px 8px 0;font-size:18px;font-weight:700;color:#183a2c;";
 
     var desc = document.createElement("p");
-    desc.textContent = isInApp
+    desc.innerHTML = isInApp
       ? (bookingEndpoint && bookingCode
-        ? "FB / IG 會暫時擋住自動跳轉。直接點綠色鈕開 LINE，或留手機由老師加您最快："
-        : "FB / IG 會暫時擋住自動跳轉，請直接點下方綠色鈕開啟 LINE。")
+        ? noBreakPhrases("FB / IG 會暫時擋住自動跳轉。|直接點綠色鈕開 LINE，|或留手機由老師加您最快：")
+        : noBreakPhrases("FB / IG 會暫時擋住自動跳轉，|請直接點下方綠色鈕|開啟 LINE。"))
       : "如果 LINE 沒有自動開啟，您可以直接複製下方 ID 加入好友，或再試一次：";
     desc.style.cssText = "margin:0 0 12px;font-size:14px;color:#4a524d;";
 
@@ -932,21 +940,21 @@ document.addEventListener("DOMContentLoaded", function () {
       var phoneBox = document.createElement("div");
       phoneBox.style.cssText = "background:#f0f7f3;border:1px solid #b9d7c5;border-radius:10px;padding:12px;margin-bottom:10px;";
       var phoneTitle = document.createElement("div");
-      phoneTitle.textContent = "不想切換畫面？留手機由老師加您 LINE：";
+      phoneTitle.innerHTML = noBreakPhrases("不想切換畫面？|留手機由老師加您 LINE：");
       phoneTitle.style.cssText = "font-size:13px;font-weight:700;color:#183a2c;margin-bottom:8px;";
       var phoneRow = document.createElement("div");
-      phoneRow.style.cssText = "display:flex;gap:8px;";
+      phoneRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
       var phoneInput = document.createElement("input");
       phoneInput.type = "tel";
       phoneInput.inputMode = "tel";
       phoneInput.maxLength = 15;
       phoneInput.placeholder = "09xx-xxx-xxx";
       phoneInput.setAttribute("aria-label", "手機號碼");
-      phoneInput.style.cssText = "flex:1;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #b9d7c5;border-radius:8px;font-size:16px;background:#fff;color:#111;";
+      phoneInput.style.cssText = "flex:99 1 9em;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #b9d7c5;border-radius:8px;font-size:16px;background:#fff;color:#111;";
       var phoneBtn = document.createElement("button");
       phoneBtn.type = "button";
       phoneBtn.textContent = "請老師加我";
-      phoneBtn.style.cssText = "background:#183a2c;color:#fff;border:none;border-radius:8px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
+      phoneBtn.style.cssText = "flex:1 0 auto;background:#183a2c;color:#fff;border:none;border-radius:8px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;";
       var phoneMsg = document.createElement("div");
       phoneMsg.style.cssText = "font-size:12px;color:#b42318;margin-top:6px;display:none;";
       phoneMsg.setAttribute("role", "status");
@@ -1025,7 +1033,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var moreDetails = document.createElement("details");
     moreDetails.style.cssText = "margin-top:8px;border:1px solid #e6dfd5;border-radius:10px;background:#faf8f5;padding:8px 12px;";
     var moreSummary = document.createElement("summary");
-    moreSummary.textContent = "打不開 LINE？其他方式（複製 ID / 預填文字 / 粉專私訊）";
+    moreSummary.innerHTML = noBreakPhrases("打不開 LINE？|其他方式|（複製 ID、|預填文字、|粉專私訊）");
     moreSummary.style.cssText = "cursor:pointer;font-size:13px;font-weight:600;color:#4a524d;list-style:none;outline:none;padding:2px 0;";
     moreDetails.appendChild(moreSummary);
 
@@ -1450,7 +1458,7 @@ document.addEventListener("DOMContentLoaded", function () {
         syncBookingRecord(false);
       }
       if (lineMessage) {
-        try { copyToClipboard(lineMessage, "已複製詢問文字，進入 LINE 後可貼上送出。"); }
+        try { copyToClipboard(lineMessage, noBreakPhrases("已複製詢問文字，|進入 LINE 後可貼上送出。")); }
         catch (e) { fallbackCopy(lineMessage, "已複製詢問文字", 3200); }
       }
       var openUrl = lineMessage
