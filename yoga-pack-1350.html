@@ -846,6 +846,18 @@ html, body {
   .lp-hero .lp-hero-mobile-photo img { height: 112px; }
   .lp-hero .lp-offer-bar { padding: 10px 14px; gap: 9px; margin-bottom: 12px; }
 }
+.lp-ai-vs { display: grid; gap: 10px; padding: 2px 0 6px; }
+.lp-ai-vs > div { padding: 11px 14px; border-radius: 12px; }
+.lp-ai-vs small, .lp-ai-vs strong, .lp-ai-vs div > span { display: block; }
+.lp-ai-vs small { font-size: 13px; font-weight: 800; }
+.lp-ai-vs strong { margin: 1px 0 3px; font-size: 22px; line-height: 1.3; font-weight: 900; }
+.lp-ai-vs div > span { font-size: 13.5px; line-height: 1.65; }
+.lp-ai-vs__pay { border: 1.5px solid #c8452f; background: #fff1ec; color: #4a2a22; }
+.lp-ai-vs__pay small, .lp-ai-vs__pay strong, .lp-ai-vs__pay b { color: #b5321d; }
+.lp-ai-vs__free { border: 1.5px solid #b98a2c; background: #fbe9bd; color: #3d2a12; }
+.lp-ai-vs__free small, .lp-ai-vs__free b { color: #7a5200; }
+.lp-ai-vs__free strong { color: #3b1a28; }
+@media (min-width: 720px) { .lp-ai-vs { grid-template-columns: 1fr 1fr; } }
 .lp-ai-fig { display: block; width: 100%; max-width: 250px; margin: 12px auto 4px; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
 .lp-ai-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(224, 178, 75, .55); }
 .lp-ai-fig span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; text-align: center; color: #6f5230; }
@@ -1090,9 +1102,20 @@ html, body {
           <summary><span><span class="nw">沒練過、筋骨硬，</span><span class="nw">跟得上嗎？</span></span></summary>
           <p><span class="nw">第一次練也可以來。</span><span class="nw">老師會看妳做起來的感覺，</span><span class="nw">依需要縮小動作幅度，</span><span class="nw">或加上輔具。</span></p>
         </details>
-        <details>
+        <details open>
           <summary><span><span class="nw">AI 姿勢觀察</span><span class="nw">要另外付錢嗎？</span></span></summary>
-          <p><span class="nw">不用，課程已包含。</span><span class="nw">平常單獨預約是</span><span class="nw">30 分鐘完整版，</span><span class="nw">首次 399 元，</span><span class="nw">含 10 分鐘微調。</span><span class="nw">這 4 堂課包含的是</span><span class="nw">課前簡單版，</span><span class="nw">第 1 堂和第 4 堂</span><span class="nw">各拍一次，</span><span class="nw">老師陪妳看，</span><span class="nw">第 1 堂附 LINE 筆記卡。</span></p>
+          <div class="lp-ai-vs">
+            <div class="lp-ai-vs__pay">
+              <small><span class="nw">平常單獨預約，</span><span class="nw">要付費</span></small>
+              <strong><span class="nw">首次 399 元</span></strong>
+              <span><span class="nw"><b>30 分鐘</b>完整版，</span><span class="nw">含 10 分鐘微調</span></span>
+            </div>
+            <div class="lp-ai-vs__free">
+              <small><span class="nw">報這 4 堂課，</span><span class="nw">已包含</span></small>
+              <strong><span class="nw">不另外收費</span></strong>
+              <span><span class="nw">課前簡單版，</span><span class="nw">老師陪妳看</span><br><span class="nw"><b>第 1 堂</b>拍，</span><span class="nw">附 LINE 筆記卡</span><br><span class="nw"><b>第 4 堂</b>再拍，</span><span class="nw">前後一起看</span></span>
+            </div>
+          </div>
         </details>
         <details>
           <summary><span><span class="nw">可以選不同時段嗎？</span><span class="nw">多久用完？</span></span></summary>
