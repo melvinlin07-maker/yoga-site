@@ -1136,6 +1136,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var pendingBookingPayloads = new Map();
   var sentBookingCodes = new Set();
   var bookingPayloadsByCode = new Map();
+  // 廣告審查機器人（Meta 機房）點按鈕不記錄：由中繼程式依網路來源判斷；問不到就照常記錄
+  fetch("https://studio-line-webhooks.melvinlin07.workers.dev/visitor")
+    .then(function (res) { return res.json(); })
+    .then(function (info) {
+      if (!info || info.bot !== true) return;
+      window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+      fbq("consent", "revoke");
+      bookingEndpoint = "";
+    })
+    .catch(function () {});
   // text/plain 不觸發 CORS preflight；12 秒內沒讀到 JSON 的 ok:true 一律視為失敗
   async function postBookingVerified(payload) {
     var controller = new AbortController();
