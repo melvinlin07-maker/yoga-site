@@ -161,6 +161,18 @@ body.lp1350 {
   color: #f6d58b;
   font-weight: 700;
 }
+.lp-was {
+  display: block;
+  font-size: 12.5px;
+  color: #f5e9ec;
+}
+.lp-save {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f6d58b;
+}
 .lp-offer-bar__price strong {
   font-size: 30px;
   font-weight: 900;
@@ -880,15 +892,18 @@ html, body {
               <span class="lp-line"><b>平日白天・晚上・週六早上</b></span>
               <span class="lp-line">4 堂在 <b>3 週內</b>用完</span>
               <span class="lp-line lp-line--note">3 週從第一次上課當天開始算</span>
+              <span class="lp-line"><span class="nw">第 1 堂和第 4 堂，</span><span class="nw">各拍一次 <b>AI 姿勢觀察</b></span></span>
             </div>
             <div class="lp-offer-bar__price">
               <small>第一次來的朋友・共 4 堂</small>
+              <span class="lp-was"><span class="nw">單堂 450 元，</span><span class="nw">4 堂原本 1,800 元</span></span>
               <strong>NT$1,350</strong>
+              <span class="lp-save">省 450 元</span>
             </div>
           </div>
 
-          <div class="lp-micro-yes" role="group" aria-label="先選最像您的情況">
-            <div class="lp-micro-yes__label">先點最像您的情況：</div>
+          <div class="lp-micro-yes" role="group" aria-label="先選最像妳的情況">
+            <div class="lp-micro-yes__label">先點最像妳的情況：</div>
             <div class="lp-micro-yes__pills">
               <button type="button" class="lp-micro-pill" data-slot="常常練一練就停" aria-pressed="true">常常停掉</button>
               <button type="button" class="lp-micro-pill" data-slot="久坐，想固定動一動" aria-pressed="false">久坐少動</button>
@@ -920,7 +935,7 @@ html, body {
           <div class="lp-perk-4grid">
             <div class="lp-perk-4item"><b>共 4 堂小班課</b><br>買 3 堂送 1 堂</div>
             <div class="lp-perk-4item"><b>平日與週六</b><br>白天、晚上都有課</div>
-            <div class="lp-perk-4item"><b>放鬆或出力</b><br>不同課程可以試</div>
+            <div class="lp-perk-4item"><b>AI 姿勢觀察</b><br>第 1、4 堂各拍一次</div>
             <div class="lp-perk-4item"><b>第一次也可以</b><br>動作可以做小一點</div>
           </div>
         </aside>
@@ -933,7 +948,7 @@ html, body {
     <div class="wrap">
       <div class="lp-sec__head">
         <h2><span class="nw">4 堂課，</span><span class="nw">慢慢變成習慣</span></h2>
-        <p><span class="nw">一個人練，</span><span class="nw">常常明天再說。</span><span class="nw">時間固定、</span><span class="nw">有老師帶，</span><span class="nw">比較容易走下去。</span></p>
+        <p><span class="nw">白天忙工作，</span><span class="nw">晚上忙家裡，</span><br><span class="nw">輪到自己時</span><span class="nw">已經累了。</span><br><span class="nw">瑜珈墊就</span><span class="nw">一直捲在牆角。</span><br><span class="nw">時間先約好，</span><span class="nw">有老師帶，</span><span class="nw">人到了就好。</span></p>
       </div>
 
       <div class="lp-steps-wrap" data-qualified-price="true">
@@ -941,9 +956,9 @@ html, body {
           <details class="lp-step" open>
             <summary>
               <span class="lp-step__tag">第 1 堂</span>
-              <span class="lp-step__title">先找到舒服的強度</span>
+              <span class="lp-step__title">先認識妳，再開始練</span>
             </summary>
-            <p><span class="nw">不用跟別人比。</span><span class="nw">做起來太吃力，</span><span class="nw">就把動作做小一點，</span><span class="nw">老師會看著妳調整。</span></p>
+            <p><span class="nw">請提早 15 分鐘到。</span><span class="nw">老師先聽妳說說狀況，</span><span class="nw">再拍一張 AI 姿勢觀察，</span><span class="nw">看看妳平常</span><span class="nw">習慣怎麼站。</span><span class="nw">上課做起來太吃力，</span><span class="nw">就把動作做小一點。</span></p>
           </details>
           <details class="lp-step" open>
             <summary>
@@ -962,9 +977,9 @@ html, body {
           <details class="lp-step" open>
             <summary>
               <span class="lp-step__tag">第 4 堂</span>
-              <span class="lp-step__title">把時間固定下來</span>
+              <span class="lp-step__title">再拍一張，放在一起看</span>
             </summary>
-            <p><span class="nw">選好每週固定的時段，</span><span class="nw">運動就不用每次</span><span class="nw">重新下決心。</span></p>
+            <p><span class="nw">請提早 10 分鐘到。</span><span class="nw">老師陪妳看看</span><span class="nw">前後兩張照片。</span><span class="nw">想繼續的話，</span><span class="nw">再選好每週固定的時段。</span></p>
           </details>
         </div>
 
@@ -1053,7 +1068,7 @@ html, body {
 
       <div class="post-faq-cta" id="pack1350BookingBox">
         <p class="post-faq-cta__title"><span class="nw">想從這週的</span><span class="nw">哪一堂開始？</span></p>
-        <p class="post-faq-cta__sub"><span class="nw">點按鈕開啟 LINE，</span><span class="nw">詢問文字已經幫您寫好。</span><span class="lp-desk">電腦開啟後，請貼上已複製的文字。</span></p>
+        <p class="post-faq-cta__sub"><span class="nw">點按鈕開啟 LINE，</span><span class="nw">詢問文字已經幫妳寫好。</span><span class="lp-desk">電腦開啟後，請貼上已複製的文字。</span></p>
         <div class="post-faq-cta__actions">
           <a href="#"
              id="pack1350PostFaqBtn"
