@@ -233,7 +233,7 @@ function inferOfferFromMessage_(site, message) {
   if (site === 'yoga') {
     if (text.indexOf('週六') !== -1 && text.indexOf('799') !== -1) return { category: '週六799廣告（無碼）', offer: 'sat_yoga_799' };
     if (text.indexOf('一對一') !== -1 && text.indexOf('680') !== -1) return { category: '一對一680廣告（無碼）', offer: 'yoga_1on1_680' };
-    if (text.indexOf('AI') !== -1 && text.indexOf('399') !== -1) return { category: 'AI觀察399廣告（無碼）', offer: 'ai_observe_399' };
+    if (text.indexOf('AI') !== -1 && (text.indexOf('380') !== -1 || text.indexOf('399') !== -1)) return { category: 'AI觀察399廣告（無碼）', offer: 'ai_observe_399' };
   }
   return null;
 }
