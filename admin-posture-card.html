@@ -430,7 +430,7 @@
           <label for="promoOffer">LINE 文案附加折抵提醒</label>
           <select id="promoOffer" onchange="renderAll()">
             <option value="680">3 天內報名正式課程，全額折抵 $680 體驗費</option>
-            <option value="199">3 天內報名正式課程，全額折抵 $199 觀察費</option>
+            <option value="380">3 天內報名正式課程，全額折抵 $380 觀察費</option>
             <option value="none">不附金額折抵（單純關懷回訪）</option>
           </select>
         </div>
@@ -1294,8 +1294,8 @@ function renderAll() {
   let promoLine = '';
   if (promo === '680') {
     promoLine = '\n🎁 溫馨提醒：如果您這 3 天回家試完覺得身體有感，3 天內決定報名正式課程，今天的 $680 體驗費一樣幫您全額折抵喔！';
-  } else if (promo === '199') {
-    promoLine = '\n🎁 溫馨提醒：如果您這 3 天覺得想開始規律練習，3 天內報名正式課程，今天的 $199 觀察費一樣幫您全額折抵喔！';
+  } else if (promo === '380') {
+    promoLine = '\n🎁 溫馨提醒：如果您這 3 天覺得想開始規律練習，3 天內報名正式課程，今天的 $380 觀察費一樣幫您全額折抵喔！';
   }
 
   const noteLine = teacherNote ? `\n💬 老師悄悄話：${teacherNote}\n` : '\n';
