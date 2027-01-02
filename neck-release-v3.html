@@ -227,7 +227,9 @@
   .rrow .nm span{font-size:13px; color:#8a7a80; font-weight:300}
   .rrow .pr{white-space:nowrap; font-family:"Noto Serif TC",serif; font-weight:700; color:var(--gold); font-size:14px}
   .receipt .total{border-top:2px solid var(--plum); margin-top:8px; padding-top:20px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 12px}
-  .receipt .total .lbl,.receipt .total .amt{white-space:nowrap}
+  html{overflow-x:clip}
+  .receipt .total .lbl{white-space:nowrap}
+  .receipt .total .amt{white-space:normal;max-width:100%}
   .receipt .total .lbl{font-size:14px; color:#8a7a80}
   .receipt .total .amt{font-family:"Noto Serif TC",serif; font-size:38px; font-weight:900; color:var(--plum)}
   .receipt .total .amt small{font-size:14px; color:#8a7a80; font-weight:400; margin-left:6px}
