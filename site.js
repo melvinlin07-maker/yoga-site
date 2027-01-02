@@ -784,7 +784,7 @@ function initArticleConversionWidget() {
     '</div>',
     '<div class="sinyan-conv-preview"><small>💬 點擊下方按鈕將自動帶入以下詢問文字（免打字、零壓力）：</small><span class="sinyan-preview-text"></span></div>',
     '<div class="sinyan-conv-actions">',
-    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '">💬 用 LINE 詢問首次 NT$380 AI 姿勢觀察 →</a>',
+    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '"><span>LINE 預約 $380 姿勢<span class="keep-tail">觀察 →</span></span></a>',
     '  <span class="sinyan-conv-sub">高雄左營新庄仔路 726 號 3 樓（近巨蛋捷運站）· 觀察後不強迫購課</span>',
     '</div>'
   ].join("");
@@ -852,6 +852,43 @@ document.addEventListener("DOMContentLoaded", function () {
   initInstantSearch();
   initShareButtons();
   initArticleConversionWidget();
+  initMobileTypographyGuard();
+
+  // 全站手機大字體防孤箭頭、防底部懸浮條文字過長爆框
+  function initMobileTypographyGuard() {
+    // 1. 底部懸浮條字數封頂（避免 23–41 字長標題在 1.6x 大字體下爆高）
+    document.querySelectorAll(".line-float b").forEach(function (b) {
+      var raw = (b.textContent || "").replace(/\u2060/g, "").trim();
+      if (raw.length <= 12) return;
+      if (/AI\s*(檢測|觀察)|380/.test(raw)) {
+        b.textContent = "LINE 預約 $380 姿勢觀察";
+      } else if (/壁繩小班/.test(raw)) {
+        b.textContent = "壁繩 $799｜一對一 $680";
+      } else if (/一對一.*680|680.*一對一/.test(raw)) {
+        b.textContent = "預約一對一體驗 $680";
+      } else if (/1200/.test(raw)) {
+        b.textContent = "預約 $1200 肩頸調整";
+      }
+    });
+
+    // 2. 主要按鈕尾端箭頭（→ / ↓ / ↗）與前 2 字綁定防掉孤行
+    document.querySelectorAll(".btn").forEach(function (btn) {
+      if (btn.querySelector(".keep-tail")) return;
+      if (btn.children.length > 0) return;
+      var txt = (btn.textContent || "").trim();
+      var m = txt.match(/^(.*?)(\S{1,2}\s*[→↓↗➜])$/);
+      if (m && m[1].trim().length >= 2) {
+        btn.textContent = "";
+        var wrap = document.createElement("span");
+        wrap.appendChild(document.createTextNode(m[1]));
+        var tail = document.createElement("span");
+        tail.className = "keep-tail";
+        tail.textContent = m[2];
+        wrap.appendChild(tail);
+        btn.appendChild(wrap);
+      }
+    });
+  }
   function isInAppBrowserUA() {
     var ua = navigator.userAgent || "";
     return /FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads|Line\/|MicroMessenger|;\s*wv\)/i.test(ua);
