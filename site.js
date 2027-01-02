@@ -281,10 +281,10 @@ function initExitIntentModal() {
       '<div class="exit-modal__dialog">',
       '  <button type="button" class="exit-modal__close" id="exitModalClose" aria-label="關閉視窗">✕</button>',
       '  <div class="exit-modal__badge">🌸 離開前專屬建議</div>',
-      '  <h3 class="exit-modal__title" id="exitModalTitle">先別盲目拉筋！帶走圖解手冊，或預約 30 分鐘 AI 體態檢測</h3>',
-      '  <p class="exit-modal__desc">不確定自己肩頸、腰背緊繃從哪來？可免費看居家 3 步驟圖解，或預約左營現場首次 NT$380 AI 姿勢分析由老師當面解讀。</p>',
+      '  <h3 class="exit-modal__title" id="exitModalTitle">先別盲目拉筋！帶走圖解手冊，或預約 30 分鐘 AI 姿勢觀察</h3>',
+      '  <p class="exit-modal__desc">不確定自己肩頸、腰背緊繃從哪來？可免費看居家 3 步驟圖解，或預約左營現場首次 NT$380 AI 姿勢觀察由老師當面解讀。</p>',
       '  <div class="exit-modal__actions">',
-      '    <a href="assessment.html" class="btn exit-modal__btn-primary">🎯 了解首次 NT$380 AI 體態檢測</a>',
+      '    <a href="assessment.html" class="btn exit-modal__btn-primary">🎯 了解首次 NT$380 AI 姿勢觀察</a>',
       '    <a href="beginner-yoga-guide.html" class="btn exit-modal__btn-secondary">📖 免費看 3 步驟居家圖解</a>',
       '  </div>',
       '  <button type="button" class="exit-modal__dismiss" id="exitModalDismiss">謝謝，我先逛逛（不再提示）</button>',
@@ -723,7 +723,7 @@ function initArticleConversionWidget() {
       gapTitle: "🔍 10 秒鏡前單側自測（為什麼自己拉完很快又緊回來？）",
       gapDesc: "居家伸展多半只鬆到表淺張力；如果左右肩線一高一低、轉頭兩邊緊繃差明顯，或按完隔天又緊回去，代表胸椎活動度與深層肩胛代償還沒對位。",
       pains: ["肩頸反覆緊／按摩隔天又緊", "圓肩駝背／胸口打不開", "高低肩／左右轉頭緊繃差", "想先用 AI 看懂肩頸角度"],
-      offerName: "首次 NT$380 AI 體態檢測（原價 NT$880）",
+      offerName: "首次 NT$380 AI 姿勢觀察（原價 NT$880）",
       offerCode: "ai_assessment",
       offerValue: "380"
     },
@@ -731,15 +731,15 @@ function initArticleConversionWidget() {
       gapTitle: "🔍 10 秒坐姿／站姿單側自測（找出骨盆與下肢代償起點）",
       gapDesc: "盤腿一側膝蓋特別高、久站腰痠或下樓梯單側膝蓋卡卡，往往不是「筋太硬」，而是骨盆前後傾與深層髂腰肌／臀中肌張力失衡。",
       pains: ["盤腿坐不住／容易腳麻", "骨盆前傾／小腹凸或久站腰痠", "開髖卡卡／左右腳跨步不對稱", "想先用 AI 看懂骨盆與下肢力線"],
-      offerName: "首次 NT$380 AI 體態檢測（原價 NT$880）",
+      offerName: "首次 NT$380 AI 姿勢觀察（原價 NT$880）",
       offerCode: "ai_assessment",
       offerValue: "380"
     },
     wallrope: {
       gapTitle: "🔍 10 秒新手避坑檢查（不用筋軟也能安全開始）",
       gapDesc: "多數新手不是不適合練瑜伽，而是少了支點、一用力就變成聳肩折腰代償。先看懂自己目前的活動度起點，再決定從壁繩或小班切入最安心。",
-      pains: ["筋骨很硬／零基礎怕跟不上", "想體驗壁繩瑜伽支撐減壓", "不確定該選團課還是一對一", "想先做 NT$380 AI 體態檢測再決定"],
-      offerName: "首次 NT$380 AI 體態檢測（或詢問零基礎入門班）",
+      pains: ["筋骨很硬／零基礎怕跟不上", "想體驗壁繩瑜伽支撐減壓", "不確定該選團課還是一對一", "想先做 NT$380 AI 姿勢觀察再決定"],
+      offerName: "首次 NT$380 AI 姿勢觀察（或詢問零基礎入門班）",
       offerCode: "ai_assessment",
       offerValue: "380"
     }
@@ -784,8 +784,8 @@ function initArticleConversionWidget() {
     '</div>',
     '<div class="sinyan-conv-preview"><small>💬 點擊下方按鈕將自動帶入以下詢問文字（免打字、零壓力）：</small><span class="sinyan-preview-text"></span></div>',
     '<div class="sinyan-conv-actions">',
-    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '">💬 用 LINE 詢問首次 NT$380 AI 體態檢測 →</a>',
-    '  <span class="sinyan-conv-sub">高雄左營新庄仔路 726 號 3 樓（近巨蛋捷運站）· 檢測後不強迫購課</span>',
+    '  <a href="#" class="btn js-line sinyan-conv-btn" data-line-purpose="reservation" data-cta-location="article_prefill_widget" data-offer="' + cfg.offerCode + '" data-offer-value="' + cfg.offerValue + '">💬 用 LINE 詢問首次 NT$380 AI 姿勢觀察 →</a>',
+    '  <span class="sinyan-conv-sub">高雄左營新庄仔路 726 號 3 樓（近巨蛋捷運站）· 觀察後不強迫購課</span>',
     '</div>'
   ].join("");
 
@@ -967,11 +967,22 @@ document.addEventListener("DOMContentLoaded", function () {
           phoneMsg.style.display = "block";
           return;
         }
+        refreshAdCookies();
+        var activeRecord = bookingRecordsByCode.get(bookingCode) || {};
+        var phoneLeadEventId = leadEventId(bookingCode);
+        var shouldSendPhoneCapiLead = !sentCapiLeadCodes.has(bookingCode);
         var pPayload = JSON.stringify({
           action: "update_phone",
           code: bookingCode,
           phone: digits,
           request_id: genRequestId(),
+          fbc: bookingFbc,
+          fbp: bookingFbp,
+          offer: activeRecord.offer || "",
+          value: activeRecord.value,
+          user_agent: navigator.userAgent,
+          send_capi_lead: shouldSendPhoneCapiLead ? "yes" : "",
+          lead_event_id: shouldSendPhoneCapiLead ? phoneLeadEventId : "",
           page_url: window.location.origin + window.location.pathname
         });
         phoneBtn.disabled = true;
@@ -981,13 +992,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         try {
           if (verifyBookingReply) {
-            // 後端明確回 ok:true 才算成功：先確認名單已建立，再確認手機已寫入
-            await sendBookingRecordVerified(bookingCode);
+            // 後端明確回 ok:true 才算成功：先確認名單已建立，再確認手機已寫入（含同步 CAPI Lead）
+            await sendBookingRecordVerified(bookingCode, false);
             await postBookingVerified(pPayload);
+            if (shouldSendPhoneCapiLead) sentCapiLeadCodes.add(bookingCode);
           } else {
             // 內建瀏覽器延後建列時，必須先等 Leads 建列完成再送 update_phone，避免後端找不到預約碼而漏掉手機與通知信
             if (typeof onBookingSync === "function") {
-              await onBookingSync(true);
+              await onBookingSync(true, false);
             }
             if (paidBookingPage) {
               if (!navigator.sendBeacon || !navigator.sendBeacon(bookingEndpoint, pPayload)) {
@@ -997,6 +1009,7 @@ document.addEventListener("DOMContentLoaded", function () {
               var result = await fetch(bookingEndpoint, { method: "POST", body: pPayload, headers: { "Content-Type": "text/plain;charset=UTF-8" } });
               if (!result.ok) throw new Error("phone update failed");
             }
+            if (shouldSendPhoneCapiLead) sentCapiLeadCodes.add(bookingCode);
           }
         } catch (error) {
           phoneBtn.disabled = false;
@@ -1129,13 +1142,60 @@ document.addEventListener("DOMContentLoaded", function () {
       ? (document.body.getAttribute("data-booking-endpoint") || DEFAULT_BOOKING_ENDPOINT)
       : "https://studio-line-webhooks.melvinlin07.workers.dev/inquiry/yoga") : "";
   var bookingFbc = "";
+  var bookingFbp = "";
   var bookingUtmContent = "";
   var bookingUtm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" };
   var bookingCode = "";
   var codesByOffer = new Map();
   var pendingBookingPayloads = new Map();
   var sentBookingCodes = new Set();
+  var sentCapiLeadCodes = new Set();
   var bookingPayloadsByCode = new Map();
+  var bookingRecordsByCode = new Map();
+  function readAdCookie(key) {
+    var m = document.cookie.match(new RegExp("(?:^|;\\s*)_" + key + "=([^;]*)"));
+    return m ? m[1] : "";
+  }
+  function refreshAdCookies() {
+    var nowMs = Date.now();
+    var freshFbc = readAdCookie("fbc");
+    if (freshFbc && freshFbc !== bookingFbc) {
+      bookingFbc = freshFbc.slice(0, 350);
+      try {
+        localStorage.setItem("sinyan_fbc", bookingFbc);
+        localStorage.setItem("sinyan_fbc_ts", String(nowMs));
+        sessionStorage.setItem("sinyan_fbc", bookingFbc);
+      } catch (e) {}
+    }
+    var freshFbp = readAdCookie("fbp");
+    if (freshFbp && freshFbp !== bookingFbp) {
+      bookingFbp = freshFbp.slice(0, 350);
+      try {
+        localStorage.setItem("sinyan_fbp", bookingFbp);
+        localStorage.setItem("sinyan_fbp_ts", String(nowMs));
+        sessionStorage.setItem("sinyan_fbp", bookingFbp);
+      } catch (e) {}
+    }
+  }
+  function leadEventId(code) {
+    var clean = String(code || "").replace(/[^A-Za-z0-9_-]/g, "");
+    return clean ? ("yoga-lead-" + clean) : "";
+  }
+  function buildBookingPayload(code, sendCapiLead) {
+    var rec = bookingRecordsByCode.get(code);
+    if (!rec) return bookingPayloadsByCode.get(code) || "";
+    refreshAdCookies();
+    rec.fbc = bookingFbc || rec.fbc || "";
+    rec.fbp = bookingFbp || rec.fbp || "";
+    var out = Object.assign({}, rec);
+    if (sendCapiLead) {
+      out.send_capi_lead = "yes";
+      out.lead_event_id = leadEventId(code);
+    }
+    var serialized = JSON.stringify(out);
+    bookingPayloadsByCode.set(code, serialized);
+    return serialized;
+  }
   // 廣告審查機器人（Meta 機房）點按鈕不記錄：由中繼程式依網路來源判斷；問不到就照常記錄
   fetch("https://studio-line-webhooks.melvinlin07.workers.dev/visitor")
     .then(function (res) { return res.json(); })
@@ -1165,26 +1225,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
   // 後端以預約碼去重，重送同一筆不會多一列；先前用 beacon 送過也要再確認一次
-  async function sendBookingRecordVerified(code) {
-    var payload = bookingPayloadsByCode.get(code);
+  async function sendBookingRecordVerified(code, sendCapiLead) {
+    var payload = buildBookingPayload(code, !!sendCapiLead);
     if (!payload) throw new Error("booking payload missing");
     await postBookingVerified(payload);
     sentBookingCodes.add(code);
+    if (sendCapiLead) sentCapiLeadCodes.add(code);
     pendingBookingPayloads.delete(code);
   }
-  function sendPendingBookingRecord(code, waitForNetwork) {
-    if (!code || !bookingEndpoint || sentBookingCodes.has(code)) {
+  function sendPendingBookingRecord(code, waitForNetwork, sendCapiLead) {
+    if (!code || !bookingEndpoint) return Promise.resolve(false);
+    var needCapiLead = !!sendCapiLead && !sentCapiLeadCodes.has(code);
+    if (sentBookingCodes.has(code) && !needCapiLead) {
       return Promise.resolve(false);
     }
-    var payload = pendingBookingPayloads.get(code);
+    var payload = buildBookingPayload(code, needCapiLead);
     if (!payload) return Promise.resolve(false);
+    var wasSentBefore = sentBookingCodes.has(code);
     sentBookingCodes.add(code);
+    if (needCapiLead) sentCapiLeadCodes.add(code);
     pendingBookingPayloads.delete(code);
     if (waitForNetwork) {
       return fetch(bookingEndpoint, { method: "POST", body: payload, keepalive: true, mode: "no-cors" })
         .then(function () { return true; })
         .catch(function (err) {
-          sentBookingCodes.delete(code);
+          if (!wasSentBefore) sentBookingCodes.delete(code);
+          if (needCapiLead) sentCapiLeadCodes.delete(code);
           pendingBookingPayloads.set(code, payload);
           throw err;
         });
@@ -1208,6 +1274,11 @@ document.addEventListener("DOMContentLoaded", function () {
       var savedAt = Number(localStorage.getItem("sinyan_fbc_ts") || 0);
       if (savedFbc && (!savedAt || (nowMs - savedAt) < maxAgeMs)) {
         bookingFbc = savedFbc;
+      }
+      var savedFbp = localStorage.getItem("sinyan_fbp") || sessionStorage.getItem("sinyan_fbp") || "";
+      var savedFbpAt = Number(localStorage.getItem("sinyan_fbp_ts") || 0);
+      if (savedFbp && (!savedFbpAt || (nowMs - savedFbpAt) < maxAgeMs)) {
+        bookingFbp = savedFbp;
       }
       ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
         var v = localStorage.getItem("sinyan_" + k) || sessionStorage.getItem("sinyan_" + k) || "";
@@ -1235,17 +1306,18 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (e) {}
       }
     });
+    refreshAdCookies();
     bookingUtmContent = bookingUtm.utm_content || "";
     if (bookingUtmContent) clarityTag("utm_content", bookingUtmContent);
     if (bookingUtm.utm_source) clarityTag("utm_source", bookingUtm.utm_source);
   })();
 
-  function appendBookingCode(message, anchorEl, deferPost) {
+  function appendBookingCode(message, anchorEl, deferPost, sendCapiLead) {
     var key = anchorEl.dataset.offer || document.body.dataset.offer || pageSlug;
     bookingCode = codesByOffer.get(key) || "";
     if (bookingCode) {
       clarityTag("booking_code", bookingCode);
-      if (!deferPost) sendPendingBookingRecord(bookingCode, false);
+      if (!deferPost) sendPendingBookingRecord(bookingCode, false, !!sendCapiLead);
       return message + "（預約碼：" + bookingCode + "）";
     }
     try {
@@ -1254,7 +1326,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var code = "#Y" + Array.from(random, function (value) {
         return alphabet[value % alphabet.length];
       }).join("");
-      var fbp = document.cookie.match(/(?:^|;\s*)_fbp=([^;]*)/);
+      refreshAdCookies();
       var body = document.body;
       var offerSlug = (anchorEl && anchorEl.getAttribute("data-offer")) ||
         body.getAttribute("data-offer") ||
@@ -1264,11 +1336,11 @@ document.addEventListener("DOMContentLoaded", function () {
         (anchorEl && (anchorEl.getAttribute("data-offer-value") || anchorEl.getAttribute("data-lead-value"))) ||
         body.getAttribute("data-lead-value")
       ) || 799;
-      var payload = JSON.stringify({
+      var recordObj = {
         code: code,
         request_id: genRequestId(),
         fbc: bookingFbc,
-        fbp: fbp ? fbp[1] : "",
+        fbp: bookingFbp,
         offer: offerSlug,
         value: paidBookingPage ? offerValue : undefined,
         utm_source: bookingUtm.utm_source || "",
@@ -1279,14 +1351,15 @@ document.addEventListener("DOMContentLoaded", function () {
           (entryArticle && entryArticle !== pageSlug ? "?entry_article=" + encodeURIComponent(entryArticle) : ""),
         user_agent: navigator.userAgent,
         created_at: new Date().toISOString()
-      });
+      };
+      bookingRecordsByCode.set(code, recordObj);
+      var payload = buildBookingPayload(code, !!sendCapiLead);
       pendingBookingPayloads.set(code, payload);
-      bookingPayloadsByCode.set(code, payload);
       codesByOffer.set(key, code);
       bookingCode = code;
       clarityTag("booking_code", bookingCode);
       clarityEvent("booking_code_created");
-      if (!deferPost) sendPendingBookingRecord(code, false);
+      if (!deferPost) sendPendingBookingRecord(code, false, !!sendCapiLead);
       return message + "（預約碼：" + bookingCode + "）";
     } catch (e) {
       return message;
@@ -1367,21 +1440,22 @@ document.addEventListener("DOMContentLoaded", function () {
       var isInAppBrowser = isMobile && isInAppBrowserUA();
       var leadOnce = lineEventName === "Lead" && body.getAttribute("data-lead-once") === "true";
       var pageRoot = document.documentElement;
-      function fireLeadOnce(triggerSource) {
+      function fireLeadOnce(triggerSource, eventId) {
         if (!leadOnce || pageRoot.getAttribute("data-lead-sent") !== "sent") {
-          fbq("track", lineEventName, {
+          var leadParams = {
             content_name: leadName,
             content_category: leadCategory,
             value: leadValue,
             currency: "TWD",
             trigger_source: triggerSource || "direct_click"
-          });
+          };
+          if (eventId && lineEventName === "Lead") {
+            fbq("track", lineEventName, leadParams, { eventID: eventId });
+          } else {
+            fbq("track", lineEventName, leadParams);
+          }
           if (leadOnce) pageRoot.setAttribute("data-lead-sent", "sent");
         }
-      }
-      // 內建瀏覽器（FB/IG/Threads/WebView）先跳出精簡彈窗，等使用者真正點「開啟 LINE App」、「送出手機」或「粉專私訊」才送 Lead，避免關閉彈窗也餵假名單給 Meta。
-      if (!(lineEventName === "Lead" && isInAppBrowser)) {
-        fireLeadOnce("direct_click");
       }
 
       // ── Phase 1 shadow events (migration, does not replace legacy Lead/Contact above) ──
@@ -1454,18 +1528,26 @@ document.addEventListener("DOMContentLoaded", function () {
         lineMessage += "（初次閱讀：#" + entryArticle + "）";
       }
       bookingCode = "";
+      var willDirectLead = lineEventName === "Lead" && !isInAppBrowser;
       if (bookingEndpoint && (trackPage || a.dataset.bookingTrack === "true") &&
           lineMessage && linePurpose === "reservation") {
-        lineMessage = appendBookingCode(lineMessage, a, isInAppBrowser);
+        lineMessage = appendBookingCode(lineMessage, a, isInAppBrowser, willDirectLead);
       }
       var activeBookingCode = bookingCode;
-      function syncBookingRecord(waitForNetwork) {
-        return sendPendingBookingRecord(activeBookingCode, waitForNetwork);
+      var activeLeadEventId = leadEventId(activeBookingCode);
+      // 內建瀏覽器（FB/IG/Threads/WebView）先跳出精簡彈窗，等使用者真正點「開啟 LINE App」、「送出手機」或「粉專私訊」才送 Lead（網頁＋後端共用 eventID 去重）。
+      if (!(lineEventName === "Lead" && isInAppBrowser)) {
+        fireLeadOnce("direct_click", activeLeadEventId);
+      }
+      function syncBookingRecord(waitForNetwork, sendCapiLead) {
+        return sendPendingBookingRecord(activeBookingCode, waitForNetwork, !!sendCapiLead);
       }
       function confirmModalReservation(triggerSource) {
-        fireLeadOnce(triggerSource);
+        fireLeadOnce(triggerSource, activeLeadEventId);
         fireQualifiedLeadOnce();
-        syncBookingRecord(false);
+        // 留手機路徑已於 update_phone 帶手機號同步送出 CAPI Lead，其餘（開 LINE App／粉專私訊）由此補送
+        var sendServerLead = lineEventName === "Lead" && triggerSource !== "modal_phone_submit";
+        syncBookingRecord(false, sendServerLead);
       }
       if (lineMessage) {
         try { copyToClipboard(lineMessage, noBreakPhrases("已複製詢問文字，|進入 LINE 後可貼上送出。")); }

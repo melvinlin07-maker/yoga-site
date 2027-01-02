@@ -875,7 +875,9 @@ html, body {
 .lp1350 .share-toast { width: max-content; max-width: calc(100vw - 32px); }
 @media (max-width: 860px) { .lp-desk { display: none; } }
 @media (max-width: 600px) {
-  .lp-hero h1 { font-size: clamp(20px, 5.8vw, 23px); }
+  .lp-hero h1 { font-size: clamp(20px, 5.8vw, 23px); margin-bottom: 8px; }
+  .lp-pill { margin-bottom: 8px; padding: 4px 10px; }
+  .lp-ai-hero { margin: 6px auto 8px; max-width: 260px; }
   .lp-btn-primary { white-space: nowrap; font-size: 15px; }
   .lp-micro-yes__pills { display: grid; grid-template-columns: repeat(3, 1fr); }
   .lp-micro-pill { padding: 6px 2px; white-space: nowrap; }
@@ -932,7 +934,7 @@ html, body {
           <div class="lp-offer-bar" data-qualified-price="true">
             <div class="lp-offer-bar__items">
               <span class="lp-line"><b>20 分鐘</b> AI 姿勢白話解讀</span>
-              <span class="lp-line"><b>10 分鐘</b> 現場單邊動覺微調</span>
+              <span class="lp-line"><b>10 分鐘</b> 現場單邊鬆開微調</span>
               <span class="lp-line"><span class="nw">贈專屬 LINE 練習筆記卡</span></span>
             </div>
             <div class="lp-ai-hi">
@@ -955,7 +957,7 @@ html, body {
             <div class="lp-micro-yes__pills">
               <button type="button" class="lp-micro-pill" data-slot="頭前傾、肩頸僵硬" aria-pressed="true">肩頸僵硬</button>
               <button type="button" class="lp-micro-pill" data-slot="高低肩或站姿歪斜" aria-pressed="false">站姿歪斜</button>
-              <button type="button" class="lp-micro-pill" data-slot="想先看體態再決定上課" aria-pressed="false">先看選課</button>
+              <button type="button" class="lp-micro-pill" data-slot="不知道該從哪裡開始練" aria-pressed="false">不知怎麼練</button>
             </div>
           </div>
 
@@ -1005,14 +1007,14 @@ html, body {
               <span class="lp-step__tag">前 20 分鐘</span>
               <span class="lp-step__title">AI 拍攝與白話解讀</span>
             </summary>
-            <p><span class="nw">穿平常合身衣褲站好拍攝，</span><span class="nw">老師用白話陪妳看肩線與骨盆</span><span class="nw">平常的出力習慣。</span></p>
+            <p><span class="nw">穿平常合身衣褲</span><span class="nw">站好拍攝，</span><span class="nw">老師用白話陪妳看</span><span class="nw">肩線與骨盆</span><span class="nw">平常的出力習慣。</span></p>
           </details>
           <details class="lp-step" open>
             <summary>
               <span class="lp-step__tag">後 10 分鐘</span>
-              <span class="lp-step__title">現場單邊動覺微調</span>
+              <span class="lp-step__title">現場單邊鬆開微調</span>
             </summary>
-            <p><span class="nw">挑今天最緊的 1 個部位</span><span class="nw">做溫和單邊微調，</span><span class="nw">站起來感受兩邊輕重差，</span><span class="nw">再補平另一側回家。</span></p>
+            <p><span class="nw">挑今天最緊的 1 個部位</span><span class="nw">做溫和單邊微調，</span><span class="nw">站起來感受</span><span class="nw">兩邊輕重差，</span><span class="nw">再補平另一側回家。</span></p>
           </details>
           <details class="lp-step" open>
             <summary>
@@ -1052,7 +1054,7 @@ html, body {
       <div class="lp-fit" aria-label="適合與不適合">
         <div class="lp-fit__item lp-fit__item--yes">
           <strong>適合妳，如果</strong>
-          <span class="nw">想先看清楚自己的姿勢習慣，</span><span class="nw">再決定適合團課還是一對一，</span><span class="nw">也願意先付訂金保留時段。</span>
+          <span class="nw">想先看清楚自己的</span><span class="nw">姿勢習慣，</span><span class="nw">再決定適合團課</span><span class="nw">還是一對一，</span><span class="nw">也願意先付訂金</span><span class="nw">保留時段。</span>
         </div>
         <div class="lp-fit__item">
           <strong>可能不適合，如果</strong>
@@ -1113,15 +1115,15 @@ html, body {
             </div>
           </div>
         </details>
-        <details>
+        <details open>
           <summary><span><span class="nw">為什麼要</span><span class="nw">先付訂金 100？</span></span></summary>
-          <p><span class="nw">因為老師會為妳保留完整</span> <span class="nw">30 分鐘專屬時間。</span><span class="nw">先付訂金 100 享 380，</span><span class="nw">到場再付 280；</span><span class="nw">不付訂金也能約，</span><span class="nw">現場價 480。</span><span class="nw">如需改期，</span><span class="nw">提前 24 小時告知即可改約一次。</span></p>
+          <p><span class="nw">因為老師會為妳</span><span class="nw">保留完整 30 分鐘</span><span class="nw">專屬時間。</span><span class="nw">先付訂金 100 享 380，</span><span class="nw">到場再付 280；</span><span class="nw">不付訂金也能約，</span><span class="nw">現場價 480。</span><span class="nw">如需改期，</span><span class="nw">提前 24 小時告知</span><span class="nw">即可改約一次。</span></p>
         </details>
-        <details>
-          <summary><span><span class="nw">沒練過瑜珈、沒穿運動服</span><span class="nw">也能來嗎？</span></span></summary>
-          <p><span class="nw">可以。</span><span class="nw">穿合身好活動的日常衣褲即可，</span><span class="nw">10 分鐘現場微調非常溫和，</span><span class="nw">不會大汗淋漓。</span></p>
+        <details open>
+          <summary><span><span class="nw">筋很硬、沒練過瑜珈</span><span class="nw">也能來嗎？</span></span></summary>
+          <p><span class="nw">可以。</span><span class="nw">穿合身好活動的</span><span class="nw">日常衣褲即可，</span><span class="nw">10 分鐘現場微調</span><span class="nw">非常溫和，</span><span class="nw">不會大汗淋漓。</span></p>
         </details>
-        <details>
+        <details open>
           <summary><span><span class="nw">體驗完不報課，</span><span class="nw">會被強迫推銷嗎？</span></span></summary>
           <p><span class="nw">不會。</span><span class="nw">一樣會把</span><span class="nw">專屬 LINE</span> <span class="nw">練習筆記卡傳給妳，</span><span class="nw">回家慢慢想再決定就好。</span></p>
         </details>
@@ -1154,7 +1156,7 @@ html, body {
       <a href="https://maps.google.com/?cid=3869696325150721929" target="_blank" rel="noopener" style="color:#f6d58b;text-decoration:underline;" aria-label="高雄市左營區新庄仔路 726 號 3 樓，另開地圖"><span class="nw">高雄市左營區</span><span class="nw">新庄仔路 726 號 3 樓</span></a>
     </div>
     <p style="color:#e5d5db;margin:2px 0 6px;"><span class="nw">近漢神巨蛋・</span><span class="nw">捷運巨蛋站步行約 7 分鐘・</span><span class="nw">周邊好停車</span></p>
-    <p><span class="nw">※ 本體驗服務為日常姿勢影像觀察</span><span class="nw">與一般運動伸展微調，</span><span class="nw">非 X 光、非醫療診斷與醫療行為；</span><span class="nw">若有急性不適、受傷或特殊健康狀況，</span><span class="nw">請優先諮詢醫療專業人員</span><span class="nw">並於課前告知老師。</span></p>
+    <p><span class="nw">※ 本體驗服務為</span><span class="nw">日常姿勢影像觀察</span><span class="nw">與一般運動伸展微調，</span><span class="nw">非 X 光、非醫療診斷</span><span class="nw">與醫療行為；</span><span class="nw">若有急性不適、受傷</span><span class="nw">或特殊健康狀況，</span><span class="nw">請優先諮詢</span><span class="nw">醫療專業人員</span><span class="nw">並於課前告知老師。</span></p>
   </div>
 </footer>
 
@@ -1176,7 +1178,7 @@ html, body {
   </div>
 </div>
 
-<script src="site.js?v=20261227-pack1350-v2"></script>
+<script src="site.js?v=20270102-capi-lead-v1"></script>
 <script>
 /* 1. 動態讀取網址 utm_content，區分廣告素材來源（僅用於 Clarity，絕不放進客人 LINE 預填文字） */
 var lpRawUtm = (function () {
