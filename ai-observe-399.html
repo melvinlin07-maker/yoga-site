@@ -886,6 +886,69 @@ html, body {
 .lp-video-card--portrait { max-width: 300px; margin: 0 auto; width: 100%; }
 .lp-video-card--portrait video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; cursor: pointer; }
 .lp-note-cap { margin: 8px 0 0; font-size: 12px; color: #5c4a51; line-height: 1.5; }
+
+/* 切角② 讀心共鳴塊（3 條舊解法為何失敗） */
+.lp-empathy {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  background: #fff;
+  border: 1.5px solid rgba(197, 145, 50, .48);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(36, 19, 28, .05);
+}
+[data-theme="dark"] .lp-empathy {
+  background: #261820;
+  border-color: rgba(224, 178, 75, .36);
+}
+.lp-empathy__title {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #2d1f24;
+  text-align: center;
+}
+[data-theme="dark"] .lp-empathy__title { color: #f6d58b; }
+.lp-empathy__list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.lp-empathy__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4a3a40;
+}
+[data-theme="dark"] .lp-empathy__list li { color: #eadde1; }
+.lp-empathy__mark {
+  color: #b5321d;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .lp-empathy__mark { color: #f6d58b; }
+.lp-empathy__list b { color: #2d1f24; }
+[data-theme="dark"] .lp-empathy__list b { color: #fff; }
+.lp-empathy__punch {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fbf3e0;
+  border-left: 3.5px solid #c59132;
+  font-size: 13.8px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #3b1a28;
+}
+[data-theme="dark"] .lp-empathy__punch {
+  background: rgba(229, 184, 83, .14);
+  color: #f6e7c4;
+}
 </style>
 </head>
 <body class="lp399 lp1350"
@@ -925,7 +988,7 @@ html, body {
       <div class="lp-hero__grid">
         <div>
           <span class="lp-pill" id="lpHeroPill">左營 30 分鐘體驗・不用先會瑜珈</span>
-          <h1 id="lpHeroTitle"><span class="nw">不只是拍兩張照！</span><br><em><span class="nw">AI 觀察＋</span><span class="nw">10 分鐘微調</span></em></h1>
+          <h1 id="lpHeroTitle"><span class="nw">想把背挺直，</span><span class="nw">撐不到 3 分鐘</span><span class="nw">就駝回去？</span><br><em><span class="nw">AI 姿勢觀察＋</span><span class="nw">10 分鐘鬆開微調</span></em></h1>
 
           <figure class="lp-ai-hero">
             <img src="assets/ai-group-posture-demo.webp" alt="AI 姿勢觀察示意圖，側面看頭有沒有往前、背面看肩膀有沒有一高一低，非 X 光與醫療診斷" fetchpriority="high">
@@ -939,25 +1002,25 @@ html, body {
             </div>
             <div class="lp-ai-hi">
               <div>
-                <strong><span class="nw">先看懂身體，</span><br><span class="nw">再決定怎麼練</span></strong>
-                <p><span class="nw">找出日常站姿</span><span class="nw">出力習慣，</span><br><span class="nw">當場帶妳感受</span><span class="nw">左右差別</span></p>
+                <strong><span class="nw">拍照側面背變厚、</span><br><span class="nw">硬挺反而腰先痠？</span></strong>
+                <p><span class="nw">不是妳沒意志力，</span><span class="nw">是胸前早就把肩膀</span><span class="nw">往前拉住了。</span><br><span class="nw">當場鬆一邊，感受</span><span class="nw">不用硬挺也能直。</span></p>
               </div>
             </div>
             <div class="lp-offer-bar__price">
               <small>首次來的朋友・30 分鐘完整版</small>
-              <span class="lp-was"><span class="nw">平常原價 880 元</span></span>
+              <span class="lp-was"><span class="nw">市面評估多 $1,200+</span>・<span class="nw">原價 880 元</span></span>
               <strong>NT$380</strong>
               <span class="lp-was"><span class="nw"><b>先付訂金 100</b>，到場付 280</span></span>
               <span class="lp-was"><span class="nw">未付訂金，現場價 480</span></span>
             </div>
           </div>
 
-          <div class="lp-micro-yes" role="group" aria-label="先點最想觀察的方向">
-            <div class="lp-micro-yes__label">先點最想觀察的方向：</div>
+          <div class="lp-micro-yes" role="group" aria-label="先點妳最在意的狀態">
+            <div class="lp-micro-yes__label">先點妳最在意的狀態：</div>
             <div class="lp-micro-yes__pills">
-              <button type="button" class="lp-micro-pill" data-slot="頭前傾、肩頸僵硬" aria-pressed="true">肩頸僵硬</button>
-              <button type="button" class="lp-micro-pill" data-slot="高低肩或站姿歪斜" aria-pressed="false">站姿歪斜</button>
-              <button type="button" class="lp-micro-pill" data-slot="不知道該從哪裡開始練" aria-pressed="false">不知怎麼練</button>
+              <button type="button" class="lp-micro-pill" data-slot="想把背挺直卻撐不到3分鐘、腰先痠" aria-pressed="true">硬挺腰先痠</button>
+              <button type="button" class="lp-micro-pill" data-slot="拍照頭往前伸、上背看起來變厚" aria-pressed="false">頭往前伸</button>
+              <button type="button" class="lp-micro-pill" data-slot="肩膀一高一低、穿衣歪斜" aria-pressed="false">肩膀歪斜</button>
             </div>
           </div>
 
@@ -992,36 +1055,46 @@ html, body {
     </div>
   </section>
 
-  <!-- ═══ 區塊 2：30 分鐘一次拿到什麼＋11 秒實拍＋適合對照＋3 則好評 ═══ -->
+  <!-- ═══ 區塊 2：讀心共鳴塊＋30 分鐘 3 個真實收穫＋11 秒實拍＋適合對照＋3 則對題真實好評 ═══ -->
   <section class="lp-sec lp-sec--tint">
     <div class="wrap">
+      <div class="lp-empathy" aria-label="常見舊方法為何沒用">
+        <p class="lp-empathy__title"><span class="nw">妳是不是也試過這 3 招，</span><span class="nw">卻還是駝回去？</span></p>
+        <ul class="lp-empathy__list">
+          <li><span class="lp-empathy__mark" aria-hidden="true">✕</span><span><b><span class="nw">買防駝背帶</span></b>：<span class="nw">勒到喘不過氣，</span><span class="nw">一脫掉馬上</span><span class="nw">又縮回去。</span></span></li>
+          <li><span class="lp-empathy__mark" aria-hidden="true">✕</span><span><b><span class="nw">花錢去按摩</span></b>：<span class="nw">當下鬆一下，</span><span class="nw">隔天坐回電腦前</span><span class="nw">照樣硬回來。</span></span></li>
+          <li><span class="lp-empathy__mark" aria-hidden="true">✕</span><span><b><span class="nw">刻意用力挺胸</span></b>：<span class="nw">撐不到 3 分鐘，</span><span class="nw"><b>下背和腰</b></span><span class="nw"><b>反而先痠</b>。</span></span></li>
+        </ul>
+        <p class="lp-empathy__punch"><span class="nw">不是妳老了、</span><span class="nw">也不是沒意志力——</span><span class="nw">是胸前縮緊把肩膀</span><span class="nw">往前拉，叫腰硬撐</span><span class="nw">當然撐不住。</span></p>
+      </div>
+
       <div class="lp-sec__head">
-        <h2><span class="nw">30 分鐘，</span><span class="nw">一次拿到什麼？</span></h2>
-        <p><span class="nw">不只給妳一張報告，</span><span class="nw">老師當場帶妳感受</span><span class="nw">鬆開後的差別，</span><br><span class="nw">再把專屬練習筆記</span><span class="nw">傳到妳的 LINE。</span></p>
+        <h2><span class="nw">這 30 分鐘，</span><span class="nw">妳會帶走的</span><span class="nw"> 3 個收穫</span></h2>
+        <p><span class="nw">不用靠意志力死撐挺胸，</span><span class="nw">先看清哪裡在代償，</span><br><span class="nw">再讓老師當場鬆開一邊，</span><span class="nw">站起來感受輕鬆站直的差別。</span></p>
       </div>
 
       <div class="lp-steps-wrap" data-qualified-price="true">
         <div class="lp-steps">
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">前 20 分鐘</span>
-              <span class="lp-step__title">AI 拍攝與白話解讀</span>
+              <span class="lp-step__tag">收穫 ①・前 20 分鐘</span>
+              <span class="lp-step__title"><span class="nw">看懂「原來不是我懶，</span><span class="nw">是哪裡在硬撐」</span></span>
             </summary>
-            <p><span class="nw">穿平常合身衣褲</span><span class="nw">站好拍攝，</span><span class="nw">老師用白話陪妳看</span><span class="nw">肩線與骨盆</span><span class="nw">平常的出力習慣。</span></p>
+            <p><span class="nw">穿合身日常衣褲</span><span class="nw">站好拍攝，</span><span class="nw">老師用白話陪妳看</span><span class="nw">頭前傾、高低肩</span><span class="nw">與骨盆位置，</span><span class="nw">一眼看清為何總是駝回去。</span></p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">後 10 分鐘</span>
-              <span class="lp-step__title">現場單邊鬆開微調</span>
+              <span class="lp-step__tag">收穫 ②・後 10 分鐘</span>
+              <span class="lp-step__title"><span class="nw">當場體會「不用硬挺、</span><span class="nw">腰不痠也能直」</span></span>
             </summary>
-            <p><span class="nw">挑今天最緊的 1 個部位</span><span class="nw">做溫和單邊微調，</span><span class="nw">站起來感受</span><span class="nw">兩邊輕重差，</span><span class="nw">再補平另一側回家。</span></p>
+            <p><span class="nw">挑今天最緊的一側</span><span class="nw">溫和鬆開微調，</span><span class="nw">站起來直接感受</span><span class="nw">兩邊肩膀輕重差，</span><span class="nw">再補平另一側回家。</span></p>
           </details>
           <details class="lp-step" open>
             <summary>
-              <span class="lp-step__tag">課後交付</span>
-              <span class="lp-step__title">專屬 LINE 筆記卡</span>
+              <span class="lp-step__tag">收穫 ③・課後帶走</span>
+              <span class="lp-step__title"><span class="nw">專屬妳的 3 分鐘</span><span class="nw">居家維持動作</span></span>
             </summary>
-            <p><span class="nw">24 小時內傳給妳，</span><span class="nw">沒報課也能帶走居家小練習。</span></p>
+            <p><span class="nw">24 小時內傳給妳</span><span class="nw">專屬 LINE 筆記卡，</span><span class="nw">不是網路通用招式，</span><span class="nw">沒報課也能把輕鬆感</span><span class="nw">帶回家。</span></p>
             <button type="button" class="lp-ai-fig" data-ai-zoom="true" aria-label="放大看專屬 LINE 筆記卡範例">
               <img src="assets/ai-399-note-card-sample.webp" alt="鑫彥瑜珈課後專屬 LINE 個人姿勢觀察與練習筆記卡範例" loading="lazy" width="540" height="960">
               <span>課後筆記卡範例・點圖放大</span>
@@ -1054,7 +1127,7 @@ html, body {
       <div class="lp-fit" aria-label="適合與不適合">
         <div class="lp-fit__item lp-fit__item--yes">
           <strong>適合妳，如果</strong>
-          <span class="nw">想先看清楚自己的</span><span class="nw">姿勢習慣，</span><span class="nw">再決定適合團課</span><span class="nw">還是一對一，</span><span class="nw">也願意先付訂金</span><span class="nw">保留時段。</span>
+          <span class="nw">拍照覺得頭往前伸、</span><span class="nw">背變厚，或想挺胸</span><span class="nw">卻撐不住，</span><span class="nw">想先看清出力習慣</span><span class="nw">再決定怎麼練，</span><span class="nw">也願意付訂金留時段。</span>
         </div>
         <div class="lp-fit__item">
           <strong>可能不適合，如果</strong>
@@ -1062,29 +1135,29 @@ html, body {
         </div>
       </div>
 
-      <div class="lp-reviews-block" aria-label="真實學員 Google 評價">
-        <p class="lp-reviews-block__head">學員的 Google 評論</p>
+      <div class="lp-reviews-block" aria-label="真實學員體驗評價">
+        <p class="lp-reviews-block__head">來做過 AI 觀察與調整的真實學員怎麼說</p>
         <div class="lp-reviews-grid">
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p><span class="nw">阿美老師很專業，</span><span class="nw">引導我們用對肌肉部位，</span><span class="nw">氣氛很活潑輕鬆，</span><span class="nw">像是參加瑜伽派對。</span><span class="nw">第一次上壁繩瑜伽，</span><span class="nw">就遇到這麼棒的老師，</span><span class="nw">很開心，很感謝。</span></p>
+              <p><span class="nw">今天體驗 AI 檢測與調整，</span><span class="nw">身體狀況沒有想像中的好，</span><span class="nw">經過老師的調整，</span><span class="nw">覺得肩頸放鬆了，</span><span class="nw">腰部感覺比較鬆了，</span><span class="nw">很棒的一次體驗。</span></p>
             </div>
-            <cite>— 李曉玲 · Google 在地嚮導評論</cite>
+            <cite>— 黃之柔 · Google 評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p><span class="nw">之前的我雖然有在運動，</span><span class="nw">但完全不懂得放鬆，</span><span class="nw">決定來上了瑜珈之後，</span><span class="nw">到現在 1 個月左右，</span><span class="nw">身體放鬆很多，</span><span class="nw">慢慢來才是最難的，</span><span class="nw">我喜歡上這種感覺了，</span><span class="nw">而且老師人好好，</span><span class="nw">第一堂試上就喜歡她了</span><span class="nw">（偷告白），哈哈</span></p>
+              <p><span class="nw">做完 AI 檢測後，</span><span class="nw">知道自己緊繃的部位</span><span class="nw">及為何造成緊繃的原因；</span><span class="nw">做完一對一調整後，</span><span class="nw">緊繃的位置有感放鬆，</span><span class="nw">不適的症狀有比較改善。</span></p>
             </div>
-            <cite>— 安布可 · Google 在地嚮導評論</cite>
+            <cite>— 景健亞 · Google 評論</cite>
           </blockquote>
           <blockquote class="lp-review-card">
             <div>
               <div class="lp-review-card__stars" aria-label="5 顆星">★★★★★</div>
-              <p><span class="nw">練瑜珈這段時間，</span><span class="nw">感覺筋變得比較柔軟，</span><span class="nw">肌耐力也變得比較好。</span><span class="nw">收費合理。</span></p>
+              <p><span class="nw">緣分看到 FB 的廣告</span><span class="nw">來這裡做 AI 檢測，</span><span class="nw">實地走訪一趟</span><span class="nw">真的很值得！</span><span class="nw">來體驗兩次，</span><span class="nw">每一次都覺得身心</span><span class="nw">獲得很大的舒服和放鬆。</span></p>
             </div>
-            <cite>— 侯秀靜 · Google 評論</cite>
+            <cite>— 林詩芋 · Facebook 推薦</cite>
           </blockquote>
         </div>
       </div>
@@ -1206,7 +1279,7 @@ var lpRawUtm = (function () {
 })();
 
 /* 2. Micro-Yes 觀察重點 ＋ LINE 預填訊息（乾淨零內部標籤） */
-var lpSelectedSlot = "頭前傾、肩頸僵硬";
+var lpSelectedSlot = "想把背挺直卻撐不到3分鐘、腰先痠";
 function syncLinePrefill() {
   var msg = "老師您好，我想詢問【AI 姿勢觀察 × 10 分鐘微調首次 NT$380】，目前最想觀察「" + lpSelectedSlot + "」，想看這週有哪些預約時段？（了解先付訂金 100 享 380，未付訂金現場價 480）";
   document.body.setAttribute("data-line-message", msg);
